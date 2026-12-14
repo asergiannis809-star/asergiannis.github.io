@@ -3,6 +3,7 @@ const menu = document.querySelector('.toolbar-menu');
 
 function setMenuOpen(open) {
   hamburger.classList.toggle('active', open);
+  hamburger.setAttribute('aria-expanded', String(open));
   menu.classList.toggle('show', open);
   // Blurs the page and locks scrolling behind the mobile menu
   document.documentElement.classList.toggle('nav-open', open);
@@ -10,6 +11,14 @@ function setMenuOpen(open) {
 
 hamburger.addEventListener('click', function () {
   setMenuOpen(!menu.classList.contains('show'));
+});
+
+// Escape closes the mobile menu and hands focus back to the menu button
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape' && menu.classList.contains('show')) {
+    setMenuOpen(false);
+    hamburger.focus();
+  }
 });
 
 // Intro hints (scroll + language): once the visitor has scrolled past the
@@ -170,40 +179,132 @@ function getCurrentLanguage() {
 
 const mainContent = document.getElementById('main-content');
 const aboutMe = document.getElementById('about-me');
-// Title element for the About description block
-const aboutDescriptionTitle = document.querySelector('.description-title');
-
-let ignoreScroll = false;
 
 // Ensure both have the fade class
 mainContent.classList.add('fade');
 aboutMe.classList.add('fade');
 
-function smoothScrollTo(target, duration = 800) {
-  const start = window.scrollY;
-  const end = typeof target === 'number'
-    ? target
-    : target.getBoundingClientRect().top + window.scrollY;
-  const change = end - start;
-  const startTime = performance.now();
+// === Smooth scrolling ===
+// Mouse-wheel notches glide instead of jumping 100px at a time: each notch moves a
+// target and the page eases towards it every frame, so fast spins stay continuous.
+// Trackpads, touch, keyboard and the scrollbar keep the browser's own scrolling
+// (they are already smooth). Menu links glide too, and any wheel, key or touch
+// takes over mid-flight. Reduced motion: native wheel, near-instant link jumps.
+const pageScroller = (() => {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const WHEEL_EASE = 0.011;   // per ms: ~17% of the remaining distance each 60fps frame
+  let current = window.scrollY;
+  let target = current;
+  let mode = null;            // 'wheel' | 'glide' | null (browser in charge)
+  let glide = null;
+  let rafId = 0;
+  let lastTime = 0;
 
-  function easeOutCubic(t) {
-    return 1 - Math.pow(1 - t, 3);
+  const maxScroll = () => document.documentElement.scrollHeight - window.innerHeight;
+  const clamp = y => Math.max(0, Math.min(maxScroll(), y));
+  // Ease-in-out: things already on screen speed up, then settle
+  const easeInOutCubic = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+  function stop() {
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = 0;
+    mode = null;
+    glide = null;
+    current = target = window.scrollY;
   }
 
-  function animateScroll(currentTime) {
-    const elapsed = currentTime - startTime;
-    const progress = Math.min(elapsed / duration, 1);
-    const ease = easeOutCubic(progress);
-    window.scrollTo(0, start + change * ease);
+  function frame(now) {
+    rafId = 0;
+    const dt = Math.min(64, now - (lastTime || now));
+    lastTime = now;
 
-    if (progress < 1) {
-      requestAnimationFrame(animateScroll);
+    if (mode === 'glide') {
+      const t = Math.min(1, (now - glide.start) / glide.duration);
+      current = glide.from + (glide.to - glide.from) * easeInOutCubic(t);
+      window.scrollTo(0, current);
+      if (t < 1) { rafId = requestAnimationFrame(frame); return; }
+      const done = glide.onDone;
+      stop();
+      if (done) done();
+      return;
+    }
+
+    if (mode === 'wheel') {
+      current += (target - current) * (1 - Math.exp(-dt * WHEEL_EASE));
+      if (Math.abs(target - current) < 0.5) current = target;
+      window.scrollTo(0, current);
+      if (current !== target) { rafId = requestAnimationFrame(frame); return; }
+      stop();
     }
   }
 
-  requestAnimationFrame(animateScroll);
-}
+  function run() {
+    if (!rafId) { lastTime = 0; rafId = requestAnimationFrame(frame); }
+  }
+
+  // Does something between the pointer and the page scroll on its own in this direction?
+  function innerScroller(el, dy) {
+    for (; el && el !== document.body && el !== document.documentElement; el = el.parentElement) {
+      if (el.scrollHeight <= el.clientHeight) continue;
+      const overflow = getComputedStyle(el).overflowY;
+      if (overflow !== 'auto' && overflow !== 'scroll') continue;
+      if (dy > 0 ? el.scrollTop + el.clientHeight < el.scrollHeight - 1 : el.scrollTop > 0) return true;
+    }
+    return false;
+  }
+
+  window.addEventListener('wheel', event => {
+    if (event.defaultPrevented || event.ctrlKey || reduceMotion.matches) return;
+    if (document.body.classList.contains('modal-open') || document.documentElement.classList.contains('nav-open')) return;
+    if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+
+    let dy = event.deltaY;
+    if (event.deltaMode === 1) dy *= 40;                       // lines (Firefox)
+    else if (event.deltaMode === 2) dy *= window.innerHeight;  // pages
+    // Small pixel deltas come from trackpads, which already glide: leave them alone
+    else if (Math.abs(dy) < 40) { if (mode) stop(); return; }
+
+    if (innerScroller(event.target, dy)) return;
+
+    event.preventDefault();
+    if (mode !== 'wheel') { stop(); mode = 'wheel'; }
+    target = clamp(target + dy);
+    run();
+  }, { passive: false });
+
+  // Any other way of scrolling takes over straight away
+  const handBack = () => { if (mode) stop(); };
+  window.addEventListener('keydown', event => {
+    if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(event.key)) handBack();
+  });
+  window.addEventListener('touchstart', handBack, { passive: true });
+  window.addEventListener('pointerdown', event => { if (event.target === document.documentElement) handBack(); });
+  window.addEventListener('resize', () => { target = clamp(target); });
+
+  // Glide to a position; the duration grows with the distance (0.55s to 1.1s)
+  function to(y, onDone) {
+    stop();
+    const end = clamp(y);
+    const distance = Math.abs(end - current);
+    if (reduceMotion.matches || distance < 2) {
+      window.scrollTo(0, end);
+      current = target = end;
+      if (onDone) requestAnimationFrame(onDone);
+      return;
+    }
+    mode = 'glide';
+    glide = {
+      from: current,
+      to: end,
+      start: performance.now(),
+      duration: Math.min(1100, Math.max(550, 420 + distance * 0.22)),
+      onDone
+    };
+    run();
+  }
+
+  return { to };
+})();
 
 // === Page sections: scroll fades, toolbar colour and in-page links ===
 // Everything follows the order of the [data-section] elements in index.html,
@@ -231,14 +332,18 @@ function setActiveSection(active) {
 
 // Cross-fade neighbouring sections as each one scrolls out of view
 function updateSectionFades() {
-  if (ignoreScroll || pageSections.length === 0) return;
+  if (pageSections.length === 0) return;
 
   const fadeStart = window.innerHeight * 0.8;
   const fadeEnd = window.innerHeight * 0.2;
   // How far each section has scrolled away: 0 = still in view, 1 = gone
+  // A section shorter than the fade start (About on a tall screen) only starts to fade
+  // once its top leaves the screen, so it is fully visible when scrolled to.
+  const fadeLength = fadeStart - fadeEnd;
   const progress = pageSections.map(section => {
-    const bottom = section.getBoundingClientRect().bottom;
-    return Math.max(0, Math.min(1, (fadeStart - bottom) / (fadeStart - fadeEnd)));
+    const rect = section.getBoundingClientRect();
+    const start = Math.min(fadeStart, rect.height);
+    return Math.max(0, Math.min(1, (start - rect.bottom) / fadeLength));
   });
 
   // The active section is the furthest one whose predecessor is mostly gone
@@ -277,19 +382,28 @@ function updateToolbarColour() {
     if (toolbarEdge - underToolbar.getBoundingClientRect().top < band) light = false;
   }
   toolbar.classList.toggle('dark-mode', light);
+  toolbar.classList.toggle('is-scrolled', window.scrollY > 8);
+
+  // Highlight the nav link for the section under the toolbar
+  const currentId = underToolbar ? underToolbar.id : 'main-content';
+  document.querySelectorAll('.toolbar-menu a').forEach(link => {
+    const isCurrent = SECTION_LINKS[link.getAttribute('href')] === currentId;
+    link.classList.toggle('is-current', isCurrent);
+    if (isCurrent) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  });
 }
 
-// Scroll to a section, then settle the fades on it
+// Glide to a section; the section fades follow the scroll the whole way, as they
+// do when scrolling by hand. Announces the landing for anything waiting on it.
 function scrollToSection(sectionId) {
   const section = document.getElementById(sectionId);
   if (!section) return;
-  ignoreScroll = true; // keep the scroll fades from fighting the animation
-  smoothScrollTo(section, 900);
-  setTimeout(() => {
-    setActiveSection(section);
+  pageScroller.to(section.getBoundingClientRect().top + window.scrollY, () => {
+    updateSectionFades();
     updateToolbarColour();
-    ignoreScroll = false;
-  }, 950); // scroll duration + buffer
+    document.dispatchEvent(new CustomEvent('app:section-reached', { detail: { sectionId } }));
+  });
 }
 
 window.addEventListener('scroll', updateSectionFades);
@@ -306,250 +420,28 @@ document.querySelectorAll('a[href]').forEach(link => {
   });
 });
 
+// Hero button "See the EUFORIA thesis": the link above scrolls to My work,
+// then this opens that project's case study once the glide has landed
+document.querySelectorAll('[data-open-project]').forEach(link => {
+  link.addEventListener('click', () => {
+    const slide = document.querySelector(`.portfolio-slide[data-project-index="${link.dataset.openProject}"]`);
+    if (!slide) return;
+    const sectionId = SECTION_LINKS[link.getAttribute('href')];
+    const onReached = event => {
+      if (event.detail.sectionId !== sectionId) return;
+      document.removeEventListener('app:section-reached', onReached);
+      setTimeout(() => slide.click(), 150);
+    };
+    document.addEventListener('app:section-reached', onReached);
+  });
+});
+
 document.addEventListener('DOMContentLoaded', function () {
   if (pageSections.length) setActiveSection(pageSections[0]);
   // Re-evaluate once layout settles (fixes a blank screen when refreshing mid-page)
   setTimeout(() => window.dispatchEvent(new Event('scroll')), 50);
 });
 
-
-// === ABOUT ME VERTICAL CAROUSEL ===
-// 1. grab elements and set up state
-const aboutMeCarousel = document.querySelector('.about-me .carousel');
-const aboutMeCarouselRegion = document.querySelector('.about-me-carousel-region');
-const aboutDescriptionP = document.querySelector('.about-description p'); // Get the description paragraph
-
-if (aboutMeCarousel && aboutMeCarouselRegion && aboutDescriptionP) {
-  let offset = 0;
-  let animationFrame;
-  let isMobile = window.innerWidth <= 600; // Check if mobile view
-  let logoSwapTimeout = null; // controls staggered fade-out → fade-in for tool logos
-
-  // 2. the core rendering function
-  function updateCards() {
-    const cards = Array.from(aboutMeCarousel.children);
-    let centerCardIdentified = false; // Flag to ensure we only update once per state change
-
-    cards.forEach((card, i) => {
-      const pos = i - 2 + offset;
-      const scale = Math.max(0.7, 1 - Math.abs(pos) * 0.2);
-      const finalOpacity = Math.abs(pos) < 0.5 ? 1 : 0;
-
-      card.style.transition = 'transform 0.5s cubic-bezier(0.4,0,0.2,1), opacity 0.5s ease';
-
-      // Horizontal layout universally
-      card.style.transform = `translate(-50%, -50%) translateX(${pos * 140}px) scale(${scale})`;
-
-      card.style.opacity = finalOpacity;
-      card.style.zIndex = finalOpacity ? (10 - Math.abs(pos)) : 0;
-
-      // Check if this is the settled, central card and update description, title, and tool logos
-      if (finalOpacity === 1 && !centerCardIdentified) {
-        // Trust the card's own data-title for the logical label so
-        // icon, title, and description can never drift out of sync.
-        const logicalKey = card.dataset.title || 'Web Design';
-
-        // Keep the about copy in sync with the selected language.
-        const englishDescriptions = {
-          'Web Design': 'Focusing on responsive web design and development.',
-          'Creative Ideas': 'Idea generation, brainstorming, and creative solutions.',
-          'UI/UX Focus': 'UI/UX design, wireframing, and prototyping.',
-          'Visual Arts': 'Visual design, branding, and illustration skills.',
-          'Tech & Tools': 'Technical skills, problem-solving, and development tools.'
-        };
-
-        const greekDescriptions = {
-          'Web Design': 'Εστιάζω στον responsive σχεδιασμό και την ανάπτυξη ιστοσελίδων.',
-          'Creative Ideas': 'Παραγωγή ιδεών, brainstorming και δημιουργικές λύσεις.',
-          'UI/UX Focus': 'Σχεδιασμός UI/UX, wireframing και prototyping.',
-          'Visual Arts': 'Οπτικός σχεδιασμός, branding και δεξιότητες εικονογράφησης.',
-          'Tech & Tools': 'Τεχνικές δεξιότητες, επίλυση προβλημάτων και εργαλεία ανάπτυξης.'
-        };
-
-        const isGreek = getCurrentLanguage() === 'el';
-        const localizedTitle = isGreek ? (card.dataset.titleEl || logicalKey) : logicalKey;
-
-        if (aboutDescriptionTitle) {
-          aboutDescriptionTitle.innerText = localizedTitle;
-        }
-
-        const targetText = isGreek
-          ? (greekDescriptions[logicalKey] || 'Σχεδιαστικές δεξιότητες και εμπειρία.')
-          : (englishDescriptions[logicalKey] || 'Design-focused skills and experience.');
-        if (aboutDescriptionP.innerText !== targetText) {
-          aboutDescriptionP.style.opacity = 0;
-          setTimeout(() => {
-            aboutDescriptionP.innerText = targetText;
-            aboutDescriptionP.style.opacity = 1;
-          }, 150);
-        } else {
-          aboutDescriptionP.style.opacity = 1;
-        }
-
-        // Toggle tool logos based on the central card
-        const toolsLogos = document.querySelector('.about-tools-logos');
-        if (toolsLogos) {
-          const logo1 = toolsLogos.querySelector('.tool-logo-1');
-          const logo2 = toolsLogos.querySelector('.tool-logo-2');
-          const logo3 = toolsLogos.querySelector('.tool-logo-3');
-          const allLogos = toolsLogos.querySelectorAll('.tool-logo');
-
-          // Clear any in-flight swap so we can start a fresh fade sequence
-          if (logoSwapTimeout) {
-            clearTimeout(logoSwapTimeout);
-            logoSwapTimeout = null;
-          }
-
-          // Always remove active first so current icons fade OUT
-          allLogos.forEach(logo => logo.classList.remove('active'));
-
-          // Decide which pair should be shown based on the active card
-          const pairByKey = {
-            'UI/UX Focus': {
-              src1: 'assets/Figma-logo.svg.webp',
-              alt1: 'Figma',
-              src2: 'assets/android_logo_PNG32.webp',
-              alt2: 'Android / Android Studio'
-            },
-            'Visual Arts': {
-              src1: 'assets/photoshop-logo-png.webp',
-              alt1: 'Adobe Photoshop',
-              src2: 'assets/png-transparent-adobe-illustrator-macos-bigsur-icon-thumbnail.webp',
-              alt2: 'Adobe Illustrator'
-            },
-            'Tech & Tools': {
-              src1: 'assets/Sql_data_base_with_logo.webp',
-              alt1: 'SQL Database',
-              src2: 'assets/Firebase-Logo.webp',
-              alt2: 'Firebase'
-            },
-            'Creative Ideas': {
-              src1: 'assets/blender-logo.webp',
-              alt1: 'Blender',
-              src2: 'assets/ptc-creo-elements-software.webp',
-              alt2: 'Creo'
-            },
-            'Web Design': {
-              src1: 'assets/js-logo.webp',
-              alt1: 'JavaScript',
-              src2: 'assets/HTML5_logo_and_wordmark.svg.webp',
-              alt2: 'HTML5',
-              src3: 'assets/css-logo.webp',
-              alt3: 'CSS'
-            }
-          };
-
-          const pair = pairByKey[logicalKey];
-
-          if (pair && logo1 && logo2) {
-            // Keep container visible while we fade out old icons
-            toolsLogos.classList.add('visible');
-            toolsLogos.setAttribute('aria-hidden', 'false');
-
-            // After fade-out finishes (including the stagger on the right logo),
-            // swap sources and fade the new pair IN
-            logoSwapTimeout = setTimeout(() => {
-              logo1.src = pair.src1;
-              logo1.alt = pair.alt1;
-              logo2.src = pair.src2;
-              logo2.alt = pair.alt2;
-              
-              // Handle third logo if it exists
-              if (logo3 && pair.src3 && pair.alt3) {
-                logo3.style.display = 'block';
-                logo3.src = pair.src3;
-                logo3.alt = pair.alt3;
-                logo3.classList.add('active');
-              } else if (logo3) {
-                logo3.style.display = 'none';
-                logo3.classList.remove('active');
-              }
-
-              // Trigger staggered fade-in via .active
-              logo1.classList.add('active');
-              logo2.classList.add('active');
-            }, 650); // 0.4s transition + 0.25s delay on right logo (with a small buffer)
-          } else {
-            toolsLogos.classList.remove('visible');
-            toolsLogos.setAttribute('aria-hidden', 'true');
-          }
-        }
-
-        centerCardIdentified = true; // Mark that we've updated for this cycle
-      }
-    });
-
-    // Add transition to the description paragraph for the fade effect
-    aboutDescriptionP.style.transition = 'opacity 0.15s ease-in-out';
-  }
-
-  // 3. wrap logic: when offset drifts past ±0.5, move cards in DOM
-  function wrapCards() {
-    while (offset > 0.5) {
-      aboutMeCarousel.insertBefore(aboutMeCarousel.lastElementChild, aboutMeCarousel.firstElementChild);
-      offset -= 1;
-    }
-    while (offset < -0.5) {
-      aboutMeCarousel.appendChild(aboutMeCarousel.firstElementChild);
-      offset += 1;
-    }
-  }
-
-  // 4. snap to nearest card
-  function snapToNearest() {
-    if (animationFrame) cancelAnimationFrame(animationFrame);
-
-    const target = Math.round(offset);
-    if (Math.abs(offset - target) > 0.01) {
-      offset += (target - offset) * 0.2; // Snapping ease
-      wrapCards();
-      updateCards();
-      animationFrame = requestAnimationFrame(snapToNearest);
-    }
-  }
-
-  // 5. arrow click handlers
-  const leftArrow = aboutMeCarouselRegion.querySelector('.left');
-  const rightArrow = aboutMeCarouselRegion.querySelector('.right');
-
-  if (leftArrow) {
-    leftArrow.addEventListener('click', () => {
-      offset -= 1;
-      wrapCards();
-      updateCards();
-      snapToNearest();
-    });
-  }
-
-  if (rightArrow) {
-    rightArrow.addEventListener('click', () => {
-      offset += 1;
-      wrapCards();
-      updateCards();
-      snapToNearest();
-    });
-  }
-
-  // Handle window resize
-  window.addEventListener('resize', () => {
-    const wasMobile = isMobile;
-    isMobile = window.innerWidth <= 600;
-
-    // Only update if the layout type changed
-    if (wasMobile !== isMobile) {
-      updateCards();
-    }
-  });
-
-  // Initial render
-  updateCards();
-
-  document.addEventListener('app:languagechange', () => {
-    requestAnimationFrame(() => updateCards());
-  });
-} else {
-  console.warn("About Me carousel elements not found. Vertical carousel inactive.");
-}
 
 // === ABOUT ME TABS (WHO AM I | I WORK ON) ===
 // Same fade as the MY WORK tabs: highlight the tab, fade the panel out, swap panes, fade in
@@ -586,7 +478,7 @@ if (aboutTabs && aboutPanel) {
   // First-time drop-in: each pane's content fades in from above, one piece after
   // another, the first time it is shown (styles.css: .reveal-item / .is-revealed)
   aboutPanel.querySelectorAll('.about-pane').forEach(pane => {
-    pane.querySelectorAll(':scope > :not(.about-description), :scope > .about-description > :not(.about-tools-logos)')
+    pane.querySelectorAll(':scope > *')
       .forEach((item, i) => {
         item.classList.add('reveal-item');
         item.style.setProperty('--i', i);
@@ -895,8 +787,23 @@ document.addEventListener('DOMContentLoaded', () => {
   // Make each slide tappable/clickable to open the modal
   if (projectDetailModal) {
     allSlides.forEach(slide => {
+      // Cards are focusable buttons: Enter or Space opens the project,
+      // and tabbing onto a card slides the carousel to it
+      slide.tabIndex = 0;
+      slide.setAttribute('role', 'button');
       slide.addEventListener('click', () => {
         openProjectModal(parseInt(slide.dataset.projectIndex, 10));
+      });
+      slide.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          openProjectModal(parseInt(slide.dataset.projectIndex, 10));
+        }
+      });
+      slide.addEventListener('focus', () => {
+        if (!slide.matches(':focus-visible')) return; // keyboard only, never mid-drag
+        const index = slides.indexOf(slide);
+        if (index !== -1 && index !== currentSlideIndex) goToSlide(index);
       });
     });
 
@@ -1047,14 +954,14 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     // --- NOTEWORTHY (placeholders; indexes 4 and 5 match data-project-index in index.html) ---
     {
-      title: "Diploma Thesis", mainImage: "assets/img/thesis-1.webp",
+      title: "Diploma Thesis", mainImage: "assets/img/thesis-1.webp?v=2",
       modalHeader: "Diploma Thesis",
       modalHeaderEl: "Διπλωματική",
       modalSliderImages: [
-        "assets/img/thesis-1.webp",
-        "assets/img/thesis-2.webp",
-        "assets/img/thesis-3.webp",
-        "assets/img/thesis-4.webp"
+        "assets/img/thesis-1.webp?v=2",
+        "assets/img/thesis-2.webp?v=2",
+        "assets/img/thesis-3.webp?v=2",
+        "assets/img/thesis-4.webp?v=2"
       ],
       detailedContentPages: [
         "<h3>For my diploma thesis at DPSD, University of the Aegean, I designed a wearable bracelet and companion mobile app that detect the onset of a panic attack.</h3>",
@@ -1073,10 +980,10 @@ document.addEventListener('DOMContentLoaded', () => {
         year: "2025–26",
         meta: { en: "DPSD, University of the Aegean · Supervisor: Modestos Stavrakis", el: "ΤΜΣΠΣ, Πανεπιστήμιο Αιγαίου · Επιβλέπων: Μόδεστος Σταυράκης" },
         images: [
-          { src: "assets/img/thesis-1.webp", caption: { en: "Final prototype: bracelet + companion app", el: "Τελικό πρωτότυπο: βραχιόλι + εφαρμογή" } },
-          { src: "assets/img/thesis-2.webp", caption: { en: "3D-printed TPU body with the status LED", el: "3D-εκτυπωμένο σώμα από TPU με LED κατάστασης" } },
-          { src: "assets/img/thesis-3.webp", caption: { en: "Four colourways", el: "Τέσσερις χρωματικές εκδοχές" } },
-          { src: "assets/img/thesis-4.webp", fit: "contain", caption: { en: "Companion app: home screen", el: "Η εφαρμογή: αρχική οθόνη" } }
+          { src: "assets/img/thesis-1.webp?v=2", caption: { en: "Final prototype: bracelet + companion app", el: "Τελικό πρωτότυπο: βραχιόλι + εφαρμογή" } },
+          { src: "assets/img/thesis-2.webp?v=2", caption: { en: "3D-printed TPU body with the status LED", el: "3D-εκτυπωμένο σώμα από TPU με LED κατάστασης" } },
+          { src: "assets/img/thesis-3.webp?v=2", caption: { en: "Four colourways", el: "Τέσσερις χρωματικές εκδοχές" } },
+          { src: "assets/img/thesis-4.webp?v=2", fit: "contain", caption: { en: "Companion app: home screen", el: "Η εφαρμογή: αρχική οθόνη" } }
         ],
         pages: [
           {
@@ -1184,7 +1091,68 @@ document.addEventListener('DOMContentLoaded', () => {
         "<h3>Κατά την πρακτική μου άσκηση στην ATRIDE, σχεδίασα και ανέπτυξα μια εφαρμογή Android για το ANASA®, το έξυπνο μπλουζάκι αναπνοής της εταιρείας που παρακολουθεί συνεχώς τη δραστηριότητα της αναπνοής.</h3>",
         "<h3>Ακολούθησα την καθιερωμένη σχεδιαστική διαδικασία, από τον καθορισμό απαιτήσεων και ροών χρήστη έως την υλοποίηση της διεπαφής στο Android Studio.</h3>",
         "<h3>Η εφαρμογή ανακτά και αξιοποιεί τα δεδομένα αναπνοής που καταγράφουν τα μπλουζάκια, τα οποία αποθηκεύονται σε αρχεία CSV.</h3>"
-      ]
+      ],
+      // Same case-study layout as the thesis (rendered by renderCaseStudy())
+      caseStudy: {
+        title: { en: "Internship", el: "Πρακτική άσκηση" },
+        subtitle: { en: "ANASA® app · ATRIDE", el: "Εφαρμογή ANASA® · ATRIDE" },
+        year: { en: "2025 · 2 months", el: "2025 · 2 μήνες" },
+        meta: { en: "ATRIDE · wearable health-tech, Athens · Solo designer & developer", el: "ATRIDE · φορετή τεχνολογία υγείας, Αθήνα · Μόνος σχεδιαστής & προγραμματιστής" },
+        images: [
+          { src: "assets/img/internship-1.webp", fit: "contain", caption: { en: "ANASA®, ATRIDE’s smart breathing shirt", el: "ANASA®, το έξυπνο μπλουζάκι αναπνοής της ATRIDE" } },
+          { src: "assets/img/internship-2.webp", fit: "contain", caption: { en: "Splash and sign-in screens", el: "Οθόνη έναρξης και σύνδεσης" } },
+          { src: "assets/img/internship-3.webp", fit: "contain", caption: { en: "Breathing metrics screen", el: "Οθόνη μετρήσεων αναπνοής" } },
+          { src: "assets/img/internship-4.webp", fit: "contain", caption: { en: "A raw recording from the shirt (CSV)", el: "Ακατέργαστη καταγραφή από το μπλουζάκι (CSV)" } }
+        ],
+        pages: [
+          {
+            name: { en: "Overview", el: "Επισκόπηση" },
+            blocks: [
+              { type: "lead", text: { en: "ANASA® is ATRIDE’s smart shirt that tracks breathing. During a two-month internship I designed and built, on my own, the Android app that turns the shirt’s recordings into screens everyday users can read.", el: "Το ANASA® είναι το έξυπνο μπλουζάκι της ATRIDE που καταγράφει την αναπνοή. Σε μια δίμηνη πρακτική άσκηση σχεδίασα και ανέπτυξα μόνος μου την εφαρμογή Android που μετατρέπει τις καταγραφές του σε οθόνες κατανοητές για κάθε χρήστη." } },
+              { type: "flow", label: { en: "What I did", el: "Τι έκανα" }, items: [
+                { en: "Requirements", el: "Απαιτήσεις" },
+                { en: "User flows", el: "Ροές χρήστη" },
+                { en: "Interface design", el: "Σχεδιασμός διεπαφής" },
+                { en: "Android development", el: "Ανάπτυξη Android" }
+              ] }
+            ]
+          },
+          {
+            name: { en: "The data", el: "Τα δεδομένα" },
+            blocks: [
+              { type: "lead", text: { en: "The shirt saves each session as a CSV file. The app reads these files and turns rows of raw numbers into breathing metrics.", el: "Το μπλουζάκι αποθηκεύει κάθε καταγραφή σε αρχείο CSV. Η εφαρμογή διαβάζει αυτά τα αρχεία και μετατρέπει γραμμές ακατέργαστων αριθμών σε μετρήσεις αναπνοής." } },
+              { type: "specs", label: { en: "What a recording holds", el: "Τι περιέχει μια καταγραφή" }, items: [
+                { part: "Time · Dt", text: { en: "Timestamp and time step", el: "Χρονική σήμανση και βήμα χρόνου" } },
+                { part: "Ax · Ay · Az", text: { en: "Accelerometer", el: "Επιταχυνσιόμετρο" } },
+                { part: "Gx · Gy · Gz", text: { en: "Gyroscope", el: "Γυροσκόπιο" } },
+                { part: "L1 · L2", text: { en: "The shirt’s two sensor channels", el: "Τα δύο κανάλια αισθητήρων του μπλουζακιού" } }
+              ] }
+            ]
+          },
+          {
+            name: { en: "The app", el: "Η εφαρμογή" },
+            blocks: [
+              { type: "lead", text: { en: "Built in Android Studio. A user signs in, opens a recording and sees how they breathed, without needing to read the raw data.", el: "Υλοποιήθηκε στο Android Studio. Ο χρήστης συνδέεται, ανοίγει μια καταγραφή και βλέπει πώς ανέπνεε, χωρίς να χρειάζεται να διαβάσει τα ακατέργαστα δεδομένα." } },
+              { type: "flow", label: { en: "User flow", el: "Ροή χρήστη" }, items: [
+                { en: "Sign in: email or Google", el: "Σύνδεση: email ή Google" },
+                { en: "Open a recording", el: "Άνοιγμα καταγραφής" },
+                { en: "See the breathing metrics", el: "Προβολή μετρήσεων αναπνοής" }
+              ] },
+              { type: "chips", label: { en: "Breathing metrics", el: "Μετρήσεις αναπνοής" }, items: [
+                { en: "Amplitude & volume", el: "Πλάτος & όγκος" },
+                { en: "Rate & timing", el: "Ρυθμός & χρονισμός" },
+                { en: "Symmetry", el: "Συμμετρία" }
+              ] }
+            ]
+          },
+          {
+            name: { en: "Result", el: "Αποτέλεσμα" },
+            blocks: [
+              { type: "lead", text: { en: "By the end of the internship the app was working and being tested by ATRIDE staff, turning ANASA® recordings into charts they could understand at a glance.", el: "Στο τέλος της πρακτικής η εφαρμογή λειτουργούσε και τη δοκίμαζε το προσωπικό της ATRIDE, μετατρέποντας τις καταγραφές του ANASA® σε γραφήματα που καταλάβαιναν με μια ματιά." } }
+            ]
+          }
+        ]
+      }
     }
   ];
 
@@ -1271,7 +1239,9 @@ document.addEventListener('DOMContentLoaded', () => {
   function renderCaseStudy() {
     const cs = currentProjectData.caseStudy;
     caseEls.title.textContent = tr(cs.title);
-    caseEls.subtitle.innerHTML = `${tr(cs.subtitle)} · <span class="case-year">${cs.year}</span>`;
+    caseEls.subtitle.innerHTML = cs.year
+      ? `${tr(cs.subtitle)} · <span class="case-year">${tr(cs.year)}</span>`
+      : tr(cs.subtitle);
     caseEls.meta.textContent = tr(cs.meta);
 
     caseEls.thumbs.innerHTML = '';
@@ -1306,6 +1276,21 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!currentProjectData || !projectDetailModal.classList.contains('show')) return;
     if (event.key === 'Escape') {
       closeProjectModal();
+      return;
+    }
+    // Keep Tab inside the open popup
+    if (event.key === 'Tab') {
+      const focusable = [...projectDetailModal.querySelectorAll('button, a[href], [tabindex]:not([tabindex="-1"])')]
+        .filter(el => !el.disabled && el.offsetParent !== null);
+      if (focusable.length === 0) return;
+      const first = focusable[0], last = focusable[focusable.length - 1];
+      if (event.shiftKey && (document.activeElement === first || !projectDetailModal.contains(document.activeElement))) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && (document.activeElement === last || !projectDetailModal.contains(document.activeElement))) {
+        event.preventDefault();
+        first.focus();
+      }
       return;
     }
     if (currentProjectData.caseStudy && caseEls) {
@@ -1486,8 +1471,16 @@ document.addEventListener('DOMContentLoaded', () => {
     restartModalImageTimer();
   }
 
+  // Where focus was before the popup opened, so closing it can put it back
+  let focusBeforeModal = null;
+
+  function focusModal() {
+    setTimeout(() => { if (closeModalBtn) closeModalBtn.focus({ preventScroll: true }); }, 60);
+  }
+
   function openProjectModal(projectIndex) {
     if (!projectDetailModal || !portfolioProjectsData[projectIndex]) return;
+    if (!projectDetailModal.classList.contains('show')) focusBeforeModal = document.activeElement;
     currentProjectData = portfolioProjectsData[projectIndex];
     currentTextPageIndex = 0;
 
@@ -1497,11 +1490,14 @@ document.addEventListener('DOMContentLoaded', () => {
       currentCasePage = 0;
       currentCaseImage = 0;
       renderCaseStudy();
+      projectDetailModal.setAttribute('aria-labelledby', 'case-title');
       projectDetailModal.style.display = 'flex';
       document.body.classList.add('modal-open');
       setTimeout(() => projectDetailModal.classList.add('show'), 10);
+      focusModal();
       return;
     }
+    projectDetailModal.setAttribute('aria-labelledby', 'modal-project-title');
 
     if (modalProjectTitle) {
       modalProjectTitle.textContent = getCurrentLanguage() === 'el'
@@ -1541,11 +1537,17 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     setTimeout(() => projectDetailModal.classList.add('show'), 10);
+    focusModal();
   }
 
   function closeProjectModal() {
     if (!projectDetailModal) return;
+    const wasOpen = projectDetailModal.classList.contains('show');
     projectDetailModal.classList.remove('show');
+    if (wasOpen && focusBeforeModal && document.contains(focusBeforeModal)) {
+      focusBeforeModal.focus({ preventScroll: true });
+    }
+    focusBeforeModal = null;
     document.body.classList.remove('modal-open');
     currentProjectData = null;
     if (modalImageSliderInterval) clearInterval(modalImageSliderInterval);
@@ -1685,30 +1687,7 @@ document.addEventListener('DOMContentLoaded', () => {
     textCarouselTrack.ondragstart = () => false;
   }
 
-  // --- Existing Modal Trigger and Close Logic ---
-  seeMorePrompts.forEach(prompt => {
-    prompt.addEventListener('click', (event) => {
-      const slide = event.target.closest('.portfolio-slide');
-      if (slide) {
-        const projectIndex = slide.dataset.projectIndex;
-        if (projectIndex !== undefined) {
-          openProjectModal(parseInt(projectIndex, 10));
-        }
-      }
-    });
-  });
-
-  if (closeModalBtn) {
-    closeModalBtn.addEventListener('click', closeProjectModal);
-  }
-
-  if (projectDetailModal) {
-    projectDetailModal.addEventListener('click', (event) => {
-      if (event.target === projectDetailModal) {
-        closeProjectModal();
-      }
-    });
-  }
+  // (The "See more..." prompt sits inside the card, so the card's own click opens the popup)
 
   // Adjust resize listener for text carousel
   window.addEventListener('resize', () => {
@@ -1724,169 +1703,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
 });
 
-// === Tool Logo Tooltip Functionality ===
-document.addEventListener('DOMContentLoaded', function() {
-  const tooltip = document.getElementById('carousel-tooltip');
-  const toolsLogosContainer = document.querySelector('.about-tools-logos');
-  
-  if (!tooltip || !toolsLogosContainer) return;
-  
-  let tooltipTimeout = null;
-  
-  // Use event delegation to handle dynamically loaded logos
-  toolsLogosContainer.addEventListener('mouseenter', function(e) {
-    const logo = e.target.closest('.tool-logo');
-    if (logo) {
-      const altText = logo.getAttribute('alt');
-      if (altText) {
-        // Clear any existing timeout
-        if (tooltipTimeout) {
-          clearTimeout(tooltipTimeout);
-        }
-        
-        // Set tooltip content using the alt attribute
-        tooltip.textContent = altText;
-        
-        // Show tooltip with slight delay for better UX
-        tooltipTimeout = setTimeout(() => {
-          tooltip.classList.add('show');
-          updateTooltipPosition(e);
-        }, 200);
-      }
-    }
-  }, true); // Use capture to ensure we catch the event
-  
-  toolsLogosContainer.addEventListener('mouseleave', function(e) {
-    const logo = e.target.closest('.tool-logo');
-    if (logo) {
-      // Clear timeout and hide tooltip
-      if (tooltipTimeout) {
-        clearTimeout(tooltipTimeout);
-        tooltipTimeout = null;
-      }
-      tooltip.classList.remove('show');
-    }
-  }, true);
-  
-  toolsLogosContainer.addEventListener('mousemove', function(e) {
-    const logo = e.target.closest('.tool-logo');
-    if (logo && tooltip.classList.contains('show')) {
-      updateTooltipPosition(e);
-    }
-  }, true);
-  
-  // Hide tooltip when mouse leaves the entire tools logos area
-  toolsLogosContainer.addEventListener('mouseleave', function(e) {
-    // Only hide if not leaving to another logo within the container
-    if (!e.relatedTarget || !e.relatedTarget.closest('.tool-logo')) {
-      if (tooltipTimeout) {
-        clearTimeout(tooltipTimeout);
-        tooltipTimeout = null;
-      }
-      tooltip.classList.remove('show');
-    }
-  });
-  
-  function updateTooltipPosition(e) {
-    const mouseX = e.clientX;
-    const mouseY = e.clientY;
-    
-    // Position tooltip above the cursor
-    tooltip.style.left = mouseX + 'px';
-    tooltip.style.top = mouseY + 'px';
-  }
-  
-  // Also try to attach to any existing logos immediately
-  function attachToExistingLogos() {
-    const existingLogos = document.querySelectorAll('.tool-logo');
-    existingLogos.forEach(logo => {
-      // Remove any existing listeners to avoid duplicates
-      logo.replaceWith(logo.cloneNode(true));
-    });
-    
-    // Re-attach to fresh logos
-    const freshLogos = document.querySelectorAll('.tool-logo');
-    freshLogos.forEach(logo => {
-      logo.addEventListener('mouseenter', function(e) {
-        const altText = this.getAttribute('alt');
-        if (altText) {
-          if (tooltipTimeout) clearTimeout(tooltipTimeout);
-          tooltip.textContent = altText;
-          tooltipTimeout = setTimeout(() => {
-            tooltip.classList.add('show');
-            updateTooltipPosition(e);
-          }, 200);
-        }
-      });
-      
-      logo.addEventListener('mouseleave', function() {
-        if (tooltipTimeout) {
-          clearTimeout(tooltipTimeout);
-          tooltipTimeout = null;
-        }
-        tooltip.classList.remove('show');
-      });
-      
-      logo.addEventListener('mousemove', function(e) {
-        if (tooltip.classList.contains('show')) {
-          updateTooltipPosition(e);
-        }
-      });
-    });
-  }
-  
-  // Initial attachment
-  attachToExistingLogos();
-  
-  // Re-attach whenever logos might change (after carousel animations)
-  const observer = new MutationObserver(function(mutations) {
-    mutations.forEach(function(mutation) {
-      if (mutation.type === 'childList' && mutation.target.classList.contains('about-tools-logos')) {
-        attachToExistingLogos();
-      }
-    });
-  });
-  
-  if (toolsLogosContainer) {
-    observer.observe(toolsLogosContainer, {
-      childList: true,
-      subtree: true
-    });
-  }
-});
-
-// Simple Tool Logo Tooltips
-setTimeout(function() {
-  const tooltip = document.createElement('div');
-  tooltip.style.cssText = 'position:fixed;background:#183B3B;color:#fff;padding:12px 20px;border-radius:8px;z-index:9999;opacity:0;transition:opacity 0.2s;font-family:"Manrope", Arial, sans-serif;font-size:20px;';
-  document.body.appendChild(tooltip);
-  
-  const logos = document.querySelectorAll('.tool-logo');
-  console.log('Found logos:', logos.length);
-  
-  logos.forEach((logo, index) => {
-    console.log(`Logo ${index}:`, logo.alt);
-    
-    // Enable pointer events on the logos
-    logo.style.pointerEvents = 'auto';
-    
-    logo.onmouseover = function() {
-      console.log('Mouse over:', this.alt);
-      tooltip.textContent = this.alt;
-      tooltip.style.opacity = '1';
-    };
-    
-    logo.onmouseout = function() {
-      console.log('Mouse out');
-      tooltip.style.opacity = '0';
-    };
-    
-    logo.onmousemove = function(e) {
-      tooltip.style.left = e.clientX + 10 + 'px';
-      tooltip.style.top = e.clientY - 30 + 'px';
-    };
-  });
-}, 500);
 
 // // --- Generate Slides and Dots from Data ---
 // function generatePortfolioItems() {
@@ -2001,6 +1817,8 @@ document.querySelectorAll('.about-btn').forEach(button => {
   // Tap (touch screens): one big splash that uncovers the word as it spreads
   const SPLASH_REACH = 0.7;  // how far the splash spreads, as a share of the screen width
   const SPLASH_FRAMES = 45;  // how long it takes to spread (60 frames ~ 1 second)
+  // Click (mouse/pen): the same splash, kept to about the size a phone tap makes
+  const CLICK_SPLASH_PX = 300; // how far a click splash spreads, in screen pixels
 
   const canvas = document.createElement('canvas');
   canvas.className = 'hero-ripples';
@@ -2043,10 +1861,11 @@ document.querySelectorAll('.about-btn').forEach(button => {
     off.height = rows;
     const o = off.getContext('2d');
     const family = getComputedStyle(document.documentElement).getPropertyValue('--font-main').trim() || 'Arial, sans-serif';
-    // Place the word in the space between the hero name and the bottom of the screen
+    // Place the word in the space between the hero text (name, role, buttons) and the bottom of the screen
     const hostTop = host.getBoundingClientRect().top;
     const nameEl = host.querySelector('.hero-name');
-    const areaTop = nameEl ? (nameEl.getBoundingClientRect().bottom - hostTop) / CELL : rows * 0.3;
+    const textEl = host.querySelector('.hero-intro') || nameEl;
+    const areaTop = textEl ? (textEl.getBoundingClientRect().bottom - hostTop) / CELL : rows * 0.3;
     const areaBottom = Math.min(host.clientHeight, window.innerHeight) / CELL;
     const areaHeight = Math.max(areaBottom - areaTop, rows * 0.2);
     // Left-aligned with the start of the hero name
@@ -2184,9 +2003,9 @@ document.querySelectorAll('.about-btn').forEach(button => {
     }
   }
 
-  function splash(cx, cy) {
+  function splash(cx, cy, reach = cols * SPLASH_REACH) {
     disturb(cx, cy, 8, 70);
-    splashes.push({ x: cx, y: cy, r: 0, max: cols * SPLASH_REACH });
+    splashes.push({ x: cx, y: cy, r: 0, max: reach });
     if (!running) { running = true; requestAnimationFrame(loop); }
   }
 
@@ -2304,6 +2123,16 @@ document.querySelectorAll('.about-btn').forEach(button => {
     if (event.pointerType !== 'touch') last = null;
   });
 
+  // Click: a small splash where the mouse presses, like a tap on a phone.
+  // Clicks on the hero's buttons and links do their own job without a splash.
+  host.addEventListener('pointerdown', event => {
+    if (event.pointerType === 'touch' || event.button !== 0) return;
+    if (event.target.closest('a, button, input, textarea, select, [role="button"]')) return;
+    const rect = canvas.getBoundingClientRect();
+    const reach = Math.min(cols * SPLASH_REACH, CLICK_SPLASH_PX / CELL);
+    splash(Math.round((event.clientX - rect.left) / CELL), Math.round((event.clientY - rect.top) / CELL), reach);
+  });
+
   // Touch: every touch sets off a big splash where the finger lands. It stays at
   // that spot even if the finger then drags or scrolls the page. Passive
   // listener, so scrolling works as usual.
@@ -2378,12 +2207,19 @@ document.querySelectorAll('.about-btn').forEach(button => {
     badEmail: { en: 'Please enter a valid email.', el: 'Γράψε ένα έγκυρο email.' },
     sending: { en: 'Sending…', el: 'Αποστολή…' },
     sent: { en: "Thanks! I'll get back to you soon.", el: 'Ευχαριστώ! Θα σου απαντήσω σύντομα.' },
-    failed: { en: 'Something went wrong. Please email me directly.', el: 'Κάτι πήγε στραβά. Στείλε μου απευθείας email.' }
+    failed: { en: 'Something went wrong. Please email me at ', el: 'Κάτι πήγε στραβά. Στείλε μου email στο ' }
   };
   const t = key => text[key][document.documentElement.lang === 'el' ? 'el' : 'en'];
 
   function setStatus(key, kind) {
     status.textContent = key ? t(key) : '';
+    // On failure, give a direct email link so the message isn't lost
+    if (key === 'failed') {
+      const link = document.createElement('a');
+      link.href = 'mailto:argiris.sergiannis@gmail.com';
+      link.textContent = 'argiris.sergiannis@gmail.com';
+      status.append(link, '.');
+    }
     status.classList.toggle('is-success', kind === 'success');
     status.classList.toggle('is-error', kind === 'error');
   }
@@ -2448,4 +2284,32 @@ document.querySelectorAll('.about-btn').forEach(button => {
   new IntersectionObserver(entries => {
     entries.forEach(entry => button.classList.toggle('is-visible', entry.isIntersecting));
   }, { threshold: 0.4 }).observe(footer);
+})();
+
+// === Map: load the Google Maps embed only when Contact comes near ===
+// The embed is heavy (several hundred KB of scripts), so it waits until it's needed.
+(function initLazyMap() {
+  const frame = document.querySelector('.map-container iframe[data-src]');
+  if (!frame) return;
+  const load = () => {
+    if (!frame.dataset.src) return;
+    frame.src = frame.dataset.src;
+    frame.removeAttribute('data-src');
+  };
+  if (!('IntersectionObserver' in window)) { load(); return; }
+  const observer = new IntersectionObserver(entries => {
+    if (entries.some(entry => entry.isIntersecting)) { load(); observer.disconnect(); }
+  }, { rootMargin: '600px 0px' });
+  observer.observe(document.getElementById('contact') || frame);
+})();
+
+// === Map wheel shield ===
+// Click the map to use it (drag, zoom); it gives the wheel back to the page as
+// soon as the pointer leaves.
+(function initMapShield() {
+  const container = document.querySelector('.map-container');
+  const shield = container && container.querySelector('.map-shield');
+  if (!shield) return;
+  shield.addEventListener('click', () => container.classList.add('is-active'));
+  container.addEventListener('pointerleave', () => container.classList.remove('is-active'));
 })();

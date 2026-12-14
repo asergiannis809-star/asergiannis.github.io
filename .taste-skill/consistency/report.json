@@ -1,0 +1,3252 @@
+{
+ "page": "C:\\Users\\aserg\\OneDrive\\Έγγραφα\\GitHub\\asergiannis.github.io\\index.html",
+ "url": "http://127.0.0.1:5200/index.html",
+ "at": "2026-12-14T12:15:27.431Z",
+ "out": "C:\\Users\\aserg\\OneDrive\\Έγγραφα\\GitHub\\asergiannis.github.io\\.taste-skill\\consistency",
+ "widths": [
+  {
+   "width": 1440,
+   "height": 900,
+   "screens": 6,
+   "held": 0,
+   "errors": [],
+   "findings": [
+    {
+     "check": "flush",
+     "sev": "FAIL",
+     "sel": "footer.site-footer > a.back-to-top > i.fas.fa-arrow-up",
+     "text": "",
+     "msg": "its first line sits -32px under the top edge of footer.site-footer, where the ground changes",
+     "stop": 4,
+     "crop": "1440-37-flush.jpg",
+     "fix": "give the section its padding at the edge where the ground changes (the closing call keeps a clear gap above the footer)"
+    },
+    {
+     "check": "nav",
+     "sev": "FAIL",
+     "sel": "(the first screen)",
+     "text": "",
+     "stop": 0,
+     "msg": "no nav bar across the top of the first screen (a header with the brand, the section links and the main action)",
+     "fix": "make the nav one bar from the content's left edge to its right edge, with every link and action inside it"
+    },
+    {
+     "check": "scroll-linked",
+     "sev": "FAIL",
+     "sel": "div#main-content",
+     "text": "Argyris Sergiannis",
+     "msg": "fades with the scroll and changes back when the scroll goes back (opacity), eased after the scroll stops",
+     "stop": 0,
+     "crop": "1440-01-scroll-linked.jpg",
+     "fix": "remove the scroll-driven motion; motion lives inside a visual as a small loop"
+    },
+    {
+     "check": "scroll-linked",
+     "sev": "FAIL",
+     "sel": "div#portfolio",
+     "text": "My work Noteworthy Projects Diploma Thesis For m",
+     "msg": "fades with the scroll and changes back when the scroll goes back (opacity), eased after the scroll stops; 1 more part of this section change with the scroll too (h2.portfolio-title)",
+     "stop": 1,
+     "crop": "1440-06-scroll-linked.jpg",
+     "fix": "remove the scroll-driven motion; motion lives inside a visual as a small loop"
+    },
+    {
+     "check": "scroll-linked",
+     "sev": "FAIL",
+     "sel": "div#about-me",
+     "text": "Who am I I work on Specializing in user-centric ",
+     "msg": "fades with the scroll and changes back when the scroll goes back (opacity), eased after the scroll stops",
+     "stop": 3,
+     "crop": "1440-25-scroll-linked.jpg",
+     "fix": "remove the scroll-driven motion; motion lives inside a visual as a small loop"
+    },
+    {
+     "check": "scroll-linked",
+     "sev": "FAIL",
+     "sel": "section#contact",
+     "text": "Get in touch Contact Information Contact at +30 ",
+     "msg": "fades with the scroll and changes back when the scroll goes back (opacity), eased after the scroll stops",
+     "stop": 4,
+     "crop": "1440-38-scroll-linked.jpg",
+     "fix": "remove the scroll-driven motion; motion lives inside a visual as a small loop"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "div#portfolio",
+     "text": "My work Noteworthy Projects Diploma Thesis For m",
+     "msg": "starts \"opacity\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 1,
+     "crop": "1440-07-scroll-reveal.jpg",
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "div#about-me",
+     "text": "Who am I I work on Specializing in user-centric ",
+     "msg": "starts \"opacity\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 3,
+     "crop": "1440-26-scroll-reveal.jpg",
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "footer.site-footer",
+     "text": "Go back up Copyright © 2026 Argiris Sergiannis",
+     "msg": "starts \"opacity\" (0.6 s) the moment it is scrolled into view (an IntersectionObserver) on a.back-to-top",
+     "stop": 5,
+     "crop": "1440-47-scroll-reveal.jpg",
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "no-visual",
+     "sev": "FAIL",
+     "sel": "div#about-me",
+     "text": "Visual Arts",
+     "msg": "pictures, effects and mocks cover 5% of this section; a feature section needs a visual (about 25% or more)",
+     "stop": 3,
+     "crop": "1440-27-no-visual.jpg",
+     "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits"
+    },
+    {
+     "check": "cta",
+     "sev": "FAIL",
+     "sel": "div#main-content",
+     "text": "",
+     "msg": "the hero has no button (the nav's does not count)",
+     "stop": 0,
+     "crop": "1440-02-cta.jpg",
+     "fix": "add the action: a button in the hero, one on every priced item, one in the closing section"
+    },
+    {
+     "check": "cta",
+     "sev": "FAIL",
+     "sel": "section#contact",
+     "text": "Get in touch",
+     "msg": "the last section before the footer ends with no button",
+     "stop": 4,
+     "crop": "1440-39-cta.jpg",
+     "fix": "add the action: a button in the hero, one on every priced item, one in the closing section"
+    },
+    {
+     "check": "copy-headline",
+     "sev": "FAIL",
+     "sel": "(the page)",
+     "text": "",
+     "msg": "the page has no visible h1",
+     "stop": null,
+     "fix": "put the category noun in the h1 (and who it is for, or where), in 2 to 8 words"
+    },
+    {
+     "check": "copy-fact",
+     "sev": "FAIL",
+     "sel": "(the page)",
+     "text": "",
+     "msg": "the first screen holds no number, price, date, place, platform or genre",
+     "stop": null,
+     "fix": "put one hard fact from the brief on the first screen: a number, a price, a date, the place, the platforms it runs on or a game's genre; take it from the brief or remove the claim"
+    },
+    {
+     "check": "text-contrast",
+     "sev": "FAIL",
+     "sel": "div.portfolio-slide.active > div.portfolio-image-container > div.portfolio-text-content.overlay > h3.portfolio-item-title",
+     "text": "Diploma Thesis",
+     "stop": 2,
+     "msg": "a caption, label or muted line in #f1f8f6 on #eaf4f2 reads 1.04:1 (needs 3:1)",
+     "crop": "1440-20-text-contrast.jpg",
+     "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels"
+    },
+    {
+     "check": "text-contrast",
+     "sev": "FAIL",
+     "sel": "div.about-layout > div.portfolio-tabs.about-tabs > button.portfolio-tab.active > span",
+     "text": "Who am I",
+     "stop": 2,
+     "msg": "a caption, label or muted line in #b1d4d2 on #147d78 reads 3.11:1 (needs 4.5:1)",
+     "crop": "1440-21-text-contrast.jpg",
+     "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels"
+    },
+    {
+     "check": "text-contrast",
+     "sev": "FAIL",
+     "sel": "div#about-pane-who > p.reveal-item",
+     "text": "Specializing in user-centric product design, I c",
+     "stop": 3,
+     "msg": "body text in #899e9d on #183b3b reads 4.32:1 (needs 4.5:1)",
+     "crop": "1440-28-text-contrast.jpg",
+     "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels"
+    },
+    {
+     "check": "text-contrast",
+     "sev": "FAIL",
+     "sel": "div#about-pane-who > div.download-links.reveal-item > a.download-link.cv-link > span",
+     "text": "Download CV",
+     "stop": 3,
+     "msg": "a caption, label or muted line in #156764 on #183b3b reads 1.83:1 (needs 4.5:1); 2 like it, like \"Download portfolio\"",
+     "crop": "1440-29-text-contrast.jpg",
+     "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels"
+    },
+    {
+     "check": "text-contrast",
+     "sev": "FAIL",
+     "sel": "section#contact > div.contact-content > h2.contact-title",
+     "text": "Get in touch",
+     "stop": 3,
+     "msg": "a caption, label or muted line in #a5b7b6 on #eaf4f2 reads 1.86:1 (needs 3:1); 3 like it, like \"Contact Information\", \"Contact at +30 6948192\"",
+     "crop": "1440-30-text-contrast.jpg",
+     "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels"
+    },
+    {
+     "check": "text-contrast",
+     "sev": "FAIL",
+     "sel": "div.contact-wrapper > div.contact-info > div.contact-details > p.contact-email",
+     "text": "argiris.sergiannis@gmail.com",
+     "stop": 3,
+     "msg": "a caption, label or muted line in #a4cdca on #eaf4f2 reads 1.54:1 (needs 4.5:1)",
+     "crop": "1440-31-text-contrast.jpg",
+     "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels"
+    },
+    {
+     "check": "section-gaps",
+     "sev": "FAIL",
+     "sel": "section#contact / footer.site-footer",
+     "text": "",
+     "stop": 4,
+     "msg": "28px between these sections, -85% against the median 193px",
+     "crop": "1440-40-section-gaps.jpg",
+     "fix": "use one gap between sections (all within 25% of each other)"
+    },
+    {
+     "check": "links",
+     "sev": "FAIL",
+     "sel": "div.footer-content > div.footer-main > div.social-icons > a:nth-of-type(1)",
+     "text": "Facebook",
+     "msg": "\"Facebook\" goes to \"#\", nowhere",
+     "stop": 4,
+     "crop": "1440-41-links.jpg",
+     "fix": "point every link at a real section, page or file"
+    },
+    {
+     "check": "links",
+     "sev": "FAIL",
+     "sel": "div.footer-content > div.footer-main > div.social-icons > a:nth-of-type(2)",
+     "text": "LinkedIn",
+     "msg": "\"LinkedIn\" goes to \"#\", nowhere",
+     "stop": 4,
+     "crop": "1440-42-links.jpg",
+     "fix": "point every link at a real section, page or file"
+    },
+    {
+     "check": "links",
+     "sev": "FAIL",
+     "sel": "div.footer-content > div.footer-main > div.social-icons > a:nth-of-type(3)",
+     "text": "Instagram",
+     "msg": "\"Instagram\" goes to \"#\", nowhere",
+     "stop": 4,
+     "crop": "1440-43-links.jpg",
+     "fix": "point every link at a real section, page or file"
+    },
+    {
+     "check": "photo-upscale",
+     "sev": "FAIL",
+     "sel": "div.portfolio-carousel > div.portfolio-slide.active > div.portfolio-image-container > img.portfolio-image-item",
+     "text": "img: Diploma thesis: panic-detection bracelet and",
+     "msg": "thesis-1.webp: 462x258 shown at 750x422, blown up 1.64x",
+     "stop": 2,
+     "crop": "1440-22-photo-upscale.jpg",
+     "fix": "use a source at least as wide as the picture is shown (twice that for sharp screens)"
+    },
+    {
+     "check": "photo-upscale",
+     "sev": "FAIL",
+     "sel": "div.portfolio-carousel > div.portfolio-slide:nth-of-type(2) > div.portfolio-image-container > img.portfolio-image-item",
+     "text": "img: ANASA smart breathing shirt by ATRIDE",
+     "msg": "internship-1.webp: 436x538 shown at 638x359, blown up 1.46x",
+     "stop": 2,
+     "crop": "1440-23-photo-upscale.jpg",
+     "fix": "use a source at least as wide as the picture is shown (twice that for sharp screens)"
+    },
+    {
+     "check": "coordinates",
+     "sev": "FAIL",
+     "sel": "div.contact-content > div.contact-wrapper > div.map-container > iframe",
+     "text": "!2d21.738915775716862!3d38.2588801718673",
+     "stop": 4,
+     "msg": "a link holds map coordinates, in a link (www.google.com) in its frame: \"!2d21.738915775716862!3d38.2588801718673\"; they point at one building on a map",
+     "crop": "1440-44-coordinates.jpg",
+     "fix": "drop the coordinates: Get directions opens an OpenStreetMap search for the street and the district"
+    },
+    {
+     "check": "phone-number",
+     "sev": "FAIL",
+     "sel": "div.contact-wrapper > div.contact-info > div.contact-details > p.contact-phone",
+     "text": "+30 6948192740",
+     "stop": 3,
+     "msg": "a phone number in international format: \"+30 6948192740\"; a visitor can dial it and reach a stranger",
+     "crop": "1440-32-phone-number.jpg",
+     "fix": "drop the number and its tel: link (a \"Request a call\" form may stand in), unless the brief gives the number"
+    },
+    {
+     "check": "focus-ring",
+     "sev": "FAIL",
+     "sel": ".back-to-top:focus-visible",
+     "text": "",
+     "msg": "\".back-to-top:focus-visible\" in styles.css?v=50 removes the focus outline and sets nothing in its place",
+     "stop": null,
+     "fix": "keep the kit's :focus-visible ring, or put a change of the same strength (a 2px line in --action) in the rule that removes it"
+    },
+    {
+     "check": "focus-ring",
+     "sev": "FAIL",
+     "sel": ".lang-option:focus-visible",
+     "text": "",
+     "msg": "\".lang-option:focus-visible\" in styles.css?v=50 removes the focus outline and sets nothing in its place",
+     "stop": null,
+     "fix": "keep the kit's :focus-visible ring, or put a change of the same strength (a 2px line in --action) in the rule that removes it"
+    },
+    {
+     "check": "focus-visible",
+     "sev": "FAIL",
+     "sel": "div.toolbar.dark-mode:nth-of-type(1) > div.language-icons:nth-of-type(2) > button.lang-option.active:nth-of-type(1)",
+     "text": "English",
+     "stop": 7,
+     "msg": "Tab stop 2, button \"English\": it shows no change when focused",
+     "crop": "1440-48-focus-visible.jpg",
+     "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus"
+    },
+    {
+     "check": "focus-visible",
+     "sev": "FAIL",
+     "sel": "div.toolbar.dark-mode:nth-of-type(1) > div.language-icons:nth-of-type(2) > button.lang-option:nth-of-type(2)",
+     "text": "Ελληνικά",
+     "stop": 8,
+     "msg": "Tab stop 3, button \"Ελληνικά\": it shows no change when focused",
+     "crop": "1440-49-focus-visible.jpg",
+     "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus"
+    },
+    {
+     "check": "focus-visible",
+     "sev": "FAIL",
+     "sel": "div#portfolio > div.portfolio-content:nth-of-type(3) > div.portfolio-tabs:nth-of-type(1) > button.portfolio-tab.active:nth-of-type(1)",
+     "text": "Noteworthy",
+     "stop": 9,
+     "msg": "Tab stop 4, button \"Noteworthy\": the focus lands on something you cannot see",
+     "crop": "1440-50-focus-visible.jpg",
+     "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus"
+    },
+    {
+     "check": "focus-visible",
+     "sev": "FAIL",
+     "sel": "div.contact-content > div.contact-wrapper > div.map-container:nth-of-type(1) > iframe",
+     "text": "",
+     "stop": 10,
+     "msg": "Tab stop 13, iframe \"\": the focus lands on something you cannot see",
+     "crop": "1440-51-focus-visible.jpg",
+     "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus"
+    },
+    {
+     "check": "empty-visual",
+     "sev": "WARN",
+     "sel": "div#main-content > canvas.hero-ripples",
+     "text": "",
+     "stop": 0,
+     "msg": "the canvas shows nothing here: 99% of it is one colour (#f6efe5) (caught mid-way through a scroll-linked animation)",
+     "crop": "1440-03-empty-visual.jpg",
+     "fix": "make the visual draw at every width: a picture that loads, an effect that renders, or its still fallback; never an empty frame"
+    },
+    {
+     "check": "spill",
+     "sev": "WARN",
+     "sel": "div.paint-drip > div.paint-goo > div.paint-pour > span.paint-bump:nth-of-type(2)",
+     "text": "",
+     "msg": "runs 47px past the bottom edge of the panel it sits on (div.paint-drip > div.paint-goo > div.paint-pour > span.paint-band) (and 1 more like it: span.paint-bump:nth-of-type(7)) (caught mid-way through a scroll-linked animation)",
+     "stop": 1,
+     "crop": "1440-08-spill.jpg",
+     "fix": "keep the box inside the panel it starts on: shrink it, or grow the panel to hold it"
+    },
+    {
+     "check": "spill",
+     "sev": "WARN",
+     "sel": "div.paint-drip > div.paint-goo > div.paint-pour > span.paint-bump:nth-of-type(3)",
+     "text": "",
+     "msg": "runs 54px past the bottom edge of the panel it sits on (div.paint-drip > div.paint-goo > div.paint-pour > span.paint-band) (caught mid-way through a scroll-linked animation)",
+     "stop": 1,
+     "crop": "1440-09-spill.jpg",
+     "fix": "keep the box inside the panel it starts on: shrink it, or grow the panel to hold it"
+    },
+    {
+     "check": "spill",
+     "sev": "WARN",
+     "sel": "div.paint-drip > div.paint-goo > div.paint-pour > span.paint-bump:nth-of-type(4)",
+     "text": "",
+     "msg": "runs 40px past the bottom edge of the panel it sits on (div.paint-drip > div.paint-goo > div.paint-pour > span.paint-band) (caught mid-way through a scroll-linked animation)",
+     "stop": 1,
+     "crop": "1440-10-spill.jpg",
+     "fix": "keep the box inside the panel it starts on: shrink it, or grow the panel to hold it"
+    },
+    {
+     "check": "spill",
+     "sev": "WARN",
+     "sel": "div.paint-drip > div.paint-goo > div.paint-pour > span.paint-bump:nth-of-type(5)",
+     "text": "",
+     "msg": "runs 58px past the bottom edge of the panel it sits on (div.paint-drip > div.paint-goo > div.paint-pour > span.paint-band) (caught mid-way through a scroll-linked animation)",
+     "stop": 1,
+     "crop": "1440-11-spill.jpg",
+     "fix": "keep the box inside the panel it starts on: shrink it, or grow the panel to hold it"
+    },
+    {
+     "check": "spill",
+     "sev": "WARN",
+     "sel": "div.paint-drip > div.paint-goo > div.paint-pour > span.paint-bump:nth-of-type(6)",
+     "text": "",
+     "msg": "runs 50px past the bottom edge of the panel it sits on (div.paint-drip > div.paint-goo > div.paint-pour > span.paint-band) (caught mid-way through a scroll-linked animation)",
+     "stop": 1,
+     "crop": "1440-12-spill.jpg",
+     "fix": "keep the box inside the panel it starts on: shrink it, or grow the panel to hold it"
+    },
+    {
+     "check": "spill",
+     "sev": "WARN",
+     "sel": "div.paint-drip > div.paint-goo > div.paint-pour > span.paint-drop:nth-of-type(9)",
+     "text": "",
+     "msg": "runs 76px past the bottom edge of the panel it sits on (div.paint-drip > div.paint-goo > div.paint-pour > span.paint-bump:nth-of-type(3)) (caught mid-way through a scroll-linked animation)",
+     "stop": 1,
+     "crop": "1440-13-spill.jpg",
+     "fix": "keep the box inside the panel it starts on: shrink it, or grow the panel to hold it"
+    },
+    {
+     "check": "spill",
+     "sev": "WARN",
+     "sel": "div.paint-drip > div.paint-goo > div.paint-pour > span.paint-drop:nth-of-type(11)",
+     "text": "",
+     "msg": "runs 100px past the bottom edge of the panel it sits on (div.paint-drip > div.paint-goo > div.paint-pour > span.paint-band) (caught mid-way through a scroll-linked animation)",
+     "stop": 1,
+     "crop": "1440-14-spill.jpg",
+     "fix": "keep the box inside the panel it starts on: shrink it, or grow the panel to hold it"
+    },
+    {
+     "check": "spill",
+     "sev": "WARN",
+     "sel": "div.paint-drip > div.paint-goo > div.paint-pour > span.paint-drop:nth-of-type(13)",
+     "text": "",
+     "msg": "runs 80px past the bottom edge of the panel it sits on (div.paint-drip > div.paint-goo > div.paint-pour > span.paint-band) (caught mid-way through a scroll-linked animation)",
+     "stop": 1,
+     "crop": "1440-15-spill.jpg",
+     "fix": "keep the box inside the panel it starts on: shrink it, or grow the panel to hold it"
+    },
+    {
+     "check": "spill",
+     "sev": "WARN",
+     "sel": "div.paint-drip > div.paint-goo > div.paint-pour > span.paint-drop:nth-of-type(14)",
+     "text": "",
+     "msg": "runs 70px past the bottom edge of the panel it sits on (div.paint-drip > div.paint-goo > div.paint-pour > span.paint-bump:nth-of-type(6)) (caught mid-way through a scroll-linked animation)",
+     "stop": 1,
+     "crop": "1440-16-spill.jpg",
+     "fix": "keep the box inside the panel it starts on: shrink it, or grow the panel to hold it"
+    },
+    {
+     "check": "spill",
+     "sev": "WARN",
+     "sel": "div#portfolio > div.portfolio-content > div.portfolio-tabs > span.portfolio-tab-indicator",
+     "text": "",
+     "msg": "runs 81px past the left edge of the panel it sits on (div.paint-drip > div.paint-goo > div.paint-pour > span.paint-drop:nth-of-type(11)) (caught mid-way through a scroll-linked animation)",
+     "stop": 1,
+     "crop": "1440-17-spill.jpg",
+     "fix": "keep the box inside the panel it starts on: shrink it, or grow the panel to hold it"
+    },
+    {
+     "check": "spill",
+     "sev": "WARN",
+     "sel": "footer.site-footer > a.back-to-top > i.fas.fa-arrow-up",
+     "text": "",
+     "msg": "runs 32px past the top edge of the panel it sits on (footer.site-footer) (caught mid-way through a scroll-linked animation)",
+     "stop": 4,
+     "crop": "1440-45-spill.jpg",
+     "fix": "keep the box inside the panel it starts on: shrink it, or grow the panel to hold it"
+    },
+    {
+     "check": "cut-text",
+     "sev": "WARN",
+     "sel": "div.portfolio-content > div.portfolio-tabs > button.portfolio-tab:nth-of-type(2) > span",
+     "text": "Projects",
+     "msg": "sits across the edge of a panel behind it (caught mid-way through a scroll-linked animation)",
+     "stop": 1,
+     "crop": "1440-18-cut-text.jpg",
+     "fix": "give the text room: no overflow clipping a line, no line past its box"
+    },
+    {
+     "check": "scroll-linked",
+     "sev": "WARN",
+     "sel": "footer.site-footer > a.back-to-top",
+     "text": "Go back up",
+     "msg": "moves with the scroll and changes back when the scroll goes back (moves, opacity), eased after the scroll stops",
+     "stop": 4,
+     "crop": "1440-46-scroll-linked.jpg",
+     "fix": "remove the scroll-driven motion; motion lives inside a visual as a small loop"
+    },
+    {
+     "check": "copy-actions",
+     "sev": "WARN",
+     "sel": "(the page)",
+     "text": "",
+     "msg": "the main action \"Get in touch\" does not read word for word the same in the nav or hero and the closing section",
+     "stop": null,
+     "fix": "few actions, one wording: at most 2 in the hero, the main action word for word in nav, hero and close"
+    },
+    {
+     "check": "heading-scale",
+     "sev": "WARN",
+     "sel": "(the page)",
+     "text": "",
+     "msg": "the page has no visible h1",
+     "stop": null,
+     "fix": "size headings by level: the h1 largest, one size per level, each level below the one above"
+    },
+    {
+     "check": "top-stagger",
+     "sev": "WARN",
+     "sel": "div.portfolio-content > div.portfolio-carousel-layout > div.portfolio-carousel-container > div.portfolio-carousel",
+     "text": "Diploma Thesis For my diploma thesis at DPSD, Un",
+     "msg": "2 boxes side by side start at different heights (+0, +33px) (caught mid-way through a scroll-linked animation)",
+     "stop": 2,
+     "crop": "1440-24-top-stagger.jpg",
+     "fix": "align the tops of the boxes in the row (one floor, one ceiling)"
+    },
+    {
+     "check": "centre-axis",
+     "sev": "WARN",
+     "sel": "div.contact-info > div.contact-details > p.contact-phone > span:nth-of-type(2)",
+     "text": "Contact at +30 6948192740",
+     "msg": "centred text 31px right of the middle of its column (1154px against 1124px) (caught mid-way through a scroll-linked animation)",
+     "stop": 3,
+     "crop": "1440-33-centre-axis.jpg",
+     "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid"
+    },
+    {
+     "check": "centre-axis",
+     "sev": "WARN",
+     "sel": "div.contact-wrapper > div.contact-info > div.contact-details > p.contact-email",
+     "text": "argiris.sergiannis@gmail.com",
+     "msg": "centred text 31px right of the middle of its column (1154px against 1124px) (caught mid-way through a scroll-linked animation)",
+     "stop": 3,
+     "crop": "1440-34-centre-axis.jpg",
+     "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid"
+    },
+    {
+     "check": "contrast",
+     "sev": "WARN",
+     "sel": "div.portfolio-slide:nth-of-type(2) > div.portfolio-image-container > div.portfolio-text-content.overlay > h3.portfolio-item-title",
+     "text": "Internship",
+     "stop": 1,
+     "msg": "large text over a effect reads at 1.6:1 at its worst tenth (needs 3:1), on a busy ground (caught mid-way through a scroll-linked animation)",
+     "crop": "1440-19-contrast.jpg",
+     "fix": "put the text on a calm part of the picture, or on a solid panel"
+    },
+    {
+     "check": "nav-family",
+     "sev": "WARN",
+     "sel": "div.toolbar",
+     "text": "",
+     "stop": 3,
+     "msg": "the nav changes form as the page scrolls: div.toolbar.dark-mode gives way to div.toolbar",
+     "crop": "1440-35-nav-family.jpg",
+     "fix": "keep one nav on every screen: the same bar, fill, links and type"
+    },
+    {
+     "check": "nav-labels",
+     "sev": "WARN",
+     "sel": "div.toolbar.dark-mode > nav.toolbar-menu > a:nth-of-type(4)",
+     "text": "Contact",
+     "msg": "\"Contact\" opens a section headed \"Get in touch\"",
+     "stop": null,
+     "fix": "name each nav link after the heading of the section it opens"
+    },
+    {
+     "check": "label-centre",
+     "sev": "WARN",
+     "sel": "div#about-pane-who > div.download-links.reveal-item > a.download-link.cv-link",
+     "text": "Download CV",
+     "msg": "its label sits 29px off-centre (59px of room at the left, 30px at the right) (caught mid-way through a scroll-linked animation) (and 1 more like it: \"Download portfolio\")",
+     "stop": 3,
+     "crop": "1440-36-label-centre.jpg",
+     "fix": "centre the label in its button, or fill the empty side with an icon"
+    },
+    {
+     "check": "grounds",
+     "sev": "WARN",
+     "sel": "div#main-content",
+     "text": "Argyris Sergiannis",
+     "msg": "5 flat grounds across the page (#f5efe6 section, #ffffff section, #183b3b section, #eaf4f2 section, #1f4747 footer): three at most (the base, a surface, an inverse)",
+     "stop": 0,
+     "crop": "1440-04-grounds.jpg",
+     "fix": "three flat grounds at most (the base, one surface, one inverse): lay the other bands on one of them"
+    },
+    {
+     "check": "hero-enter",
+     "sev": "WARN",
+     "sel": "div#hero",
+     "text": "",
+     "msg": "the hero does not enter on load: no data-enter on the hero and no head line setting html.m-enter (motion.md, The hero's entrance)",
+     "fix": "put data-enter on the hero <section> and keep the head line from starter.html that sets html.m-enter",
+     "stop": 0,
+     "crop": "1440-05-hero-enter.jpg"
+    },
+    {
+     "check": "moment-none",
+     "sev": "WARN",
+     "sel": "(the page)",
+     "text": "",
+     "msg": "a service page (--type) deals no moment: every kind carries one, two on a long page (moments.md)",
+     "fix": "deal one (moments.mjs pick --page service --photo) and mount it in its own section",
+     "stop": null
+    },
+    {
+     "check": "skip-link",
+     "sev": "WARN",
+     "sel": "div.toolbar.dark-mode:nth-of-type(1) > a.site-logo",
+     "text": "Argyris Sergiannis – back to home",
+     "msg": "the first Tab stop is \"Argyris Sergiannis – back to home\", not a skip link: a keyboard user tabs through the whole nav on every visit",
+     "stop": null,
+     "fix": "add the starter's skip link as the header's first child: <a class=\"skip-link\" href=\"#top\">Skip to content</a>"
+    },
+    {
+     "check": "page-meta",
+     "sev": "WARN",
+     "sel": "head",
+     "text": "Portfolio - Argiris Sergiannis",
+     "msg": "no <meta name=\"description\">: a search result and a shared link show a scrap of the page instead",
+     "stop": null,
+     "fix": "write a <title> \"Name: what it is for whom or where\" and a one-sentence description in other words (starter.html)"
+    },
+    {
+     "check": "share-meta",
+     "sev": "WARN",
+     "sel": "head",
+     "text": "",
+     "msg": "the head lacks og:title, og:description, og:image, twitter:card, theme-color: a shared link shows no picture or title of its own",
+     "stop": null,
+     "fix": "copy the head block of starter.html: og tags, twitter:card, the icon and theme-color (references/system.md, Head)"
+    },
+    {
+     "check": "reduced-motion",
+     "sev": "FAIL",
+     "sel": "div#main-content",
+     "text": "Argyris Sergiannis",
+     "msg": "with reduced motion asked for, it still animates in as it comes on screen (opacity, 500 ms)",
+     "crop": "1440-rm-01-reduced-motion.jpg",
+     "fix": "under prefers-reduced-motion: reduce, show every reveal in its finished state and hold every loop on its finished picture"
+    },
+    {
+     "check": "reduced-motion",
+     "sev": "FAIL",
+     "sel": "div#portfolio",
+     "text": "My work Noteworthy Projects Diploma Thesis For m",
+     "msg": "with reduced motion asked for, it still animates in as it comes on screen (opacity, 500 ms)",
+     "crop": "1440-rm-02-reduced-motion.jpg",
+     "fix": "under prefers-reduced-motion: reduce, show every reveal in its finished state and hold every loop on its finished picture"
+    },
+    {
+     "check": "reduced-motion",
+     "sev": "FAIL",
+     "sel": "div#about-me",
+     "text": "Who am I I work on Specializing in user-centric ",
+     "msg": "with reduced motion asked for, it still animates in as it comes on screen (opacity, 500 ms)",
+     "crop": "1440-rm-03-reduced-motion.jpg",
+     "fix": "under prefers-reduced-motion: reduce, show every reveal in its finished state and hold every loop on its finished picture"
+    },
+    {
+     "check": "reduced-motion",
+     "sev": "FAIL",
+     "sel": "section#contact",
+     "text": "Get in touch Contact Information Contact at +30 ",
+     "msg": "with reduced motion asked for, it still animates in as it comes on screen (opacity, 500 ms)",
+     "crop": "1440-rm-04-reduced-motion.jpg",
+     "fix": "under prefers-reduced-motion: reduce, show every reveal in its finished state and hold every loop on its finished picture"
+    },
+    {
+     "check": "reduced-motion",
+     "sev": "FAIL",
+     "sel": "footer.site-footer > a.back-to-top",
+     "text": "Go back up",
+     "msg": "with reduced motion asked for, it still animates in as it comes on screen (opacity, 300 ms)",
+     "crop": "1440-rm-05-reduced-motion.jpg",
+     "fix": "under prefers-reduced-motion: reduce, show every reveal in its finished state and hold every loop on its finished picture"
+    },
+    {
+     "check": "hidden-content",
+     "sev": "FAIL",
+     "sel": "div#about-pane-who > p.reveal-item",
+     "text": "Specializing in user-centric product design, I cra",
+     "msg": "with no IntersectionObserver callback (a script that never gets that far) 3 lines stay hidden on screen 3, 4 s after load (opacity 0): \"Download CV\", \"Download portfolio\": the page shows it only when a script reveals it",
+     "crop": "1440-io-01-hidden-content.jpg",
+     "fix": "show the content at rest: the hidden state only under a class the script adds on its live path, never in the plain CSS (prefers-reduced-motion and a script that never runs show the finished page)"
+    },
+    {
+     "check": "hidden-content",
+     "sev": "FAIL",
+     "sel": "footer.site-footer > a.back-to-top > span.back-to-top-label",
+     "text": "Go back up",
+     "msg": "with no IntersectionObserver callback (a script that never gets that far) it stays hidden on screen 5, 4 s after load (opacity 0): the page shows it only when a script reveals it",
+     "crop": "1440-io-02-hidden-content.jpg",
+     "fix": "show the content at rest: the hidden state only under a class the script adds on its live path, never in the plain CSS (prefers-reduced-motion and a script that never runs show the finished page)"
+    },
+    {
+     "check": "hidden-content",
+     "sev": "FAIL",
+     "sel": "div#portfolio > div.portfolio-content > h2.portfolio-title",
+     "text": "My work",
+     "msg": "with scripts switched off (a blocked or failed script) 8 lines stay hidden on screen 2, 1.5 s after load (opacity 0): \"Noteworthy\", \"Projects\", \"the photograph thesi\": the page shows it only when a script reveals it",
+     "crop": "1440-nojs-01-hidden-content.jpg",
+     "fix": "show the content at rest: the hidden state only under a class the script adds on its live path, never in the plain CSS (prefers-reduced-motion and a script that never runs show the finished page)"
+    },
+    {
+     "check": "hidden-content",
+     "sev": "FAIL",
+     "sel": "div.about-me-content > div.about-layout > div.about-avatar > img.about-avatar-img",
+     "text": "the photograph cv-image.webp",
+     "msg": "with scripts switched off (a blocked or failed script) 6 lines stay hidden on screen 3, 1.5 s after load (opacity 0): \"Who am I\", \"I work on\", \"Specializing in user\": the page shows it only when a script reveals it",
+     "crop": "1440-nojs-02-hidden-content.jpg",
+     "fix": "show the content at rest: the hidden state only under a class the script adds on its live path, never in the plain CSS (prefers-reduced-motion and a script that never runs show the finished page)"
+    },
+    {
+     "check": "hidden-content",
+     "sev": "FAIL",
+     "sel": "section#contact > div.contact-content > h2.contact-title",
+     "text": "Get in touch",
+     "msg": "with scripts switched off (a blocked or failed script) 8 lines stay hidden on screen 4, 1.5 s after load (opacity 0): \"Contact Information\", \"Contact at +30 69481\", \"argiris.sergiannis@g\": the page shows it only when a script reveals it",
+     "crop": "1440-nojs-03-hidden-content.jpg",
+     "fix": "show the content at rest: the hidden state only under a class the script adds on its live path, never in the plain CSS (prefers-reduced-motion and a script that never runs show the finished page)"
+    },
+    {
+     "check": "hidden-content",
+     "sev": "FAIL",
+     "sel": "div.contact-wrapper > div.contact-info > form.contact-form > button.contact-send",
+     "text": "Send",
+     "msg": "with scripts switched off (a blocked or failed script) it stays hidden on screen 5, 1.5 s after load (opacity 0): the page shows it only when a script reveals it",
+     "crop": "1440-nojs-04-hidden-content.jpg",
+     "fix": "show the content at rest: the hidden state only under a class the script adds on its live path, never in the plain CSS (prefers-reduced-motion and a script that never runs show the finished page)"
+    },
+    {
+     "check": "section-height",
+     "sev": "FAIL",
+     "sel": "footer.site-footer",
+     "text": "Go back up Copyright © 2026 Argiris Serg",
+     "msg": "the section is 237px tall (0.3 screens), 663px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+     "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+     "rule": "SR-2 T-height",
+     "crop": "1440-rhythm-01-section-height.jpg"
+    },
+    {
+     "check": "section-height",
+     "sev": "FAIL",
+     "sel": "footer.site-footer",
+     "text": "Go back up Copyright © 2026 Argiris Serg",
+     "msg": "the section starts at 3775px, 175px below the screen grid (4 x 900px): sections start on whole screens (SR-2)",
+     "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
+     "rule": "SR-2 T-grid",
+     "crop": "1440-rhythm-02-section-height.jpg"
+    },
+    {
+     "check": "section-height",
+     "sev": "FAIL",
+     "sel": "footer.site-footer",
+     "text": "Go back up Copyright © 2026 Argiris Serg",
+     "msg": "the section's content does not fit it: its lowest content ends 202px below its top, past 165px (the section less 72px of bottom padding) (SR-2)",
+     "fix": "fit the content above the section's bottom padding (--padb), or make it two screens (.g2) in two groups",
+     "rule": "SR-2 T-fit",
+     "crop": "1440-rhythm-03-section-height.jpg"
+    },
+    {
+     "check": "container-edges",
+     "sev": "FAIL",
+     "sel": "footer.site-footer",
+     "text": "Go back up Copyright © 2026 Argiris Serg",
+     "msg": "the content of section 2 runs 120px from the left and 120px from the right (read from its outermost blocks: no .wrap): the page's container starts at 44px (one container, equal margins, 2px either way) (SR-6)",
+     "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+     "rule": "SR-6 T1-margins",
+     "crop": "1440-rhythm-04-container-edges.jpg"
+    },
+    {
+     "check": "container-edges",
+     "sev": "FAIL",
+     "sel": "div#main-content",
+     "text": "Argyris Sergiannis Scroll down (or use t",
+     "msg": "the content of section 1 runs 44px from the left and 44px from the right (read from its outermost blocks: no .wrap): the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (SR-6)",
+     "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+     "rule": "SR-6 T1-margins",
+     "crop": "1440-rhythm-05-container-edges.jpg"
+    },
+    {
+     "check": "container-edges",
+     "sev": "FAIL",
+     "sel": "div.toolbar.dark-mode",
+     "text": "Home My work About Contact Change langua",
+     "msg": "a <div> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)",
+     "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+     "rule": "SR-6 T1-structure",
+     "crop": "1440-rhythm-06-container-edges.jpg"
+    },
+    {
+     "check": "container-edges",
+     "sev": "FAIL",
+     "sel": "div#main-content",
+     "text": "Argyris Sergiannis Scroll down (or use t",
+     "msg": "a <div> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)",
+     "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+     "rule": "SR-6 T1-structure",
+     "crop": "1440-rhythm-07-container-edges.jpg"
+    },
+    {
+     "check": "container-edges",
+     "sev": "FAIL",
+     "sel": "footer.site-footer",
+     "text": "Go back up Copyright © 2026 Argiris Serg",
+     "msg": "a <footer> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (and 2 more like it: \"Argyris Sergiannis Scrol\", \"Go back up Copyright © 2\") (SR-6)",
+     "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+     "rule": "SR-6 T1-structure",
+     "crop": "1440-rhythm-08-container-edges.jpg"
+    },
+    {
+     "check": "container-edges",
+     "sev": "FAIL",
+     "sel": "div.footer-content > div.footer-main > div.footer-info > p",
+     "text": "Copyright © 2026 Argiris Sergiannis",
+     "msg": "1 text block starts on a left line at x 526, 482px from the container's left: text starts on the container's left, or on one split line (x 617, 732, 847) (SR-6)",
+     "fix": "start the text on the container's left, or on the one split line every split shares",
+     "rule": "SR-6 T3-left-lines",
+     "crop": "1440-rhythm-09-container-edges.jpg"
+    },
+    {
+     "check": "container-edges",
+     "sev": "FAIL",
+     "sel": "div.footer-content > div.footer-main > div.footer-info > p",
+     "text": "Copyright © 2026 Argiris Sergiannis",
+     "msg": "\"Copyright © 2026 Argiris Sergian\" is set centred across 1200px, over half the 1200px container: text that wide is set left (SR-6)",
+     "fix": "set the text left (text-align: start)",
+     "rule": "SR-6 T4-alignment",
+     "crop": "1440-rhythm-10-container-edges.jpg"
+    },
+    {
+     "check": "section-height",
+     "sev": "FAIL",
+     "sel": "footer.site-footer",
+     "text": "Go back up Copyright © 2026 Argiris Serg",
+     "msg": "with every answer and tab open, the section's content does not fit it: its lowest content ends 202px below its top, past 165px (the section less 72px of bottom padding) (SR-2)",
+     "fix": "show answers and panels open and size the section for its open content, or make it two screens (.g2)",
+     "rule": "SR-2 T-fit-expanded",
+     "crop": "1440-rhythm-11-section-height.jpg"
+    },
+    {
+     "check": "section-height",
+     "sev": "FAIL",
+     "sel": "footer.site-footer",
+     "text": "Go back up Copyright © 2026 Argiris Serg",
+     "msg": "with every answer and tab open, the section starts at 4037px, 437px below the screen grid (4 x 900px): sections start on whole screens (SR-2)",
+     "fix": "size each section for its content with every answer and tab open, so the tops below stay on whole screens",
+     "rule": "SR-2 T-grid-expanded",
+     "crop": "1440-rhythm-12-section-height.jpg"
+    },
+    {
+     "check": "section-height",
+     "sev": "FAIL",
+     "sel": "footer.site-footer",
+     "text": "Go back up Copyright © 2026 Argiris Serg",
+     "msg": "with every answer and tab open the section is 237px tall, not 237px, and starts at 4037px, not 3775px: nothing in a section may change its height after load (SR-2)",
+     "fix": "show every answer and panel open from the start (no accordion, no tabs that resize), so nothing changes a section's height after load",
+     "rule": "SR-2 T-height-change",
+     "crop": "1440-rhythm-13-section-height.jpg"
+    },
+    {
+     "check": "section-height",
+     "sev": "FAIL",
+     "sel": "div.about-me-content > div.about-layout > div.portfolio-tabs.about-tabs > button.portfolio-tab.active",
+     "text": "I work on",
+     "msg": "opening \"I work on\" changes div#portfolio from 990 to 1018px: nothing in a section may change its height after load (SR-2)",
+     "fix": "show every answer and panel open from the start (no accordion, no tabs that resize), so nothing changes a section's height after load",
+     "rule": "SR-2 T-height-change",
+     "crop": "1440-rhythm-14-section-height.jpg"
+    },
+    {
+     "check": "section-height",
+     "sev": "FAIL",
+     "sel": "div#about-me",
+     "text": "",
+     "msg": "after every answer and tab was opened the page kept changing: div#about-me from 947 to 1181px: nothing in a section may change its height after load (SR-2)",
+     "fix": "show every answer and panel open from the start (no accordion, no tabs that resize), so nothing changes a section's height after load",
+     "rule": "SR-2 T-height-change"
+    }
+   ],
+   "glAsked": 0
+  },
+  {
+   "width": 1024,
+   "height": 768,
+   "screens": 6,
+   "held": 0,
+   "errors": [],
+   "findings": [
+    {
+     "check": "flush",
+     "sev": "FAIL",
+     "sel": "footer.site-footer > a.back-to-top > i.fas.fa-arrow-up",
+     "text": "",
+     "msg": "its first line sits -32px under the top edge of footer.site-footer, where the ground changes",
+     "stop": 5,
+     "crop": "1024-35-flush.jpg",
+     "fix": "give the section its padding at the edge where the ground changes (the closing call keeps a clear gap above the footer)"
+    },
+    {
+     "check": "nav",
+     "sev": "FAIL",
+     "sel": "(the first screen)",
+     "text": "",
+     "stop": 0,
+     "msg": "no nav bar across the top of the first screen (a header with the brand, the section links and the main action)",
+     "fix": "make the nav one bar from the content's left edge to its right edge, with every link and action inside it"
+    },
+    {
+     "check": "scroll-linked",
+     "sev": "FAIL",
+     "sel": "div#main-content",
+     "text": "Argyris Sergiannis",
+     "msg": "fades with the scroll and changes back when the scroll goes back (opacity), eased after the scroll stops",
+     "stop": 0,
+     "crop": "1024-01-scroll-linked.jpg",
+     "fix": "remove the scroll-driven motion; motion lives inside a visual as a small loop"
+    },
+    {
+     "check": "scroll-linked",
+     "sev": "FAIL",
+     "sel": "div#portfolio",
+     "text": "My work Noteworthy Projects Diploma Thesis For m",
+     "msg": "fades with the scroll and changes back when the scroll goes back (opacity), eased after the scroll stops; 1 more part of this section change with the scroll too (h2.portfolio-title)",
+     "stop": 1,
+     "crop": "1024-05-scroll-linked.jpg",
+     "fix": "remove the scroll-driven motion; motion lives inside a visual as a small loop"
+    },
+    {
+     "check": "scroll-linked",
+     "sev": "FAIL",
+     "sel": "div#about-me",
+     "text": "Who am I I work on Specializing in user-centric ",
+     "msg": "fades with the scroll and changes back when the scroll goes back (opacity), eased after the scroll stops",
+     "stop": 3,
+     "crop": "1024-24-scroll-linked.jpg",
+     "fix": "remove the scroll-driven motion; motion lives inside a visual as a small loop"
+    },
+    {
+     "check": "scroll-linked",
+     "sev": "FAIL",
+     "sel": "section#contact",
+     "text": "Get in touch Contact Information Contact at +30 ",
+     "msg": "fades with the scroll and changes back when the scroll goes back (opacity), eased after the scroll stops",
+     "stop": 4,
+     "crop": "1024-30-scroll-linked.jpg",
+     "fix": "remove the scroll-driven motion; motion lives inside a visual as a small loop"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "div#portfolio",
+     "text": "My work Noteworthy Projects Diploma Thesis For m",
+     "msg": "starts \"opacity\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 1,
+     "crop": "1024-06-scroll-reveal.jpg",
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "div#about-me",
+     "text": "Who am I I work on Specializing in user-centric ",
+     "msg": "starts \"opacity\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 3,
+     "crop": "1024-25-scroll-reveal.jpg",
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "footer.site-footer",
+     "text": "Go back up Copyright © 2026 Argiris Sergiannis",
+     "msg": "starts \"opacity\" (0.6 s) the moment it is scrolled into view (an IntersectionObserver) on a.back-to-top",
+     "stop": 5,
+     "crop": "1024-36-scroll-reveal.jpg",
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "no-visual",
+     "sev": "FAIL",
+     "sel": "div#about-me",
+     "text": "Visual Arts",
+     "msg": "pictures, effects and mocks cover 7% of this section; a feature section needs a visual (about 25% or more)",
+     "stop": 3,
+     "crop": "1024-26-no-visual.jpg",
+     "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits"
+    },
+    {
+     "check": "cta",
+     "sev": "FAIL",
+     "sel": "div#main-content",
+     "text": "",
+     "msg": "the hero has no button (the nav's does not count)",
+     "stop": 0,
+     "crop": "1024-02-cta.jpg",
+     "fix": "add the action: a button in the hero, one on every priced item, one in the closing section"
+    },
+    {
+     "check": "cta",
+     "sev": "FAIL",
+     "sel": "section#contact",
+     "text": "Get in touch",
+     "msg": "the last section before the footer ends with no button",
+     "stop": 4,
+     "crop": "1024-31-cta.jpg",
+     "fix": "add the action: a button in the hero, one on every priced item, one in the closing section"
+    },
+    {
+     "check": "text-contrast",
+     "sev": "FAIL",
+     "sel": "div#about-pane-who > div.download-links.reveal-item > a.download-link.cv-link > span",
+     "text": "Download CV",
+     "stop": 3,
+     "msg": "a caption, label or muted line in #147d78 on #183b3b reads 2.45:1 (needs 4.5:1); 2 like it, like \"Download portfolio\"",
+     "crop": "1024-27-text-contrast.jpg",
+     "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels"
+    },
+    {
+     "check": "text-contrast",
+     "sev": "FAIL",
+     "sel": "div.contact-wrapper > div.contact-info > div.contact-details > p.contact-email",
+     "text": "argiris.sergiannis@gmail.com",
+     "stop": 4,
+     "msg": "a caption, label or muted line in #147d78 on #eaf4f2 reads 4.42:1 (needs 4.5:1)",
+     "crop": "1024-32-text-contrast.jpg",
+     "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels"
+    },
+    {
+     "check": "section-gaps",
+     "sev": "FAIL",
+     "sel": "div#portfolio / div#about-me",
+     "text": "",
+     "stop": 2,
+     "msg": "195px between these sections, +75% against the median 112px of gaps at a change of ground",
+     "crop": "1024-18-section-gaps.jpg",
+     "fix": "use one gap between sections (all within 25% of each other)"
+    },
+    {
+     "check": "section-gaps",
+     "sev": "FAIL",
+     "sel": "section#contact / footer.site-footer",
+     "text": "",
+     "stop": 5,
+     "msg": "28px between these sections, -75% against the median 112px",
+     "crop": "1024-37-section-gaps.jpg",
+     "fix": "use one gap between sections (all within 25% of each other)"
+    },
+    {
+     "check": "photo-upscale",
+     "sev": "FAIL",
+     "sel": "div.portfolio-carousel > div.portfolio-slide.active > div.portfolio-image-container > img.portfolio-image-item",
+     "text": "img: Diploma thesis: panic-detection bracelet and",
+     "msg": "thesis-1.webp: 462x258 shown at 750x422, blown up 1.64x",
+     "stop": 2,
+     "crop": "1024-19-photo-upscale.jpg",
+     "fix": "use a source at least as wide as the picture is shown (twice that for sharp screens)"
+    },
+    {
+     "check": "photo-upscale",
+     "sev": "FAIL",
+     "sel": "div.portfolio-carousel > div.portfolio-slide:nth-of-type(2) > div.portfolio-image-container > img.portfolio-image-item",
+     "text": "img: ANASA smart breathing shirt by ATRIDE",
+     "msg": "internship-1.webp: 436x538 shown at 638x359, blown up 1.46x",
+     "stop": 2,
+     "crop": "1024-20-photo-upscale.jpg",
+     "fix": "use a source at least as wide as the picture is shown (twice that for sharp screens)"
+    },
+    {
+     "check": "empty-visual",
+     "sev": "WARN",
+     "sel": "div#main-content > canvas.hero-ripples",
+     "text": "",
+     "stop": 0,
+     "msg": "the canvas shows nothing here: with it hidden the screen looks the same (it draws nothing over its ground), so the visitor sees only the ground behind it (caught mid-way through a scroll-linked animation)",
+     "crop": "1024-03-empty-visual.jpg",
+     "fix": "make the visual draw at every width: a picture that loads, an effect that renders, or its still fallback; never an empty frame"
+    },
+    {
+     "check": "spill",
+     "sev": "WARN",
+     "sel": "div.paint-drip > div.paint-goo > div.paint-pour > span.paint-bump:nth-of-type(2)",
+     "text": "",
+     "msg": "runs 47px past the bottom edge of the panel it sits on (div.paint-drip > div.paint-goo > div.paint-pour > span.paint-band) (caught mid-way through a scroll-linked animation)",
+     "stop": 1,
+     "crop": "1024-07-spill.jpg",
+     "fix": "keep the box inside the panel it starts on: shrink it, or grow the panel to hold it"
+    },
+    {
+     "check": "spill",
+     "sev": "WARN",
+     "sel": "div.paint-drip > div.paint-goo > div.paint-pour > span.paint-bump:nth-of-type(3)",
+     "text": "",
+     "msg": "runs 54px past the bottom edge of the panel it sits on (div.paint-drip > div.paint-goo > div.paint-pour > span.paint-band) (caught mid-way through a scroll-linked animation)",
+     "stop": 1,
+     "crop": "1024-08-spill.jpg",
+     "fix": "keep the box inside the panel it starts on: shrink it, or grow the panel to hold it"
+    },
+    {
+     "check": "spill",
+     "sev": "WARN",
+     "sel": "div.paint-drip > div.paint-goo > div.paint-pour > span.paint-bump:nth-of-type(4)",
+     "text": "",
+     "msg": "runs 144px past the right edge of the panel it sits on (div.paint-drip > div.paint-goo > div.paint-pour > span.paint-bump:nth-of-type(3)) (caught mid-way through a scroll-linked animation)",
+     "stop": 1,
+     "crop": "1024-09-spill.jpg",
+     "fix": "keep the box inside the panel it starts on: shrink it, or grow the panel to hold it"
+    },
+    {
+     "check": "spill",
+     "sev": "WARN",
+     "sel": "div.paint-drip > div.paint-goo > div.paint-pour > span.paint-bump:nth-of-type(5)",
+     "text": "",
+     "msg": "runs 58px past the bottom edge of the panel it sits on (div.paint-drip > div.paint-goo > div.paint-pour > span.paint-band) (caught mid-way through a scroll-linked animation)",
+     "stop": 1,
+     "crop": "1024-10-spill.jpg",
+     "fix": "keep the box inside the panel it starts on: shrink it, or grow the panel to hold it"
+    },
+    {
+     "check": "spill",
+     "sev": "WARN",
+     "sel": "div.paint-drip > div.paint-goo > div.paint-pour > span.paint-bump:nth-of-type(6)",
+     "text": "",
+     "msg": "runs 205px past the right edge of the panel it sits on (div.paint-drip > div.paint-goo > div.paint-pour > span.paint-bump:nth-of-type(5)) (caught mid-way through a scroll-linked animation)",
+     "stop": 1,
+     "crop": "1024-11-spill.jpg",
+     "fix": "keep the box inside the panel it starts on: shrink it, or grow the panel to hold it"
+    },
+    {
+     "check": "spill",
+     "sev": "WARN",
+     "sel": "div.paint-drip > div.paint-goo > div.paint-pour > span.paint-bump:nth-of-type(7)",
+     "text": "",
+     "msg": "runs 96px past the right edge of the panel it sits on (div.paint-drip > div.paint-goo > div.paint-pour > span.paint-bump:nth-of-type(6)) (caught mid-way through a scroll-linked animation)",
+     "stop": 1,
+     "crop": "1024-12-spill.jpg",
+     "fix": "keep the box inside the panel it starts on: shrink it, or grow the panel to hold it"
+    },
+    {
+     "check": "spill",
+     "sev": "WARN",
+     "sel": "div.paint-drip > div.paint-goo > div.paint-pour > span.paint-drop:nth-of-type(9)",
+     "text": "",
+     "msg": "runs 76px past the bottom edge of the panel it sits on (div.paint-drip > div.paint-goo > div.paint-pour > span.paint-bump:nth-of-type(3)) (caught mid-way through a scroll-linked animation)",
+     "stop": 1,
+     "crop": "1024-13-spill.jpg",
+     "fix": "keep the box inside the panel it starts on: shrink it, or grow the panel to hold it"
+    },
+    {
+     "check": "spill",
+     "sev": "WARN",
+     "sel": "div.paint-drip > div.paint-goo > div.paint-pour > span.paint-drop:nth-of-type(11)",
+     "text": "",
+     "msg": "runs 100px past the bottom edge of the panel it sits on (div.paint-drip > div.paint-goo > div.paint-pour > span.paint-band) (caught mid-way through a scroll-linked animation)",
+     "stop": 1,
+     "crop": "1024-14-spill.jpg",
+     "fix": "keep the box inside the panel it starts on: shrink it, or grow the panel to hold it"
+    },
+    {
+     "check": "spill",
+     "sev": "WARN",
+     "sel": "div.paint-drip > div.paint-goo > div.paint-pour > span.paint-drop:nth-of-type(13)",
+     "text": "",
+     "msg": "runs 80px past the bottom edge of the panel it sits on (div.paint-drip > div.paint-goo > div.paint-pour > span.paint-band) (caught mid-way through a scroll-linked animation)",
+     "stop": 1,
+     "crop": "1024-15-spill.jpg",
+     "fix": "keep the box inside the panel it starts on: shrink it, or grow the panel to hold it"
+    },
+    {
+     "check": "spill",
+     "sev": "WARN",
+     "sel": "div.paint-drip > div.paint-goo > div.paint-pour > span.paint-drop:nth-of-type(14)",
+     "text": "",
+     "msg": "runs 70px past the bottom edge of the panel it sits on (div.paint-drip > div.paint-goo > div.paint-pour > span.paint-bump:nth-of-type(6)) (caught mid-way through a scroll-linked animation)",
+     "stop": 1,
+     "crop": "1024-16-spill.jpg",
+     "fix": "keep the box inside the panel it starts on: shrink it, or grow the panel to hold it"
+    },
+    {
+     "check": "spill",
+     "sev": "WARN",
+     "sel": "div#portfolio > div.portfolio-content > div.portfolio-tabs",
+     "text": "Noteworthy Projects",
+     "msg": "runs 214px past the right edge of the panel it sits on (div.paint-drip > div.paint-goo > div.paint-pour > span.paint-bump:nth-of-type(4)) (caught mid-way through a scroll-linked animation)",
+     "stop": 1,
+     "crop": "1024-17-spill.jpg",
+     "fix": "keep the box inside the panel it starts on: shrink it, or grow the panel to hold it"
+    },
+    {
+     "check": "spill",
+     "sev": "WARN",
+     "sel": "footer.site-footer > a.back-to-top > i.fas.fa-arrow-up",
+     "text": "",
+     "msg": "runs 32px past the top edge of the panel it sits on (footer.site-footer) (caught mid-way through a scroll-linked animation)",
+     "stop": 5,
+     "crop": "1024-38-spill.jpg",
+     "fix": "keep the box inside the panel it starts on: shrink it, or grow the panel to hold it"
+    },
+    {
+     "check": "cut-text",
+     "sev": "WARN",
+     "sel": "div.portfolio-slide:nth-of-type(2) > div.portfolio-image-container > div.portfolio-text-content.overlay > h3.portfolio-item-title",
+     "text": "Internship",
+     "msg": "cut 123px by the right edge of the screen (caught mid-way through a scroll-linked animation)",
+     "stop": 2,
+     "crop": "1024-21-cut-text.jpg",
+     "fix": "give the text room: no overflow clipping a line, no line past its box"
+    },
+    {
+     "check": "scroll-linked",
+     "sev": "WARN",
+     "sel": "footer.site-footer > a.back-to-top",
+     "text": "Go back up",
+     "msg": "moves with the scroll and changes back when the scroll goes back (moves, opacity), eased after the scroll stops",
+     "stop": 5,
+     "crop": "1024-39-scroll-linked.jpg",
+     "fix": "remove the scroll-driven motion; motion lives inside a visual as a small loop"
+    },
+    {
+     "check": "heading-scale",
+     "sev": "WARN",
+     "sel": "(the page)",
+     "text": "",
+     "msg": "the page has no visible h1",
+     "stop": null,
+     "fix": "size headings by level: the h1 largest, one size per level, each level below the one above"
+    },
+    {
+     "check": "top-stagger",
+     "sev": "WARN",
+     "sel": "div.portfolio-content > div.portfolio-carousel-layout > div.portfolio-carousel-container > div.portfolio-carousel",
+     "text": "Diploma Thesis For my diploma thesis at DPSD, Un",
+     "msg": "2 boxes side by side start at different heights (+0, +33px) (caught mid-way through a scroll-linked animation)",
+     "stop": 2,
+     "crop": "1024-22-top-stagger.jpg",
+     "fix": "align the tops of the boxes in the row (one floor, one ceiling)"
+    },
+    {
+     "check": "centre-axis",
+     "sev": "WARN",
+     "sel": "div.contact-info > div.contact-details > p.contact-phone > span:nth-of-type(2)",
+     "text": "Contact at +30 6948192740",
+     "msg": "centred text 31px right of the middle of its column (866px against 836px) (caught mid-way through a scroll-linked animation)",
+     "stop": 4,
+     "crop": "1024-33-centre-axis.jpg",
+     "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid"
+    },
+    {
+     "check": "centre-axis",
+     "sev": "WARN",
+     "sel": "div.contact-wrapper > div.contact-info > div.contact-details > p.contact-email",
+     "text": "argiris.sergiannis@gmail.com",
+     "msg": "centred text 31px right of the middle of its column (866px against 836px) (caught mid-way through a scroll-linked animation)",
+     "stop": 4,
+     "crop": "1024-34-centre-axis.jpg",
+     "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid"
+    },
+    {
+     "check": "contrast",
+     "sev": "WARN",
+     "sel": "div.portfolio-slide.active > div.portfolio-image-container > div.portfolio-text-content.overlay > h3.portfolio-item-title",
+     "text": "Diploma Thesis",
+     "stop": 2,
+     "msg": "large text over a effect reads at 2.5:1 at its worst tenth (needs 3:1), on a busy ground (caught mid-way through a scroll-linked animation)",
+     "crop": "1024-23-contrast.jpg",
+     "fix": "put the text on a calm part of the picture, or on a solid panel"
+    },
+    {
+     "check": "nav-family",
+     "sev": "WARN",
+     "sel": "div.toolbar",
+     "text": "",
+     "stop": 3,
+     "msg": "the nav changes form as the page scrolls: div.toolbar.dark-mode gives way to div.toolbar",
+     "crop": "1024-28-nav-family.jpg",
+     "fix": "keep one nav on every screen: the same bar, fill, links and type"
+    },
+    {
+     "check": "label-centre",
+     "sev": "WARN",
+     "sel": "div#about-pane-who > div.download-links.reveal-item > a.download-link.cv-link",
+     "text": "Download CV",
+     "msg": "its label sits 29px off-centre (59px of room at the left, 30px at the right) (caught mid-way through a scroll-linked animation) (and 1 more like it: \"Download portfolio\")",
+     "stop": 3,
+     "crop": "1024-29-label-centre.jpg",
+     "fix": "centre the label in its button, or fill the empty side with an icon"
+    },
+    {
+     "check": "grounds",
+     "sev": "WARN",
+     "sel": "div#main-content",
+     "text": "Argyris Sergiannis",
+     "msg": "5 flat grounds across the page (#f5efe6 section, #ffffff section, #183b3b section, #eaf4f2 section, #1f4747 footer): three at most (the base, a surface, an inverse)",
+     "stop": 0,
+     "crop": "1024-04-grounds.jpg",
+     "fix": "three flat grounds at most (the base, one surface, one inverse): lay the other bands on one of them"
+    }
+   ],
+   "glAsked": 0
+  },
+  {
+   "width": 820,
+   "height": 1180,
+   "screens": 5,
+   "held": 0,
+   "errors": [],
+   "findings": [
+    {
+     "check": "flush",
+     "sev": "FAIL",
+     "sel": "footer.site-footer > a.back-to-top > i.fas.fa-arrow-up",
+     "text": "",
+     "msg": "its first line sits -32px under the top edge of footer.site-footer, where the ground changes",
+     "stop": 4,
+     "crop": "820-35-flush.jpg",
+     "fix": "give the section its padding at the edge where the ground changes (the closing call keeps a clear gap above the footer)"
+    },
+    {
+     "check": "nav",
+     "sev": "FAIL",
+     "sel": "(the first screen)",
+     "text": "",
+     "stop": 0,
+     "msg": "no nav bar across the top of the first screen (a header with the brand, the section links and the main action)",
+     "fix": "make the nav one bar from the content's left edge to its right edge, with every link and action inside it"
+    },
+    {
+     "check": "scroll-linked",
+     "sev": "FAIL",
+     "sel": "div#main-content",
+     "text": "Argyris Sergiannis",
+     "msg": "fades with the scroll and changes back when the scroll goes back (opacity), eased after the scroll stops",
+     "stop": 0,
+     "crop": "820-01-scroll-linked.jpg",
+     "fix": "remove the scroll-driven motion; motion lives inside a visual as a small loop"
+    },
+    {
+     "check": "scroll-linked",
+     "sev": "FAIL",
+     "sel": "div#portfolio",
+     "text": "My work Noteworthy Projects Diploma Thesis For m",
+     "msg": "fades with the scroll and changes back when the scroll goes back (opacity), eased after the scroll stops; 1 more part of this section change with the scroll too (h2.portfolio-title)",
+     "stop": 1,
+     "crop": "820-05-scroll-linked.jpg",
+     "fix": "remove the scroll-driven motion; motion lives inside a visual as a small loop"
+    },
+    {
+     "check": "scroll-linked",
+     "sev": "FAIL",
+     "sel": "div#about-me",
+     "text": "Who am I I work on Specializing in user-centric ",
+     "msg": "fades with the scroll and changes back when the scroll goes back (opacity), eased after the scroll stops",
+     "stop": 2,
+     "crop": "820-23-scroll-linked.jpg",
+     "fix": "remove the scroll-driven motion; motion lives inside a visual as a small loop"
+    },
+    {
+     "check": "scroll-linked",
+     "sev": "FAIL",
+     "sel": "section#contact",
+     "text": "Get in touch Contact Information Contact at +30 ",
+     "msg": "fades with the scroll and changes back when the scroll goes back (opacity), eased after the scroll stops",
+     "stop": 4,
+     "crop": "820-36-scroll-linked.jpg",
+     "fix": "remove the scroll-driven motion; motion lives inside a visual as a small loop"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "div#portfolio",
+     "text": "My work Noteworthy Projects Diploma Thesis For m",
+     "msg": "starts \"opacity\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 1,
+     "crop": "820-06-scroll-reveal.jpg",
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "div#about-me",
+     "text": "Who am I I work on Specializing in user-centric ",
+     "msg": "starts \"opacity\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 2,
+     "crop": "820-24-scroll-reveal.jpg",
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "footer.site-footer",
+     "text": "Go back up Copyright © 2026 Argiris Sergiannis",
+     "msg": "starts \"opacity\" (0.6 s) the moment it is scrolled into view (an IntersectionObserver) on a.back-to-top",
+     "stop": 4,
+     "crop": "820-37-scroll-reveal.jpg",
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "no-visual",
+     "sev": "FAIL",
+     "sel": "div#about-me",
+     "text": "Visual Arts",
+     "msg": "pictures, effects and mocks cover 8% of this section; a feature section needs a visual (about 25% or more)",
+     "stop": 2,
+     "crop": "820-25-no-visual.jpg",
+     "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits"
+    },
+    {
+     "check": "cta",
+     "sev": "FAIL",
+     "sel": "div#main-content",
+     "text": "",
+     "msg": "the hero has no button (the nav's does not count)",
+     "stop": 0,
+     "crop": "820-02-cta.jpg",
+     "fix": "add the action: a button in the hero, one on every priced item, one in the closing section"
+    },
+    {
+     "check": "cta",
+     "sev": "FAIL",
+     "sel": "section#contact",
+     "text": "Get in touch",
+     "msg": "the last section before the footer ends with no button",
+     "stop": 4,
+     "crop": "820-38-cta.jpg",
+     "fix": "add the action: a button in the hero, one on every priced item, one in the closing section"
+    },
+    {
+     "check": "text-contrast",
+     "sev": "FAIL",
+     "sel": "div.about-layout > div.portfolio-tabs.about-tabs > button.portfolio-tab.active > span",
+     "text": "Who am I",
+     "stop": 2,
+     "msg": "a caption, label or muted line in #d8e9e8 on #147d78 reads 3.96:1 (needs 4.5:1)",
+     "crop": "820-26-text-contrast.jpg",
+     "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels"
+    },
+    {
+     "check": "text-contrast",
+     "sev": "FAIL",
+     "sel": "div#about-pane-who > div.download-links.reveal-item > a.download-link.cv-link > span",
+     "text": "Download CV",
+     "stop": 2,
+     "msg": "a caption, label or muted line in #15726e on #183b3b reads 2.12:1 (needs 4.5:1); 2 like it, like \"Download portfolio\"",
+     "crop": "820-27-text-contrast.jpg",
+     "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels"
+    },
+    {
+     "check": "text-contrast",
+     "sev": "FAIL",
+     "sel": "div.contact-wrapper > div.contact-info > div.contact-details > p.contact-email",
+     "text": "argiris.sergiannis@gmail.com",
+     "stop": 3,
+     "msg": "a caption, label or muted line in #2d8b86 on #eaf4f2 reads 3.63:1 (needs 4.5:1)",
+     "crop": "820-30-text-contrast.jpg",
+     "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels"
+    },
+    {
+     "check": "section-gaps",
+     "sev": "FAIL",
+     "sel": "div#portfolio / div#about-me",
+     "text": "",
+     "stop": 2,
+     "msg": "364px between these sections, +89% against the median 193px of gaps at a change of ground",
+     "crop": "820-28-section-gaps.jpg",
+     "fix": "use one gap between sections (all within 25% of each other)"
+    },
+    {
+     "check": "section-gaps",
+     "sev": "FAIL",
+     "sel": "section#contact / footer.site-footer",
+     "text": "",
+     "stop": 4,
+     "msg": "63px between these sections, -67% against the median 193px",
+     "crop": "820-39-section-gaps.jpg",
+     "fix": "use one gap between sections (all within 25% of each other)"
+    },
+    {
+     "check": "photo-upscale",
+     "sev": "FAIL",
+     "sel": "div.portfolio-carousel > div.portfolio-slide.active > div.portfolio-image-container > img.portfolio-image-item",
+     "text": "img: Diploma thesis: panic-detection bracelet and",
+     "msg": "thesis-1.webp: 462x258 shown at 624x351, blown up 1.36x",
+     "stop": 1,
+     "crop": "820-07-photo-upscale.jpg",
+     "fix": "use a source at least as wide as the picture is shown (twice that for sharp screens)"
+    },
+    {
+     "check": "empty-visual",
+     "sev": "WARN",
+     "sel": "div#main-content > canvas.hero-ripples",
+     "text": "",
+     "stop": 0,
+     "msg": "the canvas shows nothing here: with it hidden the screen looks the same (it draws nothing over its ground), so the visitor sees only the ground behind it (caught mid-way through a scroll-linked animation)",
+     "crop": "820-03-empty-visual.jpg",
+     "fix": "make the visual draw at every width: a picture that loads, an effect that renders, or its still fallback; never an empty frame"
+    },
+    {
+     "check": "spill",
+     "sev": "WARN",
+     "sel": "div.paint-drip > div.paint-goo > div.paint-pour > span.paint-bump:nth-of-type(2)",
+     "text": "",
+     "msg": "runs 47px past the bottom edge of the panel it sits on (div.paint-drip > div.paint-goo > div.paint-pour > span.paint-band) (caught mid-way through a scroll-linked animation)",
+     "stop": 1,
+     "crop": "820-08-spill.jpg",
+     "fix": "keep the box inside the panel it starts on: shrink it, or grow the panel to hold it"
+    },
+    {
+     "check": "spill",
+     "sev": "WARN",
+     "sel": "div.paint-drip > div.paint-goo > div.paint-pour > span.paint-bump:nth-of-type(3)",
+     "text": "",
+     "msg": "runs 54px past the bottom edge of the panel it sits on (div.paint-drip > div.paint-goo > div.paint-pour > span.paint-band) (caught mid-way through a scroll-linked animation)",
+     "stop": 1,
+     "crop": "820-09-spill.jpg",
+     "fix": "keep the box inside the panel it starts on: shrink it, or grow the panel to hold it"
+    },
+    {
+     "check": "spill",
+     "sev": "WARN",
+     "sel": "div.paint-drip > div.paint-goo > div.paint-pour > span.paint-bump:nth-of-type(4)",
+     "text": "",
+     "msg": "runs 108px past the right edge of the panel it sits on (div.paint-drip > div.paint-goo > div.paint-pour > span.paint-bump:nth-of-type(3)) (caught mid-way through a scroll-linked animation)",
+     "stop": 1,
+     "crop": "820-10-spill.jpg",
+     "fix": "keep the box inside the panel it starts on: shrink it, or grow the panel to hold it"
+    },
+    {
+     "check": "spill",
+     "sev": "WARN",
+     "sel": "div.paint-drip > div.paint-goo > div.paint-pour > span.paint-bump:nth-of-type(5)",
+     "text": "",
+     "msg": "runs 58px past the bottom edge of the panel it sits on (div.paint-drip > div.paint-goo > div.paint-pour > span.paint-band) (caught mid-way through a scroll-linked animation)",
+     "stop": 1,
+     "crop": "820-11-spill.jpg",
+     "fix": "keep the box inside the panel it starts on: shrink it, or grow the panel to hold it"
+    },
+    {
+     "check": "spill",
+     "sev": "WARN",
+     "sel": "div.paint-drip > div.paint-goo > div.paint-pour > span.paint-bump:nth-of-type(6)",
+     "text": "",
+     "msg": "runs 160px past the right edge of the panel it sits on (div.paint-drip > div.paint-goo > div.paint-pour > span.paint-bump:nth-of-type(5)) (caught mid-way through a scroll-linked animation)",
+     "stop": 1,
+     "crop": "820-12-spill.jpg",
+     "fix": "keep the box inside the panel it starts on: shrink it, or grow the panel to hold it"
+    },
+    {
+     "check": "spill",
+     "sev": "WARN",
+     "sel": "div.paint-drip > div.paint-goo > div.paint-pour > span.paint-bump:nth-of-type(7)",
+     "text": "",
+     "msg": "runs 49px past the right edge of the panel it sits on (div.paint-drip > div.paint-goo > div.paint-pour > span.paint-bump:nth-of-type(6)) (caught mid-way through a scroll-linked animation)",
+     "stop": 1,
+     "crop": "820-13-spill.jpg",
+     "fix": "keep the box inside the panel it starts on: shrink it, or grow the panel to hold it"
+    },
+    {
+     "check": "spill",
+     "sev": "WARN",
+     "sel": "div.paint-drip > div.paint-goo > div.paint-pour > span.paint-drop:nth-of-type(9)",
+     "text": "",
+     "msg": "runs 83px past the bottom edge of the panel it sits on (div.paint-drip > div.paint-goo > div.paint-pour > span.paint-bump:nth-of-type(2)) (caught mid-way through a scroll-linked animation)",
+     "stop": 1,
+     "crop": "820-14-spill.jpg",
+     "fix": "keep the box inside the panel it starts on: shrink it, or grow the panel to hold it"
+    },
+    {
+     "check": "spill",
+     "sev": "WARN",
+     "sel": "div.paint-drip > div.paint-goo > div.paint-pour > span.paint-drop:nth-of-type(11)",
+     "text": "",
+     "msg": "runs 100px past the bottom edge of the panel it sits on (div.paint-drip > div.paint-goo > div.paint-pour > span.paint-band) (caught mid-way through a scroll-linked animation)",
+     "stop": 1,
+     "crop": "820-15-spill.jpg",
+     "fix": "keep the box inside the panel it starts on: shrink it, or grow the panel to hold it"
+    },
+    {
+     "check": "spill",
+     "sev": "WARN",
+     "sel": "div.paint-drip > div.paint-goo > div.paint-pour > span.paint-drop:nth-of-type(13)",
+     "text": "",
+     "msg": "runs 80px past the bottom edge of the panel it sits on (div.paint-drip > div.paint-goo > div.paint-pour > span.paint-band) (caught mid-way through a scroll-linked animation)",
+     "stop": 1,
+     "crop": "820-16-spill.jpg",
+     "fix": "keep the box inside the panel it starts on: shrink it, or grow the panel to hold it"
+    },
+    {
+     "check": "spill",
+     "sev": "WARN",
+     "sel": "div.paint-drip > div.paint-goo > div.paint-pour > span.paint-drop:nth-of-type(14)",
+     "text": "",
+     "msg": "runs 70px past the bottom edge of the panel it sits on (div.paint-drip > div.paint-goo > div.paint-pour > span.paint-bump:nth-of-type(6)) (caught mid-way through a scroll-linked animation)",
+     "stop": 1,
+     "crop": "820-17-spill.jpg",
+     "fix": "keep the box inside the panel it starts on: shrink it, or grow the panel to hold it"
+    },
+    {
+     "check": "spill",
+     "sev": "WARN",
+     "sel": "div#portfolio > div.portfolio-content > div.portfolio-tabs",
+     "text": "Noteworthy Projects",
+     "msg": "runs 297px past the right edge of the panel it sits on (div.paint-drip > div.paint-goo > div.paint-pour > span.paint-bump:nth-of-type(3)) (caught mid-way through a scroll-linked animation)",
+     "stop": 1,
+     "crop": "820-18-spill.jpg",
+     "fix": "keep the box inside the panel it starts on: shrink it, or grow the panel to hold it"
+    },
+    {
+     "check": "spill",
+     "sev": "WARN",
+     "sel": "footer.site-footer > a.back-to-top > i.fas.fa-arrow-up",
+     "text": "",
+     "msg": "runs 32px past the top edge of the panel it sits on (footer.site-footer) (caught mid-way through a scroll-linked animation)",
+     "stop": 4,
+     "crop": "820-40-spill.jpg",
+     "fix": "keep the box inside the panel it starts on: shrink it, or grow the panel to hold it"
+    },
+    {
+     "check": "cut-text",
+     "sev": "WARN",
+     "sel": "div.portfolio-slide:nth-of-type(2) > div.portfolio-image-container > div.portfolio-text-content.overlay > h3.portfolio-item-title",
+     "text": "Internship",
+     "msg": "cut 152px by the right edge of the screen (caught mid-way through a scroll-linked animation)",
+     "stop": 1,
+     "crop": "820-19-cut-text.jpg",
+     "fix": "give the text room: no overflow clipping a line, no line past its box"
+    },
+    {
+     "check": "scroll-linked",
+     "sev": "WARN",
+     "sel": "footer.site-footer > a.back-to-top",
+     "text": "Go back up",
+     "msg": "moves with the scroll and changes back when the scroll goes back (moves, opacity), eased after the scroll stops",
+     "stop": 4,
+     "crop": "820-41-scroll-linked.jpg",
+     "fix": "remove the scroll-driven motion; motion lives inside a visual as a small loop"
+    },
+    {
+     "check": "heading-scale",
+     "sev": "WARN",
+     "sel": "(the page)",
+     "text": "",
+     "msg": "the page has no visible h1",
+     "stop": null,
+     "fix": "size headings by level: the h1 largest, one size per level, each level below the one above"
+    },
+    {
+     "check": "top-stagger",
+     "sev": "WARN",
+     "sel": "div.portfolio-content > div.portfolio-carousel-layout > div.portfolio-carousel-container > div.portfolio-carousel",
+     "text": "Diploma Thesis For my diploma thesis at DPSD, Un",
+     "msg": "2 boxes side by side start at different heights (+0, +28px) (caught mid-way through a scroll-linked animation)",
+     "stop": 1,
+     "crop": "820-20-top-stagger.jpg",
+     "fix": "align the tops of the boxes in the row (one floor, one ceiling)"
+    },
+    {
+     "check": "centre-axis",
+     "sev": "WARN",
+     "sel": "div.contact-info > div.contact-details > p.contact-phone > span:nth-of-type(2)",
+     "text": "Contact at +30 6948192740",
+     "msg": "centred text 30px right of the middle of its page (440px against 410px) (caught mid-way through a scroll-linked animation)",
+     "stop": 3,
+     "crop": "820-31-centre-axis.jpg",
+     "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid"
+    },
+    {
+     "check": "centre-axis",
+     "sev": "WARN",
+     "sel": "div.contact-wrapper > div.contact-info > div.contact-details > p.contact-email",
+     "text": "argiris.sergiannis@gmail.com",
+     "msg": "centred text 30px right of the middle of its page (440px against 410px) (caught mid-way through a scroll-linked animation)",
+     "stop": 3,
+     "crop": "820-32-centre-axis.jpg",
+     "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid"
+    },
+    {
+     "check": "section-gaps",
+     "sev": "WARN",
+     "sel": "div#portfolio / div#about-me",
+     "text": "",
+     "stop": 2,
+     "msg": "uneven space at the edge of a band: 264px outside its edge, 100px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
+     "crop": "820-29-section-gaps.jpg",
+     "fix": "use one gap between sections (all within 25% of each other)"
+    },
+    {
+     "check": "hole",
+     "sev": "WARN",
+     "sel": "div.portfolio-carousel-container > div.portfolio-carousel > div.portfolio-slide:nth-of-type(2) > div.portfolio-image-container",
+     "text": "Internship During my internship at ATRIDE, I des",
+     "msg": "the card is 530px wide but its content keeps to the left 6%: the right side stands empty",
+     "stop": 1,
+     "crop": "820-21-hole.jpg",
+     "fix": "close the empty space: move the content together, or give the space the visual it lacks"
+    },
+    {
+     "check": "photo-set",
+     "sev": "WARN",
+     "sel": "div.portfolio-carousel > div.portfolio-slide.active > div.portfolio-image-container > img.portfolio-image-item",
+     "text": "thesis-1.webp",
+     "stop": 1,
+     "msg": "2 photographs in more than one look: saturation from 0.08 to 0.38; the odd one out is thesis-1.webp",
+     "crop": "820-22-photo-set.jpg",
+     "fix": "grade the photographs to one look (light, colour, warmth), or replace the odd one out"
+    },
+    {
+     "check": "nav-family",
+     "sev": "WARN",
+     "sel": "div.toolbar",
+     "text": "",
+     "stop": 3,
+     "msg": "the nav changes form as the page scrolls: div.toolbar.dark-mode gives way to div.toolbar",
+     "crop": "820-33-nav-family.jpg",
+     "fix": "keep one nav on every screen: the same bar, fill, links and type"
+    },
+    {
+     "check": "label-centre",
+     "sev": "WARN",
+     "sel": "div#about-pane-who > div.download-links.reveal-item > a.download-link.cv-link",
+     "text": "Download CV",
+     "msg": "its label sits 29px off-centre (59px of room at the left, 30px at the right) (caught mid-way through a scroll-linked animation) (and 1 more like it: \"Download portfolio\")",
+     "stop": 3,
+     "crop": "820-34-label-centre.jpg",
+     "fix": "centre the label in its button, or fill the empty side with an icon"
+    },
+    {
+     "check": "grounds",
+     "sev": "WARN",
+     "sel": "div#main-content",
+     "text": "Argyris Sergiannis",
+     "msg": "5 flat grounds across the page (#f5efe6 section, #ffffff section, #183b3b section, #eaf4f2 section, #1f4747 footer): three at most (the base, a surface, an inverse)",
+     "stop": 0,
+     "crop": "820-04-grounds.jpg",
+     "fix": "three flat grounds at most (the base, one surface, one inverse): lay the other bands on one of them"
+    },
+    {
+     "check": "section-height",
+     "sev": "FAIL",
+     "sel": "footer.site-footer",
+     "text": "Go back up Copyright © 2026 Argiris Serg",
+     "msg": "the section is 237px tall (0.2 screens), 943px short of one screen (1180px): every section after the hero is one screen or two, 2px either way (SR-2)",
+     "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+     "rule": "SR-2 T-height",
+     "crop": "820-rhythm-01-section-height.jpg"
+    },
+    {
+     "check": "section-height",
+     "sev": "FAIL",
+     "sel": "footer.site-footer",
+     "text": "Go back up Copyright © 2026 Argiris Serg",
+     "msg": "the section starts at 4657px, 63px above the screen grid (4 x 1180px): sections start on whole screens (SR-2)",
+     "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
+     "rule": "SR-2 T-grid",
+     "crop": "820-rhythm-02-section-height.jpg"
+    },
+    {
+     "check": "section-height",
+     "sev": "FAIL",
+     "sel": "footer.site-footer",
+     "text": "Go back up Copyright © 2026 Argiris Serg",
+     "msg": "the section's content does not fit it: its lowest content ends 202px below its top, past 165px (the section less 72px of bottom padding) (SR-2)",
+     "fix": "fit the content above the section's bottom padding (--padb), or make it two screens (.g2) in two groups",
+     "rule": "SR-2 T-fit",
+     "crop": "820-rhythm-03-section-height.jpg"
+    },
+    {
+     "check": "container-edges",
+     "sev": "FAIL",
+     "sel": "div.toolbar.dark-mode",
+     "text": "Home My work About Contact Change langua",
+     "msg": "a <div> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)",
+     "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+     "rule": "SR-6 T1-structure",
+     "crop": "820-rhythm-04-container-edges.jpg"
+    },
+    {
+     "check": "container-edges",
+     "sev": "FAIL",
+     "sel": "div#main-content",
+     "text": "Argyris Sergiannis Scroll down (or use t",
+     "msg": "a <div> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)",
+     "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+     "rule": "SR-6 T1-structure",
+     "crop": "820-rhythm-05-container-edges.jpg"
+    },
+    {
+     "check": "container-edges",
+     "sev": "FAIL",
+     "sel": "footer.site-footer",
+     "text": "Go back up Copyright © 2026 Argiris Serg",
+     "msg": "a <footer> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (and 2 more like it: \"Argyris Sergiannis Scrol\", \"Go back up Copyright © 2\") (SR-6)",
+     "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+     "rule": "SR-6 T1-structure",
+     "crop": "820-rhythm-06-container-edges.jpg"
+    },
+    {
+     "check": "container-edges",
+     "sev": "FAIL",
+     "sel": "div.footer-content > div.footer-main > div.footer-info > p",
+     "text": "Copyright © 2026 Argiris Sergiannis",
+     "msg": "1 text block starts on a left line at x 292, 292px from the container's left: text starts on the container's left, or on one split line (x 352, 422, 492) (SR-6)",
+     "fix": "start the text on the container's left, or on the one split line every split shares",
+     "rule": "SR-6 T3-left-lines",
+     "crop": "820-rhythm-07-container-edges.jpg"
+    },
+    {
+     "check": "container-edges",
+     "sev": "FAIL",
+     "sel": "div.footer-content > div.footer-main > div.footer-info > p",
+     "text": "Copyright © 2026 Argiris Sergiannis",
+     "msg": "\"Copyright © 2026 Argiris Sergian\" is set centred across 780px, over half the 820px container: text that wide is set left (SR-6)",
+     "fix": "set the text left (text-align: start)",
+     "rule": "SR-6 T4-alignment",
+     "crop": "820-rhythm-08-container-edges.jpg"
+    },
+    {
+     "check": "section-height",
+     "sev": "FAIL",
+     "sel": "footer.site-footer",
+     "text": "Go back up Copyright © 2026 Argiris Serg",
+     "msg": "with every answer and tab open, the section's content does not fit it: its lowest content ends 202px below its top, past 165px (the section less 72px of bottom padding) (SR-2)",
+     "fix": "show answers and panels open and size the section for its open content, or make it two screens (.g2)",
+     "rule": "SR-2 T-fit-expanded",
+     "crop": "820-rhythm-09-section-height.jpg"
+    },
+    {
+     "check": "section-height",
+     "sev": "FAIL",
+     "sel": "footer.site-footer",
+     "text": "Go back up Copyright © 2026 Argiris Serg",
+     "msg": "with every answer and tab open, the section starts at 4856px, 136px below the screen grid (4 x 1180px): sections start on whole screens (SR-2)",
+     "fix": "size each section for its content with every answer and tab open, so the tops below stay on whole screens",
+     "rule": "SR-2 T-grid-expanded",
+     "crop": "820-rhythm-10-section-height.jpg"
+    },
+    {
+     "check": "section-height",
+     "sev": "FAIL",
+     "sel": "footer.site-footer",
+     "text": "Go back up Copyright © 2026 Argiris Serg",
+     "msg": "with every answer and tab open the section is 237px tall, not 237px, and starts at 4856px, not 4657px: nothing in a section may change its height after load (SR-2)",
+     "fix": "show every answer and panel open from the start (no accordion, no tabs that resize), so nothing changes a section's height after load",
+     "rule": "SR-2 T-height-change",
+     "crop": "820-rhythm-11-section-height.jpg"
+    },
+    {
+     "check": "section-height",
+     "sev": "FAIL",
+     "sel": "div#about-me",
+     "text": "",
+     "msg": "after every answer and tab was opened the page kept changing: div#about-me from 969 to 1168px: nothing in a section may change its height after load (SR-2)",
+     "fix": "show every answer and panel open from the start (no accordion, no tabs that resize), so nothing changes a section's height after load",
+     "rule": "SR-2 T-height-change"
+    }
+   ],
+   "glAsked": 0
+  },
+  {
+   "width": 768,
+   "height": 1024,
+   "screens": 5,
+   "held": 0,
+   "errors": [],
+   "findings": [
+    {
+     "check": "flush",
+     "sev": "FAIL",
+     "sel": "footer.site-footer > a.back-to-top > i.fas.fa-arrow-up",
+     "text": "",
+     "msg": "its first line sits -32px under the top edge of footer.site-footer, where the ground changes",
+     "stop": 4,
+     "crop": "768-28-flush.jpg",
+     "fix": "give the section its padding at the edge where the ground changes (the closing call keeps a clear gap above the footer)"
+    },
+    {
+     "check": "nav",
+     "sev": "FAIL",
+     "sel": "(the first screen)",
+     "text": "",
+     "stop": 0,
+     "msg": "no nav bar across the top of the first screen (a header with the brand, the section links and the main action)",
+     "fix": "make the nav one bar from the content's left edge to its right edge, with every link and action inside it"
+    },
+    {
+     "check": "scroll-linked",
+     "sev": "FAIL",
+     "sel": "div#main-content",
+     "text": "Argyris Sergiannis",
+     "msg": "fades with the scroll and changes back when the scroll goes back (opacity), eased after the scroll stops",
+     "stop": 0,
+     "crop": "768-01-scroll-linked.jpg",
+     "fix": "remove the scroll-driven motion; motion lives inside a visual as a small loop"
+    },
+    {
+     "check": "scroll-linked",
+     "sev": "FAIL",
+     "sel": "div#portfolio",
+     "text": "My work Noteworthy Projects Diploma Thesis For m",
+     "msg": "fades with the scroll and changes back when the scroll goes back (opacity), eased after the scroll stops; 1 more part of this section change with the scroll too (h2.portfolio-title)",
+     "stop": 1,
+     "crop": "768-05-scroll-linked.jpg",
+     "fix": "remove the scroll-driven motion; motion lives inside a visual as a small loop"
+    },
+    {
+     "check": "scroll-linked",
+     "sev": "FAIL",
+     "sel": "div#about-me",
+     "text": "Who am I I work on Specializing in user-centric ",
+     "msg": "fades with the scroll and changes back when the scroll goes back (opacity), eased after the scroll stops",
+     "stop": 2,
+     "crop": "768-16-scroll-linked.jpg",
+     "fix": "remove the scroll-driven motion; motion lives inside a visual as a small loop"
+    },
+    {
+     "check": "scroll-linked",
+     "sev": "FAIL",
+     "sel": "section#contact",
+     "text": "Get in touch Contact Information Contact at +30 ",
+     "msg": "fades with the scroll and changes back when the scroll goes back (opacity), eased after the scroll stops",
+     "stop": 4,
+     "crop": "768-29-scroll-linked.jpg",
+     "fix": "remove the scroll-driven motion; motion lives inside a visual as a small loop"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "div#portfolio",
+     "text": "My work Noteworthy Projects Diploma Thesis For m",
+     "msg": "starts \"opacity\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 1,
+     "crop": "768-06-scroll-reveal.jpg",
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "div#about-me",
+     "text": "Who am I I work on Specializing in user-centric ",
+     "msg": "starts \"opacity\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 2,
+     "crop": "768-17-scroll-reveal.jpg",
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "footer.site-footer",
+     "text": "Go back up Copyright © 2026 Argiris Sergiannis",
+     "msg": "starts \"opacity\" (0.6 s) the moment it is scrolled into view (an IntersectionObserver) on a.back-to-top",
+     "stop": 4,
+     "crop": "768-30-scroll-reveal.jpg",
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "no-visual",
+     "sev": "FAIL",
+     "sel": "div#about-me",
+     "text": "Visual Arts",
+     "msg": "pictures, effects and mocks cover 7% of this section; a feature section needs a visual (about 25% or more)",
+     "stop": 2,
+     "crop": "768-18-no-visual.jpg",
+     "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits"
+    },
+    {
+     "check": "cta",
+     "sev": "FAIL",
+     "sel": "div#main-content",
+     "text": "",
+     "msg": "the hero has no button (the nav's does not count)",
+     "stop": 0,
+     "crop": "768-02-cta.jpg",
+     "fix": "add the action: a button in the hero, one on every priced item, one in the closing section"
+    },
+    {
+     "check": "cta",
+     "sev": "FAIL",
+     "sel": "section#contact",
+     "text": "Get in touch",
+     "msg": "the last section before the footer ends with no button",
+     "stop": 4,
+     "crop": "768-31-cta.jpg",
+     "fix": "add the action: a button in the hero, one on every priced item, one in the closing section"
+    },
+    {
+     "check": "text-contrast",
+     "sev": "FAIL",
+     "sel": "div.portfolio-content > div.portfolio-carousel-layout > div.portfolio-mobile-details > p.portfolio-mobile-description",
+     "text": "For my diploma thesis at DPSD, University of the",
+     "stop": 1,
+     "msg": "body text in #526563 on #ffffff reads 6.18:1 (needs 7:1)",
+     "crop": "768-07-text-contrast.jpg",
+     "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels"
+    },
+    {
+     "check": "text-contrast",
+     "sev": "FAIL",
+     "sel": "div.about-layout > div.portfolio-tabs.about-tabs > button.portfolio-tab.active > span",
+     "text": "Who am I",
+     "stop": 2,
+     "msg": "a caption, label or muted line in #d8e9e8 on #147d78 reads 3.96:1 (needs 4.5:1)",
+     "crop": "768-19-text-contrast.jpg",
+     "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels"
+    },
+    {
+     "check": "text-contrast",
+     "sev": "FAIL",
+     "sel": "div#about-pane-who > p.reveal-item",
+     "text": "Specializing in user-centric product design, I c",
+     "stop": 2,
+     "msg": "body text in #a4b6b5 on #183b3b reads 5.76:1 (needs 7:1)",
+     "crop": "768-20-text-contrast.jpg",
+     "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels"
+    },
+    {
+     "check": "text-contrast",
+     "sev": "FAIL",
+     "sel": "div#about-pane-who > div.download-links.reveal-item > a.download-link.cv-link > span",
+     "text": "Download CV",
+     "stop": 2,
+     "msg": "a caption, label or muted line in #15726e on #183b3b reads 2.12:1 (needs 4.5:1); 2 like it, like \"Download portfolio\"",
+     "crop": "768-21-text-contrast.jpg",
+     "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels"
+    },
+    {
+     "check": "text-contrast",
+     "sev": "FAIL",
+     "sel": "div.contact-wrapper > div.contact-info > div.contact-details > p.contact-email",
+     "text": "argiris.sergiannis@gmail.com",
+     "stop": 3,
+     "msg": "a caption, label or muted line in #268782 on #eaf4f2 reads 3.84:1 (needs 4.5:1)",
+     "crop": "768-24-text-contrast.jpg",
+     "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels"
+    },
+    {
+     "check": "section-gaps",
+     "sev": "FAIL",
+     "sel": "section#contact / footer.site-footer",
+     "text": "",
+     "stop": 4,
+     "msg": "63px between these sections, -67% against the median 193px",
+     "crop": "768-32-section-gaps.jpg",
+     "fix": "use one gap between sections (all within 25% of each other)"
+    },
+    {
+     "check": "photo-upscale",
+     "sev": "FAIL",
+     "sel": "div.portfolio-carousel > div.portfolio-slide.active > div.portfolio-image-container > img.portfolio-image-item",
+     "text": "img: Diploma thesis: panic-detection bracelet and",
+     "msg": "thesis-1.webp: 462x258 shown at 634x260, blown up 1.37x",
+     "stop": 1,
+     "crop": "768-08-photo-upscale.jpg",
+     "fix": "use a source at least as wide as the picture is shown (twice that for sharp screens)"
+    },
+    {
+     "check": "empty-visual",
+     "sev": "WARN",
+     "sel": "div#main-content > canvas.hero-ripples",
+     "text": "",
+     "stop": 0,
+     "msg": "the canvas shows nothing here: 99% of it is one colour (#f6efe5) (caught mid-way through a scroll-linked animation)",
+     "crop": "768-03-empty-visual.jpg",
+     "fix": "make the visual draw at every width: a picture that loads, an effect that renders, or its still fallback; never an empty frame"
+    },
+    {
+     "check": "spill",
+     "sev": "WARN",
+     "sel": "div.paint-drip > div.paint-goo > div.paint-pour > span.paint-bump:nth-of-type(2)",
+     "text": "",
+     "msg": "runs 26px past the bottom edge of the panel it sits on (div.paint-drip > div.paint-goo > div.paint-pour > span.paint-band) (and 2 more like it: span.paint-bump:nth-of-type(6), span.paint-bump:nth-of-type(7)) (caught mid-way through a scroll-linked animation)",
+     "stop": 1,
+     "crop": "768-09-spill.jpg",
+     "fix": "keep the box inside the panel it starts on: shrink it, or grow the panel to hold it"
+    },
+    {
+     "check": "spill",
+     "sev": "WARN",
+     "sel": "div.paint-drip > div.paint-goo > div.paint-pour > span.paint-bump:nth-of-type(3)",
+     "text": "",
+     "msg": "runs 30px past the bottom edge of the panel it sits on (div.paint-drip > div.paint-goo > div.paint-pour > span.paint-band) (and 1 more like it: span.paint-bump:nth-of-type(5)) (caught mid-way through a scroll-linked animation)",
+     "stop": 1,
+     "crop": "768-10-spill.jpg",
+     "fix": "keep the box inside the panel it starts on: shrink it, or grow the panel to hold it"
+    },
+    {
+     "check": "spill",
+     "sev": "WARN",
+     "sel": "div.paint-drip > div.paint-goo > div.paint-pour > span.paint-bump:nth-of-type(4)",
+     "text": "",
+     "msg": "runs 22px past the bottom edge of the panel it sits on (div.paint-drip > div.paint-goo > div.paint-pour > span.paint-band) (caught mid-way through a scroll-linked animation)",
+     "stop": 1,
+     "crop": "768-11-spill.jpg",
+     "fix": "keep the box inside the panel it starts on: shrink it, or grow the panel to hold it"
+    },
+    {
+     "check": "spill",
+     "sev": "WARN",
+     "sel": "div.paint-drip > div.paint-goo > div.paint-pour > span.paint-drop:nth-of-type(11)",
+     "text": "",
+     "msg": "runs 70px past the bottom edge of the panel it sits on (div.paint-drip > div.paint-goo > div.paint-pour > span.paint-band) (caught mid-way through a scroll-linked animation)",
+     "stop": 1,
+     "crop": "768-12-spill.jpg",
+     "fix": "keep the box inside the panel it starts on: shrink it, or grow the panel to hold it"
+    },
+    {
+     "check": "spill",
+     "sev": "WARN",
+     "sel": "div#portfolio > div.portfolio-content > div.portfolio-tabs",
+     "text": "Noteworthy Projects",
+     "msg": "runs 50px past the bottom edge of the panel it sits on (div.paint-drip > div.paint-goo > div.paint-pour > span.paint-band) (caught mid-way through a scroll-linked animation)",
+     "stop": 1,
+     "crop": "768-13-spill.jpg",
+     "fix": "keep the box inside the panel it starts on: shrink it, or grow the panel to hold it"
+    },
+    {
+     "check": "spill",
+     "sev": "WARN",
+     "sel": "div#portfolio > div.portfolio-content > div.portfolio-tabs > span.portfolio-tab-indicator",
+     "text": "",
+     "msg": "runs 148px past the right edge of the panel it sits on (div.paint-drip > div.paint-goo > div.paint-pour > span.paint-bump:nth-of-type(3)) (caught mid-way through a scroll-linked animation)",
+     "stop": 1,
+     "crop": "768-14-spill.jpg",
+     "fix": "keep the box inside the panel it starts on: shrink it, or grow the panel to hold it"
+    },
+    {
+     "check": "spill",
+     "sev": "WARN",
+     "sel": "footer.site-footer > a.back-to-top > i.fas.fa-arrow-up",
+     "text": "",
+     "msg": "runs 32px past the top edge of the panel it sits on (footer.site-footer) (caught mid-way through a scroll-linked animation)",
+     "stop": 4,
+     "crop": "768-33-spill.jpg",
+     "fix": "keep the box inside the panel it starts on: shrink it, or grow the panel to hold it"
+    },
+    {
+     "check": "scroll-linked",
+     "sev": "WARN",
+     "sel": "footer.site-footer > a.back-to-top",
+     "text": "Go back up",
+     "msg": "moves with the scroll and changes back when the scroll goes back (moves, opacity), eased after the scroll stops",
+     "stop": 4,
+     "crop": "768-34-scroll-linked.jpg",
+     "fix": "remove the scroll-driven motion; motion lives inside a visual as a small loop"
+    },
+    {
+     "check": "heading-scale",
+     "sev": "WARN",
+     "sel": "(the page)",
+     "text": "",
+     "msg": "the page has no visible h1",
+     "stop": null,
+     "fix": "size headings by level: the h1 largest, one size per level, each level below the one above"
+    },
+    {
+     "check": "centre-axis",
+     "sev": "WARN",
+     "sel": "div.contact-info > div.contact-details > p.contact-phone > span:nth-of-type(2)",
+     "text": "Contact at +30 6948192740",
+     "msg": "centred text 30px right of the middle of its page (414px against 384px) (caught mid-way through a scroll-linked animation)",
+     "stop": 3,
+     "crop": "768-25-centre-axis.jpg",
+     "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid"
+    },
+    {
+     "check": "centre-axis",
+     "sev": "WARN",
+     "sel": "div.contact-wrapper > div.contact-info > div.contact-details > p.contact-email",
+     "text": "argiris.sergiannis@gmail.com",
+     "msg": "centred text 30px right of the middle of its page (414px against 384px) (caught mid-way through a scroll-linked animation)",
+     "stop": 3,
+     "crop": "768-26-centre-axis.jpg",
+     "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid"
+    },
+    {
+     "check": "section-gaps",
+     "sev": "WARN",
+     "sel": "div#portfolio / div#about-me",
+     "text": "",
+     "stop": 2,
+     "msg": "246px between these sections, +27% against the median 193px of gaps at a change of ground",
+     "crop": "768-22-section-gaps.jpg",
+     "fix": "use one gap between sections (all within 25% of each other)"
+    },
+    {
+     "check": "photo-set",
+     "sev": "WARN",
+     "sel": "div.portfolio-carousel > div.portfolio-slide.active > div.portfolio-image-container > img.portfolio-image-item",
+     "text": "thesis-1.webp",
+     "stop": 1,
+     "msg": "2 photographs in more than one look: saturation from 0.04 to 0.38; the odd one out is thesis-1.webp",
+     "crop": "768-15-photo-set.jpg",
+     "fix": "grade the photographs to one look (light, colour, warmth), or replace the odd one out"
+    },
+    {
+     "check": "nav-family",
+     "sev": "WARN",
+     "sel": "div.toolbar",
+     "text": "",
+     "stop": 3,
+     "msg": "the nav changes form as the page scrolls: div.toolbar.dark-mode gives way to div.toolbar",
+     "crop": "768-27-nav-family.jpg",
+     "fix": "keep one nav on every screen: the same bar, fill, links and type"
+    },
+    {
+     "check": "label-centre",
+     "sev": "WARN",
+     "sel": "div#about-pane-who > div.download-links.reveal-item > a.download-link.cv-link",
+     "text": "Download CV",
+     "msg": "its label sits 24px off-centre (48px of room at the left, 24px at the right) (caught mid-way through a scroll-linked animation) (and 1 more like it: \"Download portfolio\")",
+     "stop": 2,
+     "crop": "768-23-label-centre.jpg",
+     "fix": "centre the label in its button, or fill the empty side with an icon"
+    },
+    {
+     "check": "grounds",
+     "sev": "WARN",
+     "sel": "div#main-content",
+     "text": "Argyris Sergiannis",
+     "msg": "5 flat grounds across the page (#f5efe6 section, #ffffff section, #183b3b section, #eaf4f2 section, #1f4747 footer): three at most (the base, a surface, an inverse)",
+     "stop": 0,
+     "crop": "768-04-grounds.jpg",
+     "fix": "three flat grounds at most (the base, one surface, one inverse): lay the other bands on one of them"
+    },
+    {
+     "check": "section-height",
+     "sev": "FAIL",
+     "sel": "footer.site-footer",
+     "text": "Go back up Copyright © 2026 Argiris Serg",
+     "msg": "the section is 237px tall (0.2 screens), 787px short of one screen (1024px): every section after the hero is one screen or two, 2px either way (SR-2)",
+     "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+     "rule": "SR-2 T-height",
+     "crop": "768-rhythm-01-section-height.jpg"
+    },
+    {
+     "check": "section-height",
+     "sev": "FAIL",
+     "sel": "footer.site-footer",
+     "text": "Go back up Copyright © 2026 Argiris Serg",
+     "msg": "the section starts at 4195px, 99px below the screen grid (4 x 1024px): sections start on whole screens (SR-2)",
+     "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
+     "rule": "SR-2 T-grid",
+     "crop": "768-rhythm-02-section-height.jpg"
+    },
+    {
+     "check": "section-height",
+     "sev": "FAIL",
+     "sel": "footer.site-footer",
+     "text": "Go back up Copyright © 2026 Argiris Serg",
+     "msg": "the section's content does not fit it: its lowest content ends 202px below its top, past 165px (the section less 72px of bottom padding) (SR-2)",
+     "fix": "fit the content above the section's bottom padding (--padb), or make it two screens (.g2) in two groups",
+     "rule": "SR-2 T-fit",
+     "crop": "768-rhythm-03-section-height.jpg"
+    },
+    {
+     "check": "container-edges",
+     "sev": "FAIL",
+     "sel": "footer.site-footer",
+     "text": "Go back up Copyright © 2026 Argiris Serg",
+     "msg": "the content of section 2 runs 213px from the left and 213px from the right (read from its outermost blocks: no .wrap): the margin is 64-120px at 768px (one container, equal margins, 2px either way) (SR-6)",
+     "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+     "rule": "SR-6 T1-margins",
+     "crop": "768-rhythm-04-container-edges.jpg"
+    },
+    {
+     "check": "container-edges",
+     "sev": "FAIL",
+     "sel": "div.toolbar.dark-mode",
+     "text": "Home My work About Contact Change langua",
+     "msg": "a <div> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)",
+     "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+     "rule": "SR-6 T1-structure",
+     "crop": "768-rhythm-05-container-edges.jpg"
+    },
+    {
+     "check": "container-edges",
+     "sev": "FAIL",
+     "sel": "div#main-content",
+     "text": "Argyris Sergiannis Scroll down (or use t",
+     "msg": "a <div> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)",
+     "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+     "rule": "SR-6 T1-structure",
+     "crop": "768-rhythm-06-container-edges.jpg"
+    },
+    {
+     "check": "container-edges",
+     "sev": "FAIL",
+     "sel": "footer.site-footer",
+     "text": "Go back up Copyright © 2026 Argiris Serg",
+     "msg": "a <footer> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (and 2 more like it: \"Argyris Sergiannis Scrol\", \"Go back up Copyright © 2\") (SR-6)",
+     "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+     "rule": "SR-6 T1-structure",
+     "crop": "768-rhythm-07-container-edges.jpg"
+    },
+    {
+     "check": "container-edges",
+     "sev": "FAIL",
+     "sel": "div.hero-header > span.hero-name > span.hero-word:nth-of-type(2) > span.hero-letter:nth-of-type(1)",
+     "text": "S",
+     "msg": "\"S\" runs 153-212px, outside the container lines of section 1 at 213-555px: full width is for background layers and grounds only (SR-6)",
+     "fix": "keep it inside the container lines (.wrap): full width is for background layers and grounds only",
+     "rule": "SR-6 T2-containment",
+     "crop": "768-rhythm-08-container-edges.jpg"
+    },
+    {
+     "check": "container-edges",
+     "sev": "FAIL",
+     "sel": "div.hero-header > span.hero-name > span.hero-word:nth-of-type(2) > span.hero-letter:nth-of-type(10)",
+     "text": "s",
+     "msg": "\"s\" runs 567-615px, outside the container lines of section 1 at 213-555px: full width is for background layers and grounds only (and 1 more like it: \"i\") (SR-6)",
+     "fix": "keep it inside the container lines (.wrap): full width is for background layers and grounds only",
+     "rule": "SR-6 T2-containment",
+     "crop": "768-rhythm-09-container-edges.jpg"
+    },
+    {
+     "check": "container-edges",
+     "sev": "FAIL",
+     "sel": "div.footer-content > div.footer-main > div.footer-info > p",
+     "text": "Copyright © 2026 Argiris Sergiannis",
+     "msg": "1 text block starts on a left line at x 266, 53px from the container's left: text starts on the container's left, or on one split line (x 365, 396, 427) (SR-6)",
+     "fix": "start the text on the container's left, or on the one split line every split shares",
+     "rule": "SR-6 T3-left-lines",
+     "crop": "768-rhythm-10-container-edges.jpg"
+    },
+    {
+     "check": "container-edges",
+     "sev": "FAIL",
+     "sel": "div.footer-content > div.footer-main > div.footer-info > p",
+     "text": "Copyright © 2026 Argiris Sergiannis",
+     "msg": "\"Copyright © 2026 Argiris Sergian\" is set centred across 342px, over half the 342px container: text that wide is set left (SR-6)",
+     "fix": "set the text left (text-align: start)",
+     "rule": "SR-6 T4-alignment",
+     "crop": "768-rhythm-11-container-edges.jpg"
+    },
+    {
+     "check": "row-lines",
+     "sev": "FAIL",
+     "sel": "div.hero-header > span.hero-name > span.hero-word:nth-of-type(2) > span.hero-letter:nth-of-type(10)",
+     "text": "s",
+     "msg": "\"s\" ends at 615px, past the container's right line at 555px (SR-7)",
+     "fix": "end it at the container's right line",
+     "rule": "SR-7 T-right",
+     "crop": "768-rhythm-12-row-lines.jpg"
+    },
+    {
+     "check": "row-lines",
+     "sev": "FAIL",
+     "sel": "div.hero-header > span.hero-name > span.hero-word:nth-of-type(2) > span.hero-letter:nth-of-type(9)",
+     "text": "i",
+     "msg": "\"i\" ends at 567px, past the container's right line at 555px (SR-7)",
+     "fix": "end it at the container's right line",
+     "rule": "SR-7 T-right",
+     "crop": "768-rhythm-13-row-lines.jpg"
+    },
+    {
+     "check": "section-height",
+     "sev": "FAIL",
+     "sel": "footer.site-footer",
+     "text": "Go back up Copyright © 2026 Argiris Serg",
+     "msg": "with every answer and tab open, the section's content does not fit it: its lowest content ends 202px below its top, past 165px (the section less 72px of bottom padding) (SR-2)",
+     "fix": "show answers and panels open and size the section for its open content, or make it two screens (.g2)",
+     "rule": "SR-2 T-fit-expanded",
+     "crop": "768-rhythm-14-section-height.jpg"
+    },
+    {
+     "check": "section-height",
+     "sev": "FAIL",
+     "sel": "footer.site-footer",
+     "text": "Go back up Copyright © 2026 Argiris Serg",
+     "msg": "with every answer and tab open, the section starts at 4389px, 293px below the screen grid (4 x 1024px): sections start on whole screens (SR-2)",
+     "fix": "size each section for its content with every answer and tab open, so the tops below stay on whole screens",
+     "rule": "SR-2 T-grid-expanded",
+     "crop": "768-rhythm-15-section-height.jpg"
+    },
+    {
+     "check": "section-height",
+     "sev": "FAIL",
+     "sel": "footer.site-footer",
+     "text": "Go back up Copyright © 2026 Argiris Serg",
+     "msg": "with every answer and tab open the section is 237px tall, not 237px, and starts at 4390px, not 4195px: nothing in a section may change its height after load (SR-2)",
+     "fix": "show every answer and panel open from the start (no accordion, no tabs that resize), so nothing changes a section's height after load",
+     "rule": "SR-2 T-height-change",
+     "crop": "768-rhythm-16-section-height.jpg"
+    },
+    {
+     "check": "section-height",
+     "sev": "FAIL",
+     "sel": "div#about-me",
+     "text": "",
+     "msg": "after every answer and tab was opened the page kept changing: div#about-me from 819 to 1014px: nothing in a section may change its height after load (SR-2)",
+     "fix": "show every answer and panel open from the start (no accordion, no tabs that resize), so nothing changes a section's height after load",
+     "rule": "SR-2 T-height-change"
+    }
+   ],
+   "glAsked": 0
+  },
+  {
+   "width": 390,
+   "height": 844,
+   "screens": 6,
+   "held": 0,
+   "errors": [],
+   "findings": [
+    {
+     "check": "flush",
+     "sev": "FAIL",
+     "sel": "footer.site-footer > a.back-to-top > i.fas.fa-arrow-up",
+     "text": "",
+     "msg": "its first line sits -32px under the top edge of footer.site-footer, where the ground changes",
+     "stop": 5,
+     "crop": "390-39-flush.jpg",
+     "fix": "give the section its padding at the edge where the ground changes (the closing call keeps a clear gap above the footer)"
+    },
+    {
+     "check": "nav",
+     "sev": "FAIL",
+     "sel": "(the first screen)",
+     "text": "",
+     "stop": 0,
+     "msg": "no nav bar across the top of the first screen (a header with the brand, the section links and the main action)",
+     "fix": "make the nav one bar from the content's left edge to its right edge, with every link and action inside it"
+    },
+    {
+     "check": "nav-covers",
+     "sev": "FAIL",
+     "sel": "div.toolbar",
+     "text": "Home My work About Contact Change language here",
+     "msg": "sits on top of the text \"Specializing in user-centric product des\" while the page scrolls: part of the line shows beside it",
+     "stop": 3,
+     "crop": "390-26-nav-covers.jpg",
+     "fix": "make the fixed nav one opaque band across the whole screen, or let it scroll away with the page"
+    },
+    {
+     "check": "scroll-linked",
+     "sev": "FAIL",
+     "sel": "div#main-content",
+     "text": "Argyris Sergiannis",
+     "msg": "fades with the scroll and changes back when the scroll goes back (opacity), eased after the scroll stops",
+     "stop": 0,
+     "crop": "390-01-scroll-linked.jpg",
+     "fix": "remove the scroll-driven motion; motion lives inside a visual as a small loop"
+    },
+    {
+     "check": "scroll-linked",
+     "sev": "FAIL",
+     "sel": "div#portfolio",
+     "text": "My work Noteworthy Projects Diploma Thesis For m",
+     "msg": "fades with the scroll and changes back when the scroll goes back (opacity), eased after the scroll stops; 1 more part of this section change with the scroll too (h2.portfolio-title)",
+     "stop": 1,
+     "crop": "390-08-scroll-linked.jpg",
+     "fix": "remove the scroll-driven motion; motion lives inside a visual as a small loop"
+    },
+    {
+     "check": "scroll-linked",
+     "sev": "FAIL",
+     "sel": "div#about-me",
+     "text": "Who am I I work on Specializing in user-centric ",
+     "msg": "fades with the scroll and changes back when the scroll goes back (opacity), eased after the scroll stops",
+     "stop": 3,
+     "crop": "390-27-scroll-linked.jpg",
+     "fix": "remove the scroll-driven motion; motion lives inside a visual as a small loop"
+    },
+    {
+     "check": "scroll-linked",
+     "sev": "FAIL",
+     "sel": "section#contact",
+     "text": "Get in touch Contact Information Contact at +30 ",
+     "msg": "fades with the scroll and changes back when the scroll goes back (opacity), eased after the scroll stops",
+     "stop": 4,
+     "crop": "390-35-scroll-linked.jpg",
+     "fix": "remove the scroll-driven motion; motion lives inside a visual as a small loop"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "div#portfolio",
+     "text": "My work Noteworthy Projects Diploma Thesis For m",
+     "msg": "starts \"opacity\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 1,
+     "crop": "390-09-scroll-reveal.jpg",
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "div#about-me",
+     "text": "Who am I I work on Specializing in user-centric ",
+     "msg": "starts \"opacity\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 3,
+     "crop": "390-28-scroll-reveal.jpg",
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "footer.site-footer",
+     "text": "Go back up Copyright © 2026 Argiris Sergiannis",
+     "msg": "starts \"opacity\" (0.6 s) the moment it is scrolled into view (an IntersectionObserver) on a.back-to-top",
+     "stop": 5,
+     "crop": "390-40-scroll-reveal.jpg",
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "no-visual",
+     "sev": "FAIL",
+     "sel": "div#about-me",
+     "text": "Visual Arts",
+     "msg": "pictures, effects and mocks cover 10% of this section; a feature section needs a visual (about 25% or more)",
+     "stop": 3,
+     "crop": "390-29-no-visual.jpg",
+     "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits"
+    },
+    {
+     "check": "cta",
+     "sev": "FAIL",
+     "sel": "div#main-content",
+     "text": "",
+     "msg": "the hero has no button (the nav's does not count)",
+     "stop": 0,
+     "crop": "390-02-cta.jpg",
+     "fix": "add the action: a button in the hero, one on every priced item, one in the closing section"
+    },
+    {
+     "check": "cta",
+     "sev": "FAIL",
+     "sel": "section#contact",
+     "text": "Get in touch",
+     "msg": "the last section before the footer ends with no button",
+     "stop": 4,
+     "crop": "390-36-cta.jpg",
+     "fix": "add the action: a button in the hero, one on every priced item, one in the closing section"
+    },
+    {
+     "check": "text-contrast",
+     "sev": "FAIL",
+     "sel": "div.portfolio-content > div.portfolio-carousel-layout > div.portfolio-mobile-details > p.portfolio-mobile-description",
+     "text": "For my diploma thesis at DPSD, University of the",
+     "stop": 2,
+     "msg": "body text in #c6d2d0 on #eaf4f2 reads 1.38:1 (needs 7:1)",
+     "crop": "390-21-text-contrast.jpg",
+     "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels"
+    },
+    {
+     "check": "text-contrast",
+     "sev": "FAIL",
+     "sel": "div.about-layout > div.portfolio-tabs.about-tabs > button.portfolio-tab.active > span",
+     "text": "Who am I",
+     "stop": 2,
+     "msg": "a caption, label or muted line in #c8e1df on #147d78 reads 3.6:1 (needs 4.5:1)",
+     "crop": "390-22-text-contrast.jpg",
+     "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels"
+    },
+    {
+     "check": "text-contrast",
+     "sev": "FAIL",
+     "sel": "div#about-pane-who > p.reveal-item",
+     "text": "Specializing in user-centric product design, I c",
+     "stop": 3,
+     "msg": "body text in #adbebd on #183b3b reads 6.29:1 (needs 7:1)",
+     "crop": "390-30-text-contrast.jpg",
+     "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels"
+    },
+    {
+     "check": "text-contrast",
+     "sev": "FAIL",
+     "sel": "div#about-pane-who > div.download-links.reveal-item > a.download-link.cv-link > span",
+     "text": "Download CV",
+     "stop": 3,
+     "msg": "a caption, label or muted line in #147571 on #183b3b reads 2.22:1 (needs 4.5:1); 2 like it, like \"Download portfolio\"",
+     "crop": "390-31-text-contrast.jpg",
+     "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels"
+    },
+    {
+     "check": "text-contrast",
+     "sev": "FAIL",
+     "sel": "section#contact > div.contact-content > h2.contact-title",
+     "text": "Get in touch",
+     "stop": 3,
+     "msg": "a caption, label or muted line in #d2dfdd on #eaf4f2 reads 1.22:1 (needs 3:1)",
+     "crop": "390-32-text-contrast.jpg",
+     "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels"
+    },
+    {
+     "check": "text-contrast",
+     "sev": "FAIL",
+     "sel": "div.contact-wrapper > div.contact-info > div.contact-details > p.contact-email",
+     "text": "argiris.sergiannis@gmail.com",
+     "stop": 4,
+     "msg": "a caption, label or muted line in #147d78 on #eaf4f2 reads 4.42:1 (needs 4.5:1)",
+     "crop": "390-37-text-contrast.jpg",
+     "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels"
+    },
+    {
+     "check": "empty-visual",
+     "sev": "WARN",
+     "sel": "div#main-content > canvas.hero-ripples",
+     "text": "",
+     "stop": 0,
+     "msg": "the canvas shows nothing here: with it hidden the screen looks the same (it draws nothing over its ground), so the visitor sees only the ground behind it (caught mid-way through a scroll-linked animation)",
+     "crop": "390-03-empty-visual.jpg",
+     "fix": "make the visual draw at every width: a picture that loads, an effect that renders, or its still fallback; never an empty frame"
+    },
+    {
+     "check": "spill",
+     "sev": "WARN",
+     "sel": "div.paint-drip > div.paint-goo > div.paint-pour > span.paint-bump:nth-of-type(2)",
+     "text": "",
+     "msg": "runs 26px past the bottom edge of the panel it sits on (div.paint-drip > div.paint-goo > div.paint-pour > span.paint-band) (and 1 more like it: span.paint-bump:nth-of-type(7)) (caught mid-way through a scroll-linked animation)",
+     "stop": 1,
+     "crop": "390-10-spill.jpg",
+     "fix": "keep the box inside the panel it starts on: shrink it, or grow the panel to hold it"
+    },
+    {
+     "check": "spill",
+     "sev": "WARN",
+     "sel": "div.paint-drip > div.paint-goo > div.paint-pour > span.paint-bump:nth-of-type(3)",
+     "text": "",
+     "msg": "runs 30px past the bottom edge of the panel it sits on (div.paint-drip > div.paint-goo > div.paint-pour > span.paint-band) (and 1 more like it: span.paint-bump:nth-of-type(5)) (caught mid-way through a scroll-linked animation)",
+     "stop": 1,
+     "crop": "390-11-spill.jpg",
+     "fix": "keep the box inside the panel it starts on: shrink it, or grow the panel to hold it"
+    },
+    {
+     "check": "spill",
+     "sev": "WARN",
+     "sel": "div.paint-drip > div.paint-goo > div.paint-pour > span.paint-bump:nth-of-type(4)",
+     "text": "",
+     "msg": "runs 48px past the right edge of the panel it sits on (div.paint-drip > div.paint-goo > div.paint-pour > span.paint-bump:nth-of-type(3)) (caught mid-way through a scroll-linked animation)",
+     "stop": 1,
+     "crop": "390-12-spill.jpg",
+     "fix": "keep the box inside the panel it starts on: shrink it, or grow the panel to hold it"
+    },
+    {
+     "check": "spill",
+     "sev": "WARN",
+     "sel": "div.paint-drip > div.paint-goo > div.paint-pour > span.paint-bump:nth-of-type(6)",
+     "text": "",
+     "msg": "runs 75px past the right edge of the panel it sits on (div.paint-drip > div.paint-goo > div.paint-pour > span.paint-bump:nth-of-type(5)) (caught mid-way through a scroll-linked animation)",
+     "stop": 1,
+     "crop": "390-13-spill.jpg",
+     "fix": "keep the box inside the panel it starts on: shrink it, or grow the panel to hold it"
+    },
+    {
+     "check": "spill",
+     "sev": "WARN",
+     "sel": "div.paint-drip > div.paint-goo > div.paint-pour > span.paint-drop:nth-of-type(11)",
+     "text": "",
+     "msg": "runs 70px past the bottom edge of the panel it sits on (div.paint-drip > div.paint-goo > div.paint-pour > span.paint-band) (caught mid-way through a scroll-linked animation)",
+     "stop": 1,
+     "crop": "390-14-spill.jpg",
+     "fix": "keep the box inside the panel it starts on: shrink it, or grow the panel to hold it"
+    },
+    {
+     "check": "spill",
+     "sev": "WARN",
+     "sel": "div#portfolio > div.portfolio-content > div.portfolio-tabs",
+     "text": "Noteworthy Projects",
+     "msg": "runs 182px past the right edge of the panel it sits on (div.paint-drip > div.paint-goo > div.paint-pour > span.paint-bump:nth-of-type(3)) (caught mid-way through a scroll-linked animation)",
+     "stop": 1,
+     "crop": "390-15-spill.jpg",
+     "fix": "keep the box inside the panel it starts on: shrink it, or grow the panel to hold it"
+    },
+    {
+     "check": "spill",
+     "sev": "WARN",
+     "sel": "div#portfolio > div.portfolio-content > div.portfolio-tabs > span.portfolio-tab-indicator",
+     "text": "",
+     "msg": "runs 107px past the right edge of the panel it sits on (div.paint-drip > div.paint-goo > div.paint-pour > span.paint-drop:nth-of-type(9)) (caught mid-way through a scroll-linked animation)",
+     "stop": 1,
+     "crop": "390-16-spill.jpg",
+     "fix": "keep the box inside the panel it starts on: shrink it, or grow the panel to hold it"
+    },
+    {
+     "check": "spill",
+     "sev": "WARN",
+     "sel": "footer.site-footer > a.back-to-top > i.fas.fa-arrow-up",
+     "text": "",
+     "msg": "runs 32px past the top edge of the panel it sits on (footer.site-footer) (caught mid-way through a scroll-linked animation)",
+     "stop": 5,
+     "crop": "390-41-spill.jpg",
+     "fix": "keep the box inside the panel it starts on: shrink it, or grow the panel to hold it"
+    },
+    {
+     "check": "tap-size",
+     "sev": "WARN",
+     "sel": "div.toolbar.dark-mode > a.site-logo",
+     "text": "",
+     "msg": "a 52x38px tap target: under the 44px a phone needs",
+     "stop": 0,
+     "crop": "390-04-tap-size.jpg",
+     "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box"
+    },
+    {
+     "check": "tap-size",
+     "sev": "WARN",
+     "sel": "div.toolbar.dark-mode > div.language-icons > button.lang-option.active",
+     "text": "",
+     "msg": "a 44x34px tap target: under the 44px a phone needs",
+     "stop": 0,
+     "crop": "390-05-tap-size.jpg",
+     "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box"
+    },
+    {
+     "check": "tap-size",
+     "sev": "WARN",
+     "sel": "div.toolbar.dark-mode > div.language-icons > button.lang-option:nth-of-type(2)",
+     "text": "",
+     "msg": "a 44x34px tap target: under the 44px a phone needs",
+     "stop": 0,
+     "crop": "390-06-tap-size.jpg",
+     "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box"
+    },
+    {
+     "check": "tap-size",
+     "sev": "WARN",
+     "sel": "div#portfolio > div.portfolio-content > div.portfolio-tabs > button.portfolio-tab.active",
+     "text": "Noteworthy",
+     "msg": "a 141x43px tap target: under the 44px a phone needs (caught mid-way through a scroll-linked animation)",
+     "stop": 1,
+     "crop": "390-17-tap-size.jpg",
+     "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box"
+    },
+    {
+     "check": "tap-size",
+     "sev": "WARN",
+     "sel": "div#portfolio > div.portfolio-content > div.portfolio-tabs > button.portfolio-tab:nth-of-type(2)",
+     "text": "Projects",
+     "msg": "a 141x43px tap target: under the 44px a phone needs (caught mid-way through a scroll-linked animation)",
+     "stop": 1,
+     "crop": "390-18-tap-size.jpg",
+     "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box"
+    },
+    {
+     "check": "tap-size",
+     "sev": "WARN",
+     "sel": "div.portfolio-content > div.portfolio-carousel-layout > div.portfolio-carousel-container > button.portfolio-arrow.next",
+     "text": "",
+     "msg": "a 30x30px tap target: under the 44px a phone needs (caught mid-way through a scroll-linked animation)",
+     "stop": 1,
+     "crop": "390-19-tap-size.jpg",
+     "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box"
+    },
+    {
+     "check": "tap-size",
+     "sev": "WARN",
+     "sel": "div.about-me-content > div.about-layout > div.portfolio-tabs.about-tabs > button.portfolio-tab.active",
+     "text": "Who am I",
+     "msg": "a 117x43px tap target: under the 44px a phone needs (caught mid-way through a scroll-linked animation)",
+     "stop": 2,
+     "crop": "390-23-tap-size.jpg",
+     "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box"
+    },
+    {
+     "check": "tap-size",
+     "sev": "WARN",
+     "sel": "div.about-me-content > div.about-layout > div.portfolio-tabs.about-tabs > button.portfolio-tab:nth-of-type(2)",
+     "text": "I work on",
+     "msg": "a 117x43px tap target: under the 44px a phone needs (caught mid-way through a scroll-linked animation)",
+     "stop": 2,
+     "crop": "390-24-tap-size.jpg",
+     "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box"
+    },
+    {
+     "check": "scroll-linked",
+     "sev": "WARN",
+     "sel": "footer.site-footer > a.back-to-top",
+     "text": "Go back up",
+     "msg": "moves with the scroll and changes back when the scroll goes back (moves, opacity), eased after the scroll stops",
+     "stop": 5,
+     "crop": "390-42-scroll-linked.jpg",
+     "fix": "remove the scroll-driven motion; motion lives inside a visual as a small loop"
+    },
+    {
+     "check": "heading-scale",
+     "sev": "WARN",
+     "sel": "(the page)",
+     "text": "",
+     "msg": "the page has no visible h1",
+     "stop": null,
+     "fix": "size headings by level: the h1 largest, one size per level, each level below the one above"
+    },
+    {
+     "check": "centre-axis",
+     "sev": "WARN",
+     "sel": "div.contact-info > div.contact-details > p.contact-phone > span:nth-of-type(2)",
+     "text": "Contact at +30 6948192740",
+     "msg": "centred text 31px right of the middle of its page (225px against 195px) (caught mid-way through a scroll-linked animation)",
+     "stop": 4,
+     "crop": "390-38-centre-axis.jpg",
+     "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid"
+    },
+    {
+     "check": "section-gaps",
+     "sev": "WARN",
+     "sel": "section#contact / footer.site-footer",
+     "text": "",
+     "stop": 5,
+     "msg": "63px between these sections, -59% against the median 155px",
+     "crop": "390-43-section-gaps.jpg",
+     "fix": "use one gap between sections (all within 25% of each other)"
+    },
+    {
+     "check": "section-gaps",
+     "sev": "WARN",
+     "sel": "div#portfolio / div#about-me",
+     "text": "",
+     "stop": 2,
+     "msg": "uneven space at the edge of a band: 55px outside its edge, 100px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
+     "crop": "390-25-section-gaps.jpg",
+     "fix": "use one gap between sections (all within 25% of each other)"
+    },
+    {
+     "check": "photo-set",
+     "sev": "WARN",
+     "sel": "div.portfolio-carousel > div.portfolio-slide.active > div.portfolio-image-container > img.portfolio-image-item",
+     "text": "thesis-1.webp",
+     "stop": 1,
+     "msg": "2 photographs in more than one look: saturation from 0.05 to 0.36; the odd one out is thesis-1.webp",
+     "crop": "390-20-photo-set.jpg",
+     "fix": "grade the photographs to one look (light, colour, warmth), or replace the odd one out"
+    },
+    {
+     "check": "nav-family",
+     "sev": "WARN",
+     "sel": "div.toolbar",
+     "text": "",
+     "stop": 3,
+     "msg": "the nav changes form as the page scrolls: div.toolbar.dark-mode gives way to div.toolbar",
+     "crop": "390-33-nav-family.jpg",
+     "fix": "keep one nav on every screen: the same bar, fill, links and type"
+    },
+    {
+     "check": "label-centre",
+     "sev": "WARN",
+     "sel": "div#about-pane-who > div.download-links.reveal-item > a.download-link.cv-link",
+     "text": "Download CV",
+     "msg": "its label sits 24px off-centre (48px of room at the left, 24px at the right) (caught mid-way through a scroll-linked animation) (and 1 more like it: \"Download portfolio\")",
+     "stop": 3,
+     "crop": "390-34-label-centre.jpg",
+     "fix": "centre the label in its button, or fill the empty side with an icon"
+    },
+    {
+     "check": "grounds",
+     "sev": "WARN",
+     "sel": "div#main-content",
+     "text": "Argyris Sergiannis",
+     "msg": "5 flat grounds across the page (#f5efe6 section, #ffffff section, #183b3b section, #eaf4f2 section, #1f4747 footer): three at most (the base, a surface, an inverse)",
+     "stop": 0,
+     "crop": "390-07-grounds.jpg",
+     "fix": "three flat grounds at most (the base, one surface, one inverse): lay the other bands on one of them"
+    },
+    {
+     "check": "section-height",
+     "sev": "FAIL",
+     "sel": "footer.site-footer",
+     "text": "Go back up Copyright © 2026 Argiris Serg",
+     "msg": "the section is 237px tall (0.3 screens), 607px short of one screen (844px): every section after the hero is one screen or two, 2px either way (SR-2)",
+     "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+     "rule": "SR-2 T-height",
+     "crop": "390-rhythm-01-section-height.jpg"
+    },
+    {
+     "check": "section-height",
+     "sev": "FAIL",
+     "sel": "footer.site-footer",
+     "text": "Go back up Copyright © 2026 Argiris Serg",
+     "msg": "the section starts at 4096px, 124px above the screen grid (5 x 844px): sections start on whole screens (SR-2)",
+     "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
+     "rule": "SR-2 T-grid",
+     "crop": "390-rhythm-02-section-height.jpg"
+    },
+    {
+     "check": "section-height",
+     "sev": "FAIL",
+     "sel": "footer.site-footer",
+     "text": "Go back up Copyright © 2026 Argiris Serg",
+     "msg": "the section's content does not fit it: its lowest content ends 202px below its top, past 189px (the section less 48px of bottom padding) (SR-2)",
+     "fix": "fit the content above the section's bottom padding (--padb), or make it two screens (.g2) in two groups",
+     "rule": "SR-2 T-fit",
+     "crop": "390-rhythm-03-section-height.jpg"
+    },
+    {
+     "check": "container-edges",
+     "sev": "FAIL",
+     "sel": "footer.site-footer",
+     "text": "Go back up Copyright © 2026 Argiris Serg",
+     "msg": "the content of section 2 runs 20px from the left and 20px from the right (read from its outermost blocks: no .wrap): the page's container starts at 16px (one container, equal margins, 2px either way) (SR-6)",
+     "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+     "rule": "SR-6 T1-margins",
+     "crop": "390-rhythm-04-container-edges.jpg"
+    },
+    {
+     "check": "container-edges",
+     "sev": "FAIL",
+     "sel": "div.toolbar.dark-mode",
+     "text": "Home My work About Contact Change langua",
+     "msg": "a <div> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)",
+     "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+     "rule": "SR-6 T1-structure",
+     "crop": "390-rhythm-05-container-edges.jpg"
+    },
+    {
+     "check": "container-edges",
+     "sev": "FAIL",
+     "sel": "div#main-content",
+     "text": "Argyris Sergiannis Scroll down (or use t",
+     "msg": "a <div> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)",
+     "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+     "rule": "SR-6 T1-structure",
+     "crop": "390-rhythm-06-container-edges.jpg"
+    },
+    {
+     "check": "container-edges",
+     "sev": "FAIL",
+     "sel": "footer.site-footer",
+     "text": "Go back up Copyright © 2026 Argiris Serg",
+     "msg": "a <footer> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (and 2 more like it: \"Argyris Sergiannis Scrol\", \"Go back up Copyright © 2\") (SR-6)",
+     "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+     "rule": "SR-6 T1-structure",
+     "crop": "390-rhythm-07-container-edges.jpg"
+    },
+    {
+     "check": "container-edges",
+     "sev": "FAIL",
+     "sel": "div.footer-content > div.footer-main > div.footer-info > p",
+     "text": "Copyright © 2026 Argiris Sergiannis",
+     "msg": "1 text block starts on a left line at x 73, 57px from the container's left: text starts on the container's left, or on one split line (x 175, 207, 239) (SR-6)",
+     "fix": "start the text on the container's left, or on the one split line every split shares",
+     "rule": "SR-6 T3-left-lines",
+     "crop": "390-rhythm-08-container-edges.jpg"
+    },
+    {
+     "check": "container-edges",
+     "sev": "FAIL",
+     "sel": "div.footer-content > div.footer-main > div.footer-info > p",
+     "text": "Copyright © 2026 Argiris Sergiannis",
+     "msg": "\"Copyright © 2026 Argiris Sergian\" is set centred across 342px, over half the 350px container: text that wide is set left (SR-6)",
+     "fix": "set the text left (text-align: start)",
+     "rule": "SR-6 T4-alignment",
+     "crop": "390-rhythm-09-container-edges.jpg"
+    },
+    {
+     "check": "section-height",
+     "sev": "FAIL",
+     "sel": "footer.site-footer",
+     "text": "Go back up Copyright © 2026 Argiris Serg",
+     "msg": "with every answer and tab open, the section's content does not fit it: its lowest content ends 202px below its top, past 189px (the section less 48px of bottom padding) (SR-2)",
+     "fix": "show answers and panels open and size the section for its open content, or make it two screens (.g2)",
+     "rule": "SR-2 T-fit-expanded",
+     "crop": "390-rhythm-10-section-height.jpg"
+    },
+    {
+     "check": "section-height",
+     "sev": "FAIL",
+     "sel": "footer.site-footer",
+     "text": "Go back up Copyright © 2026 Argiris Serg",
+     "msg": "with every answer and tab open, the section starts at 3992px, 228px above the screen grid (5 x 844px): sections start on whole screens (SR-2)",
+     "fix": "size each section for its content with every answer and tab open, so the tops below stay on whole screens",
+     "rule": "SR-2 T-grid-expanded",
+     "crop": "390-rhythm-11-section-height.jpg"
+    },
+    {
+     "check": "section-height",
+     "sev": "FAIL",
+     "sel": "footer.site-footer",
+     "text": "Go back up Copyright © 2026 Argiris Serg",
+     "msg": "with every answer and tab open the section is 237px tall, not 237px, and starts at 3992px, not 4096px: nothing in a section may change its height after load (SR-2)",
+     "fix": "show every answer and panel open from the start (no accordion, no tabs that resize), so nothing changes a section's height after load",
+     "rule": "SR-2 T-height-change",
+     "crop": "390-rhythm-12-section-height.jpg"
+    },
+    {
+     "check": "section-height",
+     "sev": "FAIL",
+     "sel": "div.about-me-content > div.about-layout > div.portfolio-tabs.about-tabs > button.portfolio-tab.active",
+     "text": "I work on",
+     "msg": "opening \"I work on\" changes div#portfolio from 878 to 844px: nothing in a section may change its height after load (SR-2)",
+     "fix": "show every answer and panel open from the start (no accordion, no tabs that resize), so nothing changes a section's height after load",
+     "rule": "SR-2 T-height-change",
+     "crop": "390-rhythm-13-section-height.jpg"
+    },
+    {
+     "check": "section-height",
+     "sev": "FAIL",
+     "sel": "div#about-me",
+     "text": "",
+     "msg": "after every answer and tab was opened the page kept changing: div#about-me from 1047 to 976px: nothing in a section may change its height after load (SR-2)",
+     "fix": "show every answer and panel open from the start (no accordion, no tabs that resize), so nothing changes a section's height after load",
+     "rule": "SR-2 T-height-change"
+    }
+   ],
+   "glAsked": 0
+  }
+ ],
+ "shaders": 0,
+ "reduced": {
+  "screens": 5,
+  "notRead": 0
+ },
+ "hidden": {
+  "screens": 10
+ },
+ "slow": {
+  "stops": 6,
+  "late": 0
+ },
+ "sweep": {
+  "widths": [
+   1280,
+   1152,
+   896
+  ],
+  "errors": [],
+  "findings": []
+ },
+ "narrow": {
+  "width": 320,
+  "height": 640,
+  "errors": [],
+  "findings": [
+   {
+    "check": "tap-size",
+    "sev": "WARN",
+    "sel": "div.toolbar.dark-mode > a.site-logo",
+    "text": "",
+    "msg": "a 52x38px tap target: under the 44px a phone needs",
+    "crop": "narrow-320-01-tap-size.jpg",
+    "width": 320,
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box"
+   },
+   {
+    "check": "tap-size",
+    "sev": "WARN",
+    "sel": "div.toolbar.dark-mode > div.language-icons > button.lang-option.active",
+    "text": "",
+    "msg": "a 44x34px tap target: under the 44px a phone needs",
+    "crop": "narrow-320-02-tap-size.jpg",
+    "width": 320,
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box"
+   },
+   {
+    "check": "tap-size",
+    "sev": "WARN",
+    "sel": "div.toolbar.dark-mode > div.language-icons > button.lang-option:nth-of-type(2)",
+    "text": "",
+    "msg": "a 44x34px tap target: under the 44px a phone needs",
+    "crop": "narrow-320-03-tap-size.jpg",
+    "width": 320,
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box"
+   },
+   {
+    "check": "tap-size",
+    "sev": "WARN",
+    "sel": "div#portfolio > div.portfolio-content > div.portfolio-tabs > button.portfolio-tab.active",
+    "text": "Noteworthy",
+    "msg": "a 141x43px tap target: under the 44px a phone needs",
+    "crop": "narrow-320-04-tap-size.jpg",
+    "width": 320,
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box"
+   },
+   {
+    "check": "tap-size",
+    "sev": "WARN",
+    "sel": "div#portfolio > div.portfolio-content > div.portfolio-tabs > button.portfolio-tab:nth-of-type(2)",
+    "text": "Projects",
+    "msg": "a 133x43px tap target: under the 44px a phone needs",
+    "crop": "narrow-320-05-tap-size.jpg",
+    "width": 320,
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box"
+   },
+   {
+    "check": "tap-size",
+    "sev": "WARN",
+    "sel": "div.portfolio-content > div.portfolio-carousel-layout > div.portfolio-carousel-container > button.portfolio-arrow.next",
+    "text": "",
+    "msg": "a 30x30px tap target: under the 44px a phone needs",
+    "crop": "narrow-320-06-tap-size.jpg",
+    "width": 320,
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box"
+   },
+   {
+    "check": "off-viewport",
+    "sev": "FAIL",
+    "sel": "div.contact-content > div.contact-wrapper > div.map-container",
+    "text": "",
+    "msg": "at 320px wide it runs 3px past the screen's right edge (cut there: the page clips what runs past it)",
+    "crop": "narrow-320-07-off-viewport.jpg",
+    "width": 320,
+    "fix": "keep it inside the screen at this width: let it shrink, wrap or stack"
+   },
+   {
+    "check": "off-viewport",
+    "sev": "FAIL",
+    "sel": "div.contact-content > div.contact-wrapper > div.contact-info",
+    "text": "Contact Information Contact at +30 6948192740 ar",
+    "msg": "at 320px wide it runs 26px past the screen's right edge (cut there: the page clips what runs past it)",
+    "crop": "narrow-320-08-off-viewport.jpg",
+    "width": 320,
+    "fix": "keep it inside the screen at this width: let it shrink, wrap or stack"
+   }
+  ]
+ },
+ "counts": {
+  "FAIL": 179,
+  "WARN": 126
+ },
+ "checks": {
+  "assets": "PASS",
+  "shader-lint": "PASS",
+  "gl-fallback": "PASS",
+  "empty-visual": "WARN",
+  "hero-fill": "PASS",
+  "flush": "FAIL",
+  "placeholder": "PASS",
+  "sample-label": "PASS",
+  "caption": "PASS",
+  "credit-wall": "PASS",
+  "nav": "FAIL",
+  "nav-covers": "FAIL",
+  "spill": "WARN",
+  "off-viewport": "FAIL",
+  "fold-card": "PASS",
+  "hover-spill": "PASS",
+  "overlap-text": "PASS",
+  "collide": "PASS",
+  "tap-size": "WARN",
+  "row-gap": "PASS",
+  "cut-text": "WARN",
+  "fold-cut": "PASS",
+  "marquee": "PASS",
+  "scroll-linked": "FAIL",
+  "scroll-reveal": "FAIL",
+  "pinned": "PASS",
+  "loop-pause": "PASS",
+  "reduced-motion": "FAIL",
+  "hidden-content": "FAIL",
+  "webgl": "PASS",
+  "no-visual": "FAIL",
+  "text-only": "PASS",
+  "card-visual": "PASS",
+  "hidden-visual": "PASS",
+  "card-family": "PASS",
+  "card-layout": "PASS",
+  "nesting": "PASS",
+  "effect-repeat": "PASS",
+  "ui-fit": "PASS",
+  "ui-centre": "PASS",
+  "dark-ground": "PASS",
+  "button-styles": "PASS",
+  "button-shape": "PASS",
+  "same-action": "PASS",
+  "button-picture": "PASS",
+  "cta": "FAIL",
+  "pricing-tiers": "PASS",
+  "copy-headline": "FAIL",
+  "copy-fact": "FAIL",
+  "copy-headings": "PASS",
+  "copy-buttons": "PASS",
+  "copy-actions": "WARN",
+  "heading-scale": "WARN",
+  "stagger": "PASS",
+  "top-stagger": "WARN",
+  "off-grid": "PASS",
+  "col-edge": "PASS",
+  "right-edge": "PASS",
+  "centre-axis": "WARN",
+  "tilt": "PASS",
+  "contrast": "WARN",
+  "text-contrast": "FAIL",
+  "body-size": "PASS",
+  "busy-ground": "PASS",
+  "section-gaps": "FAIL",
+  "proximity": "PASS",
+  "hole": "WARN",
+  "links": "FAIL",
+  "forms": "PASS",
+  "photo-upscale": "FAIL",
+  "photo-set": "WARN",
+  "photo-credit": "PASS",
+  "nav-family": "WARN",
+  "nav-labels": "WARN",
+  "link-styles": "PASS",
+  "heading-align": "PASS",
+  "label-centre": "WARN",
+  "fake-button": "PASS",
+  "stranded-action": "PASS",
+  "orphan": "PASS",
+  "unit-break": "PASS",
+  "tab-wrap": "PASS",
+  "effects-fit": "PASS",
+  "fade-cut": "PASS",
+  "photo-weight": "PASS",
+  "copy-length": "PASS",
+  "nav-current": "PASS",
+  "progress-bar": "PASS",
+  "photo-repeat": "PASS",
+  "button-contrast": "PASS",
+  "photo-print": "PASS",
+  "grounds": "WARN",
+  "split-align": "PASS",
+  "fact-agree": "PASS",
+  "fold-action": "PASS",
+  "action-count": "PASS",
+  "one-screen": "PASS",
+  "hover": "PASS",
+  "hover-move": "PASS",
+  "product-shown": "PASS",
+  "same-object": "PASS",
+  "font-load": "PASS",
+  "visual-caption": "PASS",
+  "visual-empty": "PASS",
+  "effect-kind": "PASS",
+  "hero-enter": "WARN",
+  "moment-none": "WARN",
+  "street-number": "PASS",
+  "postcode": "PASS",
+  "coordinates": "FAIL",
+  "company-number": "PASS",
+  "phone-number": "FAIL",
+  "hero-screen": "PASS",
+  "section-height": "FAIL",
+  "section-air": "PASS",
+  "one-section": "PASS",
+  "one-heading": "PASS",
+  "container-edges": "FAIL",
+  "row-lines": "FAIL",
+  "split-pair": "PASS",
+  "motion-layer": "PASS",
+  "count-text": "PASS",
+  "loop-cycle": "PASS",
+  "section-tile": "PASS",
+  "empty-area": "PASS",
+  "a11y-name": "PASS",
+  "img-alt": "PASS",
+  "field-label": "PASS",
+  "heading-order": "PASS",
+  "tabindex": "PASS",
+  "focus-ring": "FAIL",
+  "focus-visible": "FAIL",
+  "focus-hidden": "PASS",
+  "skip-link": "WARN",
+  "menu-toggle": "PASS",
+  "lang": "PASS",
+  "page-meta": "WARN",
+  "share-meta": "WARN",
+  "action-repeat": "PASS",
+  "map-link": "PASS",
+  "open-now": "PASS",
+  "assumed": "PASS",
+  "run-on": "PASS",
+  "form-fields": "PASS",
+  "form-send": "PASS"
+ }
+}

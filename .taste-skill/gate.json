@@ -1,0 +1,12 @@
+{
+ "history": [
+  {
+   "at": "2026-12-14T12:24:48.447Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "no build is active here",
+   "stopHookActive": false
+  }
+ ]
+}

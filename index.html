@@ -7,31 +7,27 @@
   <title>Portfolio - Argiris Sergiannis</title>
   <link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon.png?v=3">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png?v=3">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap">
-  <link rel="stylesheet" href="styles.css?v=50">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
-    integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
-    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <!-- Manrope is self-hosted (assets/fonts): no extra round trips to Google before the page can draw -->
+  <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=75">
 </head>
 
 <body>
 
   <div class="toolbar">
     <div class="mobile-toolbar">
-      <div class="hamburger">
+      <button type="button" class="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="site-menu">
         <span></span>
         <span></span>
         <span></span>
-      </div>
+      </button>
     </div>
     <!-- Logo: teal over light sections, white over dark ones (toolbar.dark-mode = light section) -->
-    <a href="#hero" class="site-logo" aria-label="Argyris Sergiannis – back to home">
+    <a href="#hero" class="site-logo" aria-label="Argiris Sergiannis – back to home">
       <img src="assets/img/logo-teal.png?v=3" alt="" class="site-logo-img site-logo-teal" width="136" height="120">
       <img src="assets/img/logo-light.png?v=3" alt="" class="site-logo-img site-logo-light" width="136" height="120">
     </a>
-    <nav class="toolbar-menu">
+    <nav class="toolbar-menu" id="site-menu" aria-label="Main">
       <a href="#hero" data-english="Home" data-greek="Αρχική">Home</a>
       <a href="#work" data-english="My work" data-greek="Η δουλειά μου">My work</a>
       <a href="#about" data-english="About" data-greek="Σχετικά">About</a>
@@ -68,12 +64,22 @@
 
     <div class="hero" id="hero">
       <div class="hero-header">
-        <span class="hero-name" data-english="Argyris Sergiannis" data-greek="Αργυρής Σεργιάννης">Argyris<br>SerGiannis</span>
+        <h1 class="hero-name" data-english="Argiris Sergiannis" data-greek="Αργύρης Σεργιάννης">Argiris Sergiannis</h1>
+        <!-- Who he is and what he's looking for, readable without moving the mouse -->
+        <div class="hero-intro">
+          <p class="hero-role" data-english="Product &amp; systems design engineer. From user research to a working, hand-built prototype." data-greek="Μηχανικός σχεδίασης προϊόντων &amp; συστημάτων. Από την έρευνα χρηστών μέχρι ένα λειτουργικό, χειροποίητο πρωτότυπο.">Product &amp; systems design engineer. From user research to a working, hand-built prototype.</p>
+          <p class="hero-availability" data-english="Available now for full-time roles and internships · Patras, remote or hybrid" data-greek="Διαθέσιμος άμεσα για πλήρη απασχόληση και πρακτική άσκηση · Πάτρα, εξ αποστάσεως ή υβριδικά">Available now for full-time roles and internships · Patras, remote or hybrid</p>
+          <div class="hero-actions">
+            <!-- data-open-project: scrolls to My work, then opens that project's case study (script.js) -->
+            <a href="#work" class="hero-cta hero-cta-primary" data-open-project="4" data-english="See the EUFORIA thesis" data-greek="Δες τη διπλωματική EUFORIA">See the EUFORIA thesis</a>
+            <a href="#contact" class="hero-cta" data-english="Get in touch" data-greek="Επικοινώνησε μαζί μου">Get in touch</a>
+          </div>
+        </div>
       </div>
       <div class="scroll-hint">
         <span class="scroll-hint-title" data-english="Scroll down" data-greek="Κύλισε προς τα κάτω">Scroll down</span>
         <span class="scroll-hint-arrows" aria-hidden="true"><span></span><span></span><span></span></span>
-        <span class="scroll-hint-note" data-english="(or use the menu on the far left)" data-greek="(ή χρησιμοποίησε το μενού αριστερά)">or use the menu on the far left</span>
+        <span class="scroll-hint-note" data-english="(or use the menu at the top)" data-greek="(ή χρησιμοποίησε το μενού επάνω)">(or use the menu at the top)</span>
       </div>
     </div>
   </div>
@@ -130,9 +136,9 @@
             <!-- NOTEWORTHY (placeholders until the real content arrives) -->
             <div class="portfolio-slide" data-group="noteworthy" data-project-index="4">
               <div class="portfolio-image-container">
-                <img src="assets/img/thesis-1.webp" alt="Diploma thesis: panic-detection bracelet and companion app" class="portfolio-image-item">
+                <img src="assets/img/thesis-1.webp?v=2" fetchpriority="high" alt="Diploma thesis: panic-detection bracelet and companion app" class="portfolio-image-item">
                 <div class="portfolio-text-content overlay">
-                  <h3 class="portfolio-item-title" data-english="Diploma Thesis" data-greek="Διπλωματική">Diploma Thesis</h3>
+                  <h3 class="portfolio-item-title" data-english="EUFORIA · Diploma thesis" data-greek="EUFORIA · Διπλωματική">EUFORIA · Diploma thesis</h3>
                   <p class="portfolio-item-description" data-english="For my diploma thesis at DPSD, University of the Aegean, I designed a wearable bracelet and companion mobile app that detect the onset of a panic attack." data-greek="Στη διπλωματική μου εργασία στο ΤΜΣΠΣ του Πανεπιστημίου Αιγαίου σχεδίασα ένα φορετό βραχιόλι και μια συνοδευτική εφαρμογή κινητού που ανιχνεύουν την έναρξη μιας κρίσης πανικού.">For my diploma thesis at DPSD, University of the Aegean, I designed a wearable bracelet and companion mobile app that detect the onset of a panic attack.</p>
                 </div>
                 <div class="see-more-prompt">
@@ -145,7 +151,7 @@
                 <!-- Portrait photo: crop towards the top so the sensor stays in the 16:9 card -->
                 <img src="assets/img/internship-1.webp" alt="ANASA smart breathing shirt by ATRIDE" class="portfolio-image-item" style="object-position: center 15%;">
                 <div class="portfolio-text-content overlay">
-                  <h3 class="portfolio-item-title" data-english="Internship" data-greek="Πρακτική">Internship</h3>
+                  <h3 class="portfolio-item-title" data-english="ANASA app · Internship at ATRIDE" data-greek="Εφαρμογή ANASA · Πρακτική στην ATRIDE">ANASA app · Internship at ATRIDE</h3>
                   <p class="portfolio-item-description" data-english="During my internship at ATRIDE, I designed and developed an Android app for ANASA®, the company’s smart breathing shirt that continuously monitors respiratory activity." data-greek="Κατά την πρακτική μου άσκηση στην ATRIDE, σχεδίασα και ανέπτυξα μια εφαρμογή Android για το ANASA®, το έξυπνο μπλουζάκι αναπνοής της εταιρείας που παρακολουθεί συνεχώς τη δραστηριότητα της αναπνοής.">During my internship at ATRIDE, I designed and developed an Android app for ANASA®, the company’s smart breathing shirt that continuously monitors respiratory activity.</p>
                 </div>
                 <div class="see-more-prompt">
@@ -155,50 +161,48 @@
             </div>
 
             <!-- PROJECTS -->
-            <div class="portfolio-slide" data-group="projects" data-project-index="0">
+            <div class="portfolio-slide" data-group="projects" data-project-index="3" hidden>
               <div class="portfolio-image-container">
-                <img src="assets/img/Web_Design_1.webp" alt="Project 1 Image" class="portfolio-image-item">
-                <div class="portfolio-text-content overlay">
-                  <h3 class="portfolio-item-title" data-english="Web Design" data-greek="Σχεδιασμός Ιστοσελίδων">Web Design</h3>
-                  <p class="portfolio-item-description" data-english="Crafting aesthetic, functional webpages." data-greek="Δημιουργώ αισθητικές και λειτουργικές ιστοσελίδες.">Crafting aesthetic, functional webpages.</p>
-                </div>
-                <div class="see-more-prompt">
-                  <span class="see-more-text" data-english="See more..." data-greek="Δες περισσότερα...">See more...</span>
-                </div>
-              </div>
-            </div>
-            <div class="portfolio-slide" data-group="projects" data-project-index="1">
-              <div class="portfolio-image-container">
-                <img src="assets/img/App_Design_2.webp" alt="Project 2 Image" class="portfolio-image-item app-screenshot">
-                <div class="portfolio-text-content overlay">
-                  <h3 class="portfolio-item-title" data-english="App Design" data-greek="Σχεδιασμός Εφαρμογών">App Design</h3>
-                  <p class="portfolio-item-description" data-english="Designing and developing the right service for your needs." data-greek="Σχεδιάζω και αναπτύσσω τη σωστή υπηρεσία για τις ανάγκες σας.">Designing and developing the right service for your needs.</p>
-                </div>
-                <div class="see-more-prompt">
-                  <span class="see-more-text" data-english="See more..." data-greek="Δες περισσότερα...">See more...</span>
-                </div>
-              </div>
-            </div>
-            <div class="portfolio-slide" data-group="projects" data-project-index="2">
-              <div class="portfolio-image-container">
-                <img src="assets/img/MOCKUP1.webp" alt="Project 3 Image" class="portfolio-image-item">
-                <div class="portfolio-text-content overlay">
-                  <h3 class="portfolio-item-title" data-english="Graphic Design" data-greek="Γραφιστικός Σχεδιασμός">Graphic Design</h3>
-                  <p class="portfolio-item-description" data-english="Visual work that transforms ideas into branding and design solutions that support both identity and business presence." data-greek="Οπτική δουλειά που μετατρέπει ιδέες σε branding και σχεδιαστικές λύσεις που ενισχύουν τόσο την ταυτότητα όσο και την επιχειρηματική παρουσία.">Visual work that transforms ideas into branding and design
-                    solutions that support both identity and business presence.</p>
-                </div>
-                <div class="see-more-prompt">
-                  <span class="see-more-text" data-english="See more..." data-greek="Δες περισσότερα...">See more...</span>
-                </div>
-              </div>
-            </div>
-            <div class="portfolio-slide" data-group="projects" data-project-index="3">
-              <div class="portfolio-image-container">
-                <img src="assets/img/emorph.webp" alt="Project 4 Image" class="portfolio-image-item">
+                <img src="assets/img/emorph.webp" loading="lazy" decoding="async" alt="Renders of the Emorph shoe in white and red" class="portfolio-image-item">
                 <div class="portfolio-text-content overlay">
                   <h3 class="portfolio-item-title" data-english="Product Design" data-greek="Σχεδιασμός Προϊόντων">Product Design</h3>
-                  <p class="portfolio-item-description" data-english="Turning ideas into functional, thoughtful, and visually refined products." data-greek="Μετατρέπω ιδέες σε λειτουργικά, προσεγμένα και οπτικά εκλεπτυσμένα προϊόντα.">Turning ideas into functional, thoughtful, and visually refined
-                    products.</p>
+                  <p class="portfolio-item-description" data-english="Product concepts from sketch to CAD, including a shoe design that won 3rd place in Greece with my team (SHOEDES, Erasmus+)." data-greek="Προϊόντα από το σκίτσο έως το CAD, ανάμεσά τους ένα σχέδιο παπουτσιού που κέρδισε την 3η θέση πανελλαδικά με την ομάδα μου (SHOEDES, Erasmus+).">Product concepts from sketch to CAD, including a shoe design that won 3rd place in Greece with my team (SHOEDES, Erasmus+).</p>
+                </div>
+                <div class="see-more-prompt">
+                  <span class="see-more-text" data-english="See more..." data-greek="Δες περισσότερα...">See more...</span>
+                </div>
+              </div>
+            </div>
+            <div class="portfolio-slide" data-group="projects" data-project-index="0" hidden>
+              <div class="portfolio-image-container">
+                <img src="assets/img/Web_Design_1.webp" loading="lazy" decoding="async" alt="Home page of the Recipes' Wonder recipe website" class="portfolio-image-item">
+                <div class="portfolio-text-content overlay">
+                  <h3 class="portfolio-item-title" data-english="Web Design" data-greek="Σχεδιασμός Ιστοσελίδων">Web Design</h3>
+                  <p class="portfolio-item-description" data-english="A recipe website for a university course, built with HTML, CSS, JavaScript and SQL." data-greek="Ιστοσελίδα συνταγών για πανεπιστημιακό μάθημα, φτιαγμένη με HTML, CSS, JavaScript και SQL.">A recipe website for a university course, built with HTML, CSS, JavaScript and SQL.</p>
+                </div>
+                <div class="see-more-prompt">
+                  <span class="see-more-text" data-english="See more..." data-greek="Δες περισσότερα...">See more...</span>
+                </div>
+              </div>
+            </div>
+            <div class="portfolio-slide" data-group="projects" data-project-index="1" hidden>
+              <div class="portfolio-image-container">
+                <img src="assets/img/App_Design_2.webp" loading="lazy" decoding="async" alt="Parking app screen listing nearby car parks with free spaces and prices" class="portfolio-image-item app-screenshot">
+                <div class="portfolio-text-content overlay">
+                  <h3 class="portfolio-item-title" data-english="App Design" data-greek="Σχεδιασμός Εφαρμογών">App Design</h3>
+                  <p class="portfolio-item-description" data-english="Android apps from university courses: parking, finding friends nearby, and sharing a car within a group." data-greek="Εφαρμογές Android από πανεπιστημιακά μαθήματα: στάθμευση, εύρεση φίλων κοντά σου και κοινή χρήση αυτοκινήτου σε μια ομάδα.">Android apps from university courses: parking, finding friends nearby, and sharing a car within a group.</p>
+                </div>
+                <div class="see-more-prompt">
+                  <span class="see-more-text" data-english="See more..." data-greek="Δες περισσότερα...">See more...</span>
+                </div>
+              </div>
+            </div>
+            <div class="portfolio-slide" data-group="projects" data-project-index="2" hidden>
+              <div class="portfolio-image-container">
+                <img src="assets/img/MOCKUP1.webp" loading="lazy" decoding="async" alt="Sales Pitch Workshop poster in orange and red" class="portfolio-image-item">
+                <div class="portfolio-text-content overlay">
+                  <h3 class="portfolio-item-title" data-english="Graphic Design" data-greek="Γραφιστικός Σχεδιασμός">Graphic Design</h3>
+                  <p class="portfolio-item-description" data-english="Posters, branding and product sketches from university courses, made in Photoshop and Illustrator." data-greek="Αφίσες, branding και σκίτσα προϊόντων από πανεπιστημιακά μαθήματα, φτιαγμένα σε Photoshop και Illustrator.">Posters, branding and product sketches from university courses, made in Photoshop and Illustrator.</p>
                 </div>
                 <div class="see-more-prompt">
                   <span class="see-more-text" data-english="See more..." data-greek="Δες περισσότερα...">See more...</span>
@@ -228,10 +232,16 @@
       <div class="about-layout">
 
         <div class="about-avatar">
-          <img src="assets/img/cv-image.webp?v=2" alt="Avatar" class="about-avatar-img">
+          <img src="assets/img/cv-image.webp?v=2" loading="lazy" decoding="async" alt="Avatar" class="about-avatar-img">
         </div>
 
-        <!-- Tab switch: WHO AM I (intro) | I WORK ON (skills carousel); same look as the MY WORK tabs -->
+        <!-- Speech bubble: what I'd say about myself, its tail pointing at the photo -->
+        <div class="about-panel">
+        <svg class="bubble-tail" viewBox="0 0 28 30" aria-hidden="true" focusable="false">
+          <path class="bubble-tail-fill" d="M28 0H26C22 12 14 22 2 27C12 28 20 26 26 20H28Z"/>
+          <path class="bubble-tail-edge" d="M26 0.5C22 12 14 22 2 27C12 28 20 26 26 20"/>
+        </svg>
+        <!-- Tab switch: WHO AM I (intro) | I WORK ON (skills and tools); same look as the MY WORK tabs -->
         <div class="portfolio-tabs about-tabs" role="tablist" aria-label="About sections" data-active="who">
           <span class="portfolio-tab-indicator" aria-hidden="true"></span>
           <button type="button" class="portfolio-tab active" role="tab" aria-selected="true" aria-controls="about-pane-who" data-pane="who">
@@ -242,67 +252,62 @@
           </button>
         </div>
 
-        <div class="about-panel">
         <div class="about-pane about-intro" id="about-pane-who" role="tabpanel" data-pane="who">
-          <p data-english="Specializing in user-centric product design, I craft intuitive, engaging experiences that blend creativity with functional excellence, transforming complex ideas into elegant, user-friendly solutions that resonate with people."
-            data-greek="Ειδικεύομαι στο user-centric product design και δημιουργώ διαισθητικές, ενδιαφέρουσες εμπειρίες που συνδυάζουν τη δημιουργικότητα με τη λειτουργική αρτιότητα, μετατρέποντας σύνθετες ιδέες σε κομψές, φιλικές προς τον χρήστη λύσεις που αγγίζουν τους ανθρώπους.">Specializing in user-centric product design, I craft intuitive, engaging experiences that blend creativity with functional excellence, transforming complex ideas into elegant, user-friendly solutions that resonate with people.</p>
+          <p data-english="I'm a product &amp; systems design engineer from DPSD, University of the Aegean (2026). I take ideas from user research to a working, hand-built prototype, combining human-centred design, interaction design and hands-on electronics. For my thesis, EUFORIA, I researched, designed and built a bracelet and app that detect panic attacks, and at ATRIDE I built the Android app for ANASA®, a smart breathing shirt."
+            data-greek="Είμαι μηχανικός σχεδίασης προϊόντων &amp; συστημάτων από το ΤΜΣΠΣ του Πανεπιστημίου Αιγαίου (2026). Οδηγώ μια ιδέα από την έρευνα χρηστών μέχρι ένα λειτουργικό, χειροποίητο πρωτότυπο, συνδυάζοντας ανθρωποκεντρικό σχεδιασμό, σχεδιασμό αλληλεπίδρασης και ηλεκτρονικά. Στη διπλωματική μου, EUFORIA, ερεύνησα, σχεδίασα και κατασκεύασα ένα βραχιόλι και μια εφαρμογή που ανιχνεύουν κρίσεις πανικού, ενώ στην ATRIDE ανέπτυξα την εφαρμογή Android για το ANASA®, ένα έξυπνο μπλουζάκι αναπνοής.">I'm a product &amp; systems design engineer from DPSD, University of the Aegean (2026). I take ideas from user research to a working, hand-built prototype, combining human-centred design, interaction design and hands-on electronics. For my thesis, EUFORIA, I researched, designed and built a bracelet and app that detect panic attacks, and at ATRIDE I built the Android app for ANASA®, a smart breathing shirt.</p>
           <div class="download-links">
             <a href="assets/Argyris_Sergiannis_CV.pdf?v=2" class="download-link cv-link" download
               data-href-en="assets/Argyris_Sergiannis_CV.pdf?v=2" data-href-el="assets/Argyris_Sergiannis_CV_GR.pdf?v=2">
-              <i class="fa-solid fa-download" aria-hidden="true"></i>
+              <i aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" focusable="false"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg></i>
               <span data-english="Download CV" data-greek="Κατέβασε το βιογραφικό">Download CV</span>
             </a>
             <a href="assets/Argyris%20Sergiannis%20%E2%80%94%20Portfolio.pdf?v=3" class="download-link"
               download="Argyris_Sergiannis_Portfolio.pdf">
-              <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
+              <i aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" focusable="false"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></i>
               <span data-english="Download portfolio" data-greek="Κατέβασε το portfolio">Download portfolio</span>
             </a>
           </div>
         </div>
 
-        <div class="about-pane" id="about-pane-work-on" role="tabpanel" data-pane="work-on" hidden>
-        <div class="about-me-carousel-region">
-          <button class="carousel-arrow left" aria-label="Previous skill">
-            <img src="assets/arrow_left.webp" alt="" class="arrow-img" />
-          </button>
-          <div class="carousel">
-            <div class="card" data-title="Web Design" data-title-el="Σχεδιασμός Ιστοσελίδων"
-              data-description="Description for Desktop: Focusing on responsive web design and development."><i
-                class="fa-solid fa-desktop"></i></div>
-            <div class="card" data-title="Creative Ideas" data-title-el="Δημιουργικές Ιδέες"
-              data-description="Description for Lightbulb: Idea generation, brainstorming, and creative solutions."><i
-                class="fa-regular fa-lightbulb"></i></div>
-            <div class="card" data-title="Visual Arts" data-title-el="Οπτικές Τέχνες"
-              data-description="Description for Pen Nib: Visual design, branding, and illustration skills."><i
-                class="fa-solid fa-pen-nib"></i></div>
-            <div class="card" data-title="UI/UX Focus" data-title-el="Εστίαση UI/UX"
-              data-description="Description for Brush: UI/UX design, wireframing, and prototyping."><i
-                class="fa-solid fa-brush"></i></div>
-            <div class="card" data-title="Tech & Tools" data-title-el="Τεχνολογία & Εργαλεία"
-              data-description="Description for Gear: Technical skills, problem-solving, and development tools."><i
-                class="fa-solid fa-gear"></i></div>
-          </div>
-          <button class="carousel-arrow right" aria-label="Next skill">
-            <img src="assets/arrow_right.webp" alt="" class="arrow-img" />
-          </button>
-        </div>
-
-        <div class="about-description">
-          <h3 class="description-title" data-english="Design focus" data-greek="Σχεδιαστική εστίαση">Design focus</h3>
-          <div class="description-divider"></div>
-          <p>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulam ulamcorper egestas sem, nec ultricies sapien
-            scelerisque quis. Curabitur ut tellus sem. Cras euismod iaculis mauris, in ornare orci malesuada nec.
-            Aliquam erat volutpat. Aenean ac sodales odio. Aenean dolor nisi, elementum ac dolor ac,
-          </p>
-          <div class="about-tools-logos" aria-hidden="true">
-            <!-- Three slots we populate depending on the active card -->
-            <img src="assets/photoshop-logo-png.webp" alt="Adobe Photoshop" class="tool-logo tool-logo-1">
-            <img src="assets/png-transparent-adobe-illustrator-macos-bigsur-icon-thumbnail.webp" alt="Adobe Illustrator"
-              class="tool-logo tool-logo-2">
-            <img src="assets/HTML5_logo_and_wordmark.svg.webp" alt="HTML5" class="tool-logo tool-logo-3">
-          </div>
-        </div>
+        <div class="about-pane about-skills" id="about-pane-work-on" role="tabpanel" data-pane="work-on" hidden>
+          <section class="skill-group" aria-labelledby="skills-design">
+            <h3 class="skill-group-title" id="skills-design" data-english="Design" data-greek="Σχεδιασμός">Design</h3>
+            <ul class="skill-list">
+              <li data-english="Product design" data-greek="Σχεδιασμός προϊόντων">Product design</li>
+              <li data-english="UI / UX design" data-greek="Σχεδιασμός UI / UX">UI / UX design</li>
+              <li data-english="Human-centred research" data-greek="Ανθρωποκεντρική έρευνα">Human-centred research</li>
+              <li data-english="CAD design" data-greek="Σχεδιασμός CAD">CAD design</li>
+              <li data-english="Material selection" data-greek="Επιλογή υλικών">Material selection</li>
+            </ul>
+          </section>
+          <section class="skill-group" aria-labelledby="skills-build">
+            <h3 class="skill-group-title" id="skills-build" data-english="Build" data-greek="Κατασκευή">Build</h3>
+            <ul class="skill-list">
+              <li data-english="Electronics &amp; prototyping" data-greek="Ηλεκτρονικά &amp; πρωτότυπα">Electronics &amp; prototyping</li>
+              <li data-english="Embedded programming" data-greek="Ενσωματωμένα συστήματα">Embedded programming</li>
+              <li data-english="Wearables" data-greek="Φορετές συσκευές">Wearables</li>
+              <li data-english="App development" data-greek="Ανάπτυξη εφαρμογών">App development</li>
+              <li data-english="Web development" data-greek="Ανάπτυξη ιστοσελίδων">Web development</li>
+            </ul>
+          </section>
+          <section class="skill-group" aria-labelledby="skills-tools">
+            <h3 class="skill-group-title" id="skills-tools" data-english="Tools" data-greek="Εργαλεία">Tools</h3>
+            <ul class="skill-list">
+              <li class="has-icon"><img src="assets/img/icons/figma.webp" alt="" width="20" height="20" loading="lazy">Figma</li>
+              <li class="has-icon"><img src="assets/img/icons/creo.webp" alt="" width="20" height="20" loading="lazy">Creo Parametric</li>
+              <li class="has-icon"><img src="assets/img/icons/android.webp" alt="" width="20" height="20" loading="lazy">Android Studio</li>
+              <li class="has-icon"><img src="assets/img/icons/photoshop.webp" alt="" width="20" height="20" loading="lazy">Photoshop</li>
+              <li class="has-icon"><img src="assets/img/icons/illustrator.webp" alt="" width="20" height="20" loading="lazy">Illustrator</li>
+              <li class="has-icon"><img src="assets/img/icons/html.webp" alt="" width="20" height="20" loading="lazy">HTML</li>
+              <li class="has-icon"><img src="assets/img/icons/css.webp" alt="" width="20" height="20" loading="lazy">CSS</li>
+              <li class="has-icon"><img src="assets/img/icons/js.webp" alt="" width="20" height="20" loading="lazy">JavaScript</li>
+              <li>Arduino</li>
+              <li>ESP32</li>
+              <li>Unity</li>
+              <li>Python</li>
+              <li data-english="3D printing" data-greek="Τρισδιάστατη εκτύπωση">3D printing</li>
+            </ul>
+          </section>
         </div>
         </div>
 
@@ -326,13 +331,19 @@
             4. Copy the iframe src
           -->
           <iframe
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3132.889008308313!2d21.738915775716862!3d38.25888017186739!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x135e4994e83a60bb%3A0x445e3579c1dd2b67!2zzqDOrc69z4TOtSDOoM63zrPOsc60zq_Pic69IDMwLCDOoM6sz4TPgc6xIDI2NCA0MQ!5e0!3m2!1sel!2sgr!4v1773242905166!5m2!1sel!2sgr"
+            title="Map: Pente Pigadion 30, Patras"
+            data-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3132.889008308313!2d21.738915775716862!3d38.25888017186739!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x135e4994e83a60bb%3A0x445e3579c1dd2b67!2zzqDOrc69z4TOtSDOoM63zrPOsc60zq_Pic69IDMwLCDOoM6sz4TPgc6xIDI2NCA0MQ!5e0!3m2!1sel!2sgr!4v1773242905166!5m2!1sel!2sgr"
             width="600"
             height="450"
             style="border:0;"
             allowfullscreen=""
             loading="lazy"
             referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <!-- Wheel shield: lets the mouse wheel keep scrolling the page over the map.
+               A click removes it until the pointer leaves the map (script.js). -->
+          <div class="map-shield" aria-hidden="true">
+            <span class="map-shield-hint" data-english="Click to use the map" data-greek="Κάνε κλικ για να χρησιμοποιήσεις τον χάρτη">Click to use the map</span>
+          </div>
 
         </div>
         
@@ -340,14 +351,19 @@
           <div class="contact-details">
             <h3 data-english="Contact Information" data-greek="Στοιχεία Επικοινωνίας">Contact Information</h3>
             <p class="contact-phone">
-              <i class="fas fa-phone"></i>
+              <i aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></i>
               <span class="divider-vertical"></span>
-              <span data-english="Contact at +30 6948192740" data-greek="Επικοινωνία στο +30 6948192740">Contact at +30 6948192740</span>
+              <a href="tel:+306948192740" class="contact-link" data-english="Call +30 694 819 2740" data-greek="Κάλεσε στο +30 694 819 2740">Call +30 694 819 2740</a>
             </p>
             <p class="contact-email">
-              <i class="fas fa-envelope"></i>
+              <i aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" focusable="false"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></i>
               <span class="divider-vertical"></span>
-              argiris.sergiannis@gmail.com
+              <a href="mailto:argiris.sergiannis@gmail.com" class="contact-link">argiris.sergiannis@gmail.com</a>
+            </p>
+            <p class="contact-linkedin">
+              <i aria-hidden="true"><svg class="icon icon-fill" viewBox="0 0 24 24" focusable="false"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zm1.78 13.02H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></i>
+              <span class="divider-vertical"></span>
+              <a href="https://www.linkedin.com/in/argyris-sergiannis-69a434189/" target="_blank" rel="noopener" class="contact-link" data-english="Connect on LinkedIn" data-greek="Βρες με στο LinkedIn">Connect on LinkedIn</a>
             </p>
             <div class="divider-horizontal"></div>
           </div>
@@ -382,16 +398,11 @@
   <footer class="site-footer">
     <!-- Back to top: centred on the footer's top edge, drops in when the footer comes into view (script.js) -->
     <a href="#hero" class="back-to-top">
-      <i class="fas fa-arrow-up" aria-hidden="true"></i>
+      <i aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" focusable="false"><path d="M12 19V5m-7 7 7-7 7 7"/></svg></i>
       <span class="back-to-top-label" data-english="Go back up" data-greek="Επιστροφή πάνω">Go back up</span>
     </a>
     <div class="footer-content">
       <div class="footer-main">
-        <div class="social-icons">
-          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-          <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-        </div>
         <div class="footer-info">
           <p data-english="Copyright © 2026 Argiris Sergiannis" data-greek="Πνευματικά δικαιώματα © 2026 Αργύρης Σεργιάννης">Copyright &copy; 2026 Argiris Sergiannis</p>
         </div>
@@ -399,11 +410,11 @@
     </div>
   </footer>
 
-  <script src="script.js?v=41"></script>
+  <script src="script.js?v=56"></script>
 
 
   <!-- Project Detail Modal -->
-  <div id="project-detail-modal" class="project-detail-modal">
+  <div id="project-detail-modal" class="project-detail-modal" role="dialog" aria-modal="true" aria-labelledby="modal-project-title">
     <div class="modal-content-wrapper">
       <button class="modal-close-btn" aria-label="Close project details">
         &times;
@@ -450,7 +461,7 @@
         </div>
         <div class="case-panel">
           <header class="case-header">
-            <h2 class="case-title"></h2>
+            <h2 class="case-title" id="case-title"></h2>
             <p class="case-subtitle"></p>
             <p class="case-meta"></p>
           </header>

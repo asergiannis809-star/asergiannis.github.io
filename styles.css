@@ -1,3 +1,29 @@
+/* Manrope, self-hosted (variable weight 200-800). Same subsets Google Fonts serves. */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url(assets/fonts/manrope-greek.woff2) format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url(assets/fonts/manrope-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url(assets/fonts/manrope-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 :root {
   /* Brand palette */
   --dark-teal: #183B3B;
@@ -337,7 +363,7 @@ body.menu-open {
 .scroll-hint-note {
   font-family: var(--font-main);
   font-size: 0.95rem;
-  letter-spacing: 1px;
+  letter-spacing: 0.02em;
   line-height: 1.3;
   color: var(--muted-sage);
 }
@@ -544,11 +570,11 @@ body.menu-open {
   font-size: 1.6rem;
   font-weight: normal;
   text-align: center;
-  color: rgba(234, 244, 242, 0.8);
+  color: rgba(234, 244, 242, 0.9);
   /* Softer text color */
   margin: 0;
   line-height: 1.8;
-  letter-spacing: 1.5px;
+  letter-spacing: 0.01em;
   max-width: 90%;
 }
 
@@ -968,7 +994,7 @@ body.menu-open {
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  box-shadow: 0 15px 35px rgba(20, 125, 120, 0.2), 0 5px 15px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.22), 0 5px 15px rgba(0, 0, 0, 0.12);
   border: 4px solid var(--white);
 }
 
@@ -991,7 +1017,6 @@ body.menu-open {
 
 .about-panel {
   container-type: inline-size;
-  /* Lets .description-title size itself to this panel */
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1044,105 +1069,15 @@ body.menu-open {
   }
 }
 
-.about-description {
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  max-width: 800px;
-}
-
-.about-tools-logos {
-  margin-top: 20px;
-  display: flex;
-  gap: 20px;
-  justify-content: center;
-  align-items: center;
-  pointer-events: none;
-  width: 100%;
-  opacity: 0;
-  transform: translateY(10px);
-  /* group floats up/down */
-  transition:
-    opacity 0.4s ease,
-    transform 0.4s ease;
-}
-
-.about-tools-logos .tool-logo {
-  height: 120px;
-  width: auto;
-  object-fit: contain;
-  opacity: 0;
-  transform: translateY(10px);
-  will-change: opacity, transform;
-  transition:
-    opacity 0.4s ease,
-    transform 0.4s ease;
-}
-
-.about-tools-logos.visible .tool-logo.active {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.about-tools-logos.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Staggered float timing per pair (first then second logo) */
-.about-tools-logos .tool-logo-1 {
-  transition-delay: 0s;
-}
-.about-tools-logos .tool-logo-2 {
-  transition-delay: 0.25s;
-}
-.about-tools-logos .tool-logo-3 {
-  transition-delay: 0.5s;
-}
-
-.description-title {
-  font-family: var(--font-main);
-  /* Serif font like image */
-  /* Scales with the about panel's width (cqi) so long titles stay inside it */
-  font-size: min(4.5rem, 12cqi);
-  font-weight: bold;
-  color: var(--white);
-  /* Dark color for title */
-  margin: 0 0 10px 0;
-  letter-spacing: 2px;
-  /* Add some letter spacing */
-  max-width: 100%;
-  overflow-wrap: break-word;
-  /* Last resort for very narrow screens */
-}
-
-/* The Greek display font is much wider, so it needs a smaller size */
-html[lang="el"] .description-title {
-  font-size: min(4.5rem, 9cqi);
-}
-
-.description-divider {
-  width: 80%;
-  /* Adjust width as needed */
-  max-width: 250px;
-  height: 2px;
-  background-color: var(--white);
-  /* Dark color for divider */
-  margin: 0 auto 20px auto;
-  /* Center divider and add space below */
-}
-
-.about-description p,
 .about-intro p {
   font-family: var(--font-main);
   font-size: 1.6rem;
   font-weight: normal;
-  color: rgba(234, 244, 242, 0.8);
+  color: rgba(234, 244, 242, 0.9);
   /* Softer text color */
   margin: 0;
   line-height: 1.8;
-  letter-spacing: 1.5px;
+  letter-spacing: 0.01em;
   max-width: 90%;
 }
 
@@ -1159,12 +1094,13 @@ html[lang="el"] .description-title {
   align-items: center;
   gap: 0.5em;
   padding: 12px 28px;
-  border: 2px solid var(--teal);
+  border: 2px solid var(--pale-mint);
   border-radius: 12px;
   font-family: var(--display-font);
   letter-spacing: var(--display-letter-spacing);
   font-size: 1.4rem;
-  color: var(--teal);
+  font-weight: 600;
+  color: var(--pale-mint);
   text-decoration: none;
   white-space: nowrap;
   transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
@@ -1174,11 +1110,21 @@ html[lang="el"] .description-title {
   font-size: 0.8em;
 }
 
-.download-link:hover,
-.download-link:focus-visible {
-  background: var(--teal);
-  color: var(--white);
+/* On the dark-teal About section: both buttons are mint outlines that fill on hover
+   (10:1 or better against the background). */
+.download-link:hover {
+  background: var(--pale-mint);
+  color: var(--dark-teal);
   transform: translateY(-3px);
+}
+
+.download-link:active {
+  transform: translateY(0);
+}
+
+.download-link:focus-visible {
+  outline: 3px solid var(--white);
+  outline-offset: 3px;
 }
 
 @media (max-width: 768px) {
@@ -1237,7 +1183,6 @@ html[lang="el"] .description-title {
     margin-bottom: 32px;
   }
 
-  .about-description p,
   .about-intro p {
     font-size: 1.5rem;
     max-width: 600px;
@@ -1270,7 +1215,6 @@ html[lang="el"] .description-title {
     margin-bottom: 24px;
   }
 
-  .about-description p,
   .about-intro p {
     font-size: 1.2rem;
     padding: 0 12px;
@@ -2265,12 +2209,14 @@ html[lang="el"] .description-title {
   color: var(--teal);
 }
 
-.contact-details p.contact-email {
+.contact-details p.contact-email,
+.contact-details p.contact-linkedin {
   color: var(--teal);
   font-weight: 500;
 }
 
-.contact-details p.contact-email i {
+.contact-details p.contact-email i,
+.contact-details p.contact-linkedin i {
   color: var(--dark-teal);
 }
 
@@ -2322,44 +2268,9 @@ html[lang="el"] .description-title {
   /* Allow main content to take available space */
 }
 
-.social-icons {
-  margin-bottom: 15px;
-}
 
-.social-icons a {
-  display: inline-block;
-  background-color: var(--muted-sage);
-  /* Grey background for icons */
-  color: white;
-  width: 72px;
-  /* Further increased from 48px */
-  height: 72px;
-  /* Further increased from 48px */
-  line-height: 72px;
-  /* Match width/height for centering */
-  border-radius: 50%;
-  margin: 0 20px;
-  /* Further increased margin for more spacing */
-  font-size: 2.2rem;
-  /* Further increased from 1.5rem */
-  text-decoration: none;
-  transition: all 0.3s ease;
-}
 
-.social-icons a[aria-label="Facebook"]:hover {
-  background-color: #1877F2;
-  /* Facebook Brand Blue */
-}
 
-.social-icons a[aria-label="LinkedIn"]:hover {
-  background-color: #0A66C2;
-  /* LinkedIn Brand Blue */
-}
-
-.social-icons a[aria-label="Instagram"]:hover {
-  /* Instagram Brand Gradient */
-  background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
-}
 
 .footer-info p {
   margin: 5px 0;
@@ -2459,256 +2370,8 @@ html[lang="el"] .description-title {
     text-align: center;
   }
 
-  .social-icons a[aria-label="Facebook"] {
-    background-color: #1877F2;
-  }
-
-  .social-icons a[aria-label="LinkedIn"] {
-    background-color: #0A66C2;
-  }
-
-  .social-icons a[aria-label="Instagram"] {
-    background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
-  }
 
 }
-/*  */
-/* Simple Tool Tooltip */
-.tool-tooltip {
-  position: fixed;
-  font-family: var(--font-main);
-  font-size: 14px;
-  color: var(--white);
-  background: var(--dark-teal);
-  padding: 8px 12px;
-  border-radius: 4px;
-  pointer-events: none;
-  opacity: 0;
-  z-index: 9999;
-  white-space: nowrap;
-  transition: opacity 0.2s ease;
-}
-
-.tool-tooltip.show {
-  opacity: 1;
-}
-
-/* Tool logo alignment fixes */
-.tool-logo-1[src*="js-logo.png"],
-.tool-logo-2[src*="HTML5_logo_and_wordmark.svg.png"],
-.tool-logo-3[src*="css-logo.png"] {
-  object-fit: contain;
-  object-position: center;
-  transform: translateY(-10px);
-  height: 120px !important;
-  width: auto !important;
-  max-width: 120px !important;
-  vertical-align: middle;
-}
-
-/* Better spacing and alignment for three logos */
-.about-tools-logos {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 40px;
-  height: 140px;
-}
-
-.about-tools-logos .tool-logo {
-  flex: 0 0 auto;
-  height: 120px !important;
-  width: auto !important;
-  max-width: 120px !important;
-  object-fit: contain !important;
-  vertical-align: middle;
-}
-
-/* Keep the three logos inside the about panel on small screens */
-@media (max-width: 768px) {
-  .about-tools-logos {
-    gap: 16px;
-    height: auto;
-    padding: 0 8px;
-    box-sizing: border-box;
-  }
-
-  .about-tools-logos .tool-logo {
-    flex: 0 1 auto;
-    min-width: 0;
-    height: 72px !important;
-    max-width: 72px !important;
-  }
-}
-
-@media (max-width: 400px) {
-  .about-tools-logos {
-    gap: 12px;
-  }
-
-  .about-tools-logos .tool-logo {
-    height: 60px !important;
-    max-width: 60px !important;
-  }
-}
-
-/* === About Me Carousel Styles === */
-.about-me-carousel-region {
-  position: relative;
-  width: 100%;
-  max-width: 650px;
-  /* Tighter width for cards to be grouped closely */
-  height: 140px;
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: center;
-}
-
-.about-me .carousel {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-.about-me .carousel .card {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 120px;
-  height: 120px;
-  background: linear-gradient(135deg, var(--teal), var(--dark-teal));
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15), inset 0 2px 4px rgba(255, 255, 255, 0.4);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  color: white;
-  font-size: 48px;
-  transform-origin: center center;
-}
-
-.carousel-arrow {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1.5px solid rgba(234, 244, 242, 0.55);
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  z-index: 10;
-  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
-  backdrop-filter: blur(5px);
-  flex-shrink: 0;
-}
-
-.carousel-arrow:hover,
-.carousel-arrow:focus-visible {
-  background: linear-gradient(135deg, var(--teal), var(--dark-teal));
-  border-color: transparent;
-  box-shadow: 0 0 18px rgba(20, 125, 120, 0.45);
-  outline: none;
-}
-
-.carousel-arrow .arrow-img {
-  width: 20px;
-  height: 20px;
-  filter: brightness(0) invert(1);
-  opacity: 0.85;
-  transition: transform 0.3s ease, opacity 0.3s ease;
-}
-
-.carousel-arrow:hover .arrow-img,
-.carousel-arrow:focus-visible .arrow-img {
-  opacity: 1;
-}
-
-.carousel-arrow.left:hover .arrow-img {
-  transform: translateX(-2px);
-}
-
-.carousel-arrow.right:hover .arrow-img {
-  transform: translateX(2px);
-}
-
-.carousel-arrow.left {
-  position: absolute;
-  left: 0;
-  top: 50%;
-  transform: translateY(-50%);
-}
-
-.carousel-arrow.left:hover {
-  transform: translateY(-50%) scale(1.1);
-}
-
-.carousel-arrow.right {
-  position: absolute;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
-}
-
-.carousel-arrow.right:hover {
-  transform: translateY(-50%) scale(1.1);
-}
-
-@media (max-width: 768px) {
-  .about-me-carousel-region {
-    height: 160px;
-  }
-
-  .about-me .carousel .card {
-    width: 80px;
-    height: 80px;
-    font-size: 32px;
-  }
-
-  .carousel-arrow {
-    width: 40px;
-    height: 40px;
-  }
-
-  .carousel-arrow .arrow-img {
-    width: 18px;
-    height: 18px;
-  }
-}
-
-/* Carousel Tooltip Styles */
-.carousel-tooltip {
-  position: fixed;
-  font-family: var(--font-main);
-  font-size: 0.9rem;
-  font-weight: normal;
-  color: var(--white);
-  background: rgba(24, 59, 59, 0.9);
-  padding: 8px 12px;
-  border-radius: 8px;
-  pointer-events: none;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.3s ease, visibility 0.3s ease;
-  z-index: 1000;
-  white-space: nowrap;
-  max-width: 200px;
-  text-align: center;
-  backdrop-filter: blur(5px);
-  -webkit-backdrop-filter: blur(5px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-  transform: translate(-50%, -100%) translateY(-10px);
-}
-
-.carousel-tooltip.show {
-  opacity: 1;
-  visibility: visible;
-}
-
 /* === Project Detail Modal Styles === */
 .project-detail-modal {
   position: fixed;
@@ -4037,8 +3700,8 @@ html[lang="el"] .hero-name,
 html[lang="el"] .toolbar-menu a,
 html[lang="el"] .about-paragraph,
 html[lang="el"] .about-me-header .about-me-name,
-html[lang="el"] .description-title,
-html[lang="el"] .about-description p,
+html[lang="el"] .skill-group-title,
+html[lang="el"] .skill-list li,
 html[lang="el"] .about-intro p,
 html[lang="el"] .my-work-btn,
 html[lang="el"] .portfolio-title,
@@ -4051,8 +3714,6 @@ html[lang="el"] .contact-title,
 html[lang="el"] .contact-details h3,
 html[lang="el"] .contact-details p,
 html[lang="el"] .back-to-top,
-html[lang="el"] .tool-tooltip,
-html[lang="el"] .carousel-tooltip,
 html[lang="el"] #modal-project-title,
 html[lang="el"] .text-carousel-page h3,
 html[lang="el"] .text-carousel-page p {
@@ -4432,4 +4093,822 @@ html.nav-open .site-logo {
 
 .contact-status.is-error {
   color: #C0392B;
+}
+
+/* === Hero intro: role, availability and the two main actions ===
+   Sits under the name, so a visitor knows who this is and what to do next
+   without moving the mouse. Fades in just after the name's letters land. */
+h1.hero-name {
+  margin: 0;
+}
+
+.hero-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  max-width: 44rem;
+  text-align: center;
+  animation: hero-intro-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) 1.2s both;
+}
+
+.hero-role {
+  margin: 0;
+  font-family: var(--font-main);
+  font-size: clamp(1.1rem, 1.6vw, 1.45rem);
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--dark-teal);
+  text-wrap: balance;
+}
+
+.hero-availability {
+  margin: 0;
+  font-family: var(--font-main);
+  font-size: clamp(0.95rem, 1.1vw, 1.05rem);
+  line-height: 1.5;
+  color: var(--muted-sage);
+  text-wrap: balance;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 28px;
+  border: 2px solid var(--teal);
+  border-radius: 999px;
+  background: transparent;
+  font-family: var(--font-main);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--dark-teal);
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.hero-cta:hover {
+  background: var(--teal);
+  color: var(--white);
+  transform: translateY(-2px);
+}
+
+.hero-cta-primary {
+  background: var(--teal);
+  color: var(--white);
+}
+
+.hero-cta-primary:hover {
+  background: var(--dark-teal);
+  border-color: var(--dark-teal);
+}
+
+.hero-cta:active {
+  transform: translateY(0);
+}
+
+.hero-cta:focus-visible {
+  outline: 3px solid var(--dark-teal);
+  outline-offset: 3px;
+}
+
+@keyframes hero-intro-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-intro {
+    animation: none;
+  }
+}
+
+/* === Hardening: links, focus and keyboard access === */
+.contact-link {
+  color: inherit;
+  font-weight: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.contact-link:hover {
+  color: var(--dark-teal);
+  text-decoration-thickness: 2px;
+}
+
+.contact-link:focus-visible,
+.contact-status a:focus-visible {
+  outline: 3px solid var(--dark-teal);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.contact-status a {
+  color: inherit;
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+
+/* The menu toggle is a real <button> now: drop the browser's button styling */
+.hamburger {
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.hamburger:focus-visible {
+  outline: 3px solid var(--dark-teal);
+  outline-offset: 3px;
+}
+
+
+/* Project cards open the project popup with Enter or Space */
+.portfolio-slide:focus {
+  outline: none;
+}
+
+.portfolio-slide:focus-visible .portfolio-image-container {
+  outline: 3px solid var(--dark-teal);
+  outline-offset: 4px;
+}
+
+.modal-close-btn:focus-visible {
+  outline: 3px solid var(--dark-teal);
+  outline-offset: 3px;
+}
+
+/* Out of the keyboard's way until it drops in */
+.back-to-top {
+  visibility: hidden;
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.6s;
+}
+
+.back-to-top.is-visible {
+  visibility: visible;
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s;
+}
+
+/* === I work on: skills and tools ===
+   Three plain groups instead of a carousel, so everything is readable at a glance.
+   Design and Build are what I do; Tools is what I do it with. */
+.about-skills {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 36px 48px;
+  text-align: left;
+}
+
+/* Tools is the longest list: give it the full width under Design and Build */
+.about-skills .skill-group:last-child {
+  grid-column: 1 / -1;
+}
+
+.skill-group {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.skill-group-title {
+  margin: 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(234, 244, 242, 0.25);
+  font-family: var(--font-main);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--pale-mint);
+}
+
+.skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skill-list li {
+  padding: 7px 14px;
+  border: 1px solid rgba(234, 244, 242, 0.3);
+  border-radius: 999px;
+  font-family: var(--font-main);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--white);
+}
+
+/* Build holds the hands-on work that sets this profile apart: a filled first chip */
+#skills-build + .skill-list li:first-child {
+  background: var(--pale-mint);
+  border-color: var(--pale-mint);
+  color: var(--dark-teal);
+  font-weight: 700;
+}
+
+/* Software chips carry the tool's own logo */
+.skill-list li.has-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: 9px;
+}
+
+.skill-list li.has-icon img {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  object-fit: contain;
+}
+
+@media (max-width: 900px) {
+  .about-skills {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+/* === Inline SVG icons (replace the Font Awesome download) ===
+   Each sits in the old <i> wrapper, so the existing size/colour rules still apply:
+   1em square, drawn in currentColor. */
+.icon {
+  width: 1em;
+  height: 1em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vertical-align: -0.125em;
+}
+
+.icon-fill {
+  fill: currentColor;
+  stroke: none;
+}
+
+i[aria-hidden="true"] {
+  font-style: normal;
+}
+
+
+/* === Desktop nav bar (900px and wider) ===
+   Logo left, the four section links and the language switch on the right, always visible.
+   Clear over the top of the hero; once the page scrolls (.is-scrolled) it gets a frosted
+   band tinted to the section underneath: light band + dark text over light sections
+   (.dark-mode), dark-teal band + white text over dark ones. Narrower screens keep the
+   hamburger menu. */
+@media (min-width: 900px) {
+  .toolbar {
+    height: 80px;
+    padding: 0 196px 0 32px; /* right side leaves room for the fixed language switch */
+    justify-content: flex-start;
+    gap: 24px;
+    border-bottom: 1px solid transparent;
+    transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .toolbar.is-scrolled {
+    background: rgba(24, 59, 59, 0.82);
+    border-bottom-color: rgba(234, 244, 242, 0.1);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    pointer-events: auto;
+  }
+
+  .toolbar.is-scrolled.dark-mode {
+    background: rgba(255, 255, 255, 0.85);
+    border-bottom-color: rgba(24, 59, 59, 0.08);
+    box-shadow: 0 6px 24px rgba(24, 59, 59, 0.08);
+  }
+
+  .mobile-toolbar {
+    display: none;
+  }
+
+  .site-logo,
+  .site-logo:hover {
+    position: relative;
+    top: auto;
+    left: auto;
+    flex: none;
+    width: 56px;
+    height: 42px;
+    transform: none;
+  }
+
+  .site-logo:hover {
+    transform: scale(1.06);
+  }
+
+  .toolbar .toolbar-menu,
+  .toolbar .toolbar-menu.show {
+    visibility: visible;
+    opacity: 1;
+    width: auto;
+    margin-left: auto;
+    gap: 4px;
+  }
+
+  .toolbar .toolbar-menu a,
+  html[lang="el"] .toolbar .toolbar-menu a {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    transition-delay: 0s;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    text-shadow: none;
+  }
+
+  .toolbar .toolbar-menu a:hover,
+  .toolbar.dark-mode .toolbar-menu a:hover {
+    background: var(--teal);
+    color: var(--white);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .toolbar .toolbar-menu a.is-current {
+    background: rgba(234, 244, 242, 0.16);
+  }
+
+  .toolbar.dark-mode .toolbar-menu a.is-current {
+    background: rgba(20, 125, 120, 0.12);
+    color: var(--dark-teal);
+  }
+
+  .toolbar .toolbar-menu a:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  .language-icons {
+    top: 16px;
+  }
+
+  /* The bar replaces the hamburger, so the language hint no longer needs to dodge it */
+  html.nav-open body::before {
+    display: none;
+  }
+}
+
+/* === Phone & tablet bar (under 900px): same theme as the desktop bar, hamburger kept ===
+   Clear at the top of the hero; once scrolled (or while the menu is open) a frosted band
+   tinted to the section underneath. The menu panel drops out of it in the same glass:
+   light glass + dark-teal text over light sections (.dark-mode), dark-teal glass + white
+   text over dark ones. */
+@media (max-width: 899px) {
+  .toolbar {
+    height: 72px;
+    border-bottom: 1px solid transparent;
+    transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .toolbar.is-scrolled,
+  html.nav-open .toolbar {
+    background: rgba(24, 59, 59, 0.82);
+    border-bottom-color: rgba(234, 244, 242, 0.1);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .toolbar.is-scrolled.dark-mode,
+  html.nav-open .toolbar.dark-mode {
+    background: rgba(255, 255, 255, 0.85);
+    border-bottom-color: rgba(24, 59, 59, 0.08);
+    box-shadow: 0 6px 24px rgba(24, 59, 59, 0.08);
+  }
+
+  /* On the band the hamburger is just its three lines, coloured like the text */
+  .toolbar.is-scrolled .hamburger,
+  html.nav-open .toolbar .hamburger,
+  .toolbar.is-scrolled .hamburger.active,
+  html.nav-open .toolbar .hamburger.active {
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    transform: none !important;
+  }
+
+  .toolbar.is-scrolled .hamburger span,
+  html.nav-open .toolbar .hamburger span {
+    background: var(--white) !important;
+  }
+
+  .toolbar.is-scrolled.dark-mode .hamburger span,
+  html.nav-open .toolbar.dark-mode .hamburger span {
+    background: var(--dark-teal) !important;
+  }
+
+  /* Keep the logo on the band while the menu is open */
+  html.nav-open .site-logo {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .toolbar .toolbar-menu.show {
+    background: rgba(24, 59, 59, 0.9);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(234, 244, 242, 0.1);
+    border-bottom: none;
+    box-shadow: 0 16px 30px rgba(0, 0, 0, 0.25);
+  }
+
+  .toolbar.dark-mode .toolbar-menu.show {
+    background: rgba(255, 255, 255, 0.92);
+    border-top-color: rgba(24, 59, 59, 0.08);
+    box-shadow: 0 16px 30px rgba(24, 59, 59, 0.12);
+  }
+
+  .toolbar .toolbar-menu a,
+  .toolbar.dark-mode .toolbar-menu a {
+    color: var(--white);
+    text-shadow: none;
+    border-radius: 14px;
+  }
+
+  .toolbar.dark-mode .toolbar-menu a {
+    color: var(--dark-teal);
+  }
+
+  .toolbar .toolbar-menu a:hover,
+  .toolbar.dark-mode .toolbar-menu a:hover {
+    background: var(--teal);
+    color: var(--white);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .toolbar .toolbar-menu a.is-current {
+    background: rgba(234, 244, 242, 0.14);
+  }
+
+  .toolbar.dark-mode .toolbar-menu a.is-current {
+    background: rgba(20, 125, 120, 0.12);
+  }
+}
+
+/* Tablet (769-899px): the menu drops down as a panel too, under a 72px band */
+@media (min-width: 769px) and (max-width: 899px) {
+  .toolbar {
+    padding: 0 24px;
+  }
+
+  .hamburger {
+    width: 48px;
+    height: 48px;
+  }
+
+  .site-logo {
+    top: 15px;
+  }
+
+  .language-icons {
+    top: 14px;
+    right: 24px;
+  }
+
+  .toolbar .toolbar-menu {
+    position: fixed;
+    top: 72px;
+    left: 0;
+    right: 0;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: 0;
+    z-index: 998;
+  }
+
+  .toolbar .toolbar-menu.show {
+    padding: 16px;
+    border-radius: 0 0 20px 20px;
+  }
+
+  .toolbar .toolbar-menu a,
+  html[lang="el"] .toolbar .toolbar-menu a {
+    width: 100%;
+    text-align: center;
+    font-size: 1.6rem;
+    padding: 14px 16px;
+  }
+}
+
+/* === About: photo + speech bubble ===
+   The text block is a chat bubble "said" by the photo: solid fill (so the SVG tail
+   joins it seamlessly), tail on the left pointing at the photo on desktop, on top
+   pointing up at it on phones. The Who am I / I work on switch sits inside. */
+.about-panel {
+  --bubble: #214343;                         /* dark teal + 4% white, as before */
+  --bubble-edge: rgba(234, 244, 242, 0.15);
+  position: relative;
+  background: var(--bubble);
+  border-color: var(--bubble-edge);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.bubble-tail {
+  position: absolute;
+  top: 88px;           /* level with the middle of the photo */
+  left: -33px;         /* viewBox x=26 (the join) lands on the bubble's outer edge */
+  width: 36px;
+  height: 39px;
+  overflow: visible;
+}
+
+.bubble-tail-fill {
+  fill: var(--bubble);
+}
+
+.bubble-tail-edge {
+  fill: none;
+  stroke: var(--bubble-edge);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.about-panel .about-tabs {
+  margin: 0;
+  align-self: flex-start;
+}
+
+@media (min-width: 900px) {
+  .about-layout {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 48px;
+    max-width: 1120px;
+  }
+
+  .about-avatar {
+    flex: none;
+    width: 240px;
+    height: 240px;
+    margin: 0;
+  }
+
+  .about-panel {
+    flex: 1 1 auto;
+    max-width: 780px;
+    align-items: flex-start;
+  }
+
+  .about-intro p {
+    max-width: none;
+  }
+
+  .about-panel .download-links {
+    justify-content: flex-start;
+  }
+
+  .about-panel > .about-intro {
+    align-items: flex-start;
+  }
+}
+
+/* Phones and tablets: photo on top, bubble below, tail pointing up at the photo */
+@media (max-width: 899px) {
+  .about-layout {
+    gap: 30px;
+  }
+
+  .about-avatar {
+    width: 160px;
+    height: 160px;
+    margin: 0;
+  }
+
+  .bubble-tail {
+    top: -35px;
+    left: 50%;
+    transform: translateX(-50%) rotate(90deg);
+  }
+
+  .about-panel .about-tabs {
+    align-self: center;
+  }
+}
+
+/* About bubble sized to fit one laptop screen (e.g. 1280x650 at 125% Windows scaling):
+   quieter body size, tighter bubble, and smaller still on short screens. */
+@media (min-width: 900px) {
+  .about-panel {
+    padding: 32px 36px;
+    gap: 24px;
+  }
+
+  .about-intro p {
+    font-size: 1.3rem;
+    line-height: 1.65;
+  }
+
+  .about-panel .download-link {
+    padding: 11px 24px;
+    font-size: 1.2rem;
+  }
+
+  .about-avatar {
+    width: 220px;
+    height: 220px;
+  }
+
+  .bubble-tail {
+    top: 78px;
+  }
+}
+
+@media (min-width: 900px) and (max-height: 760px) {
+  .about-panel {
+    padding: 22px 32px;
+    gap: 16px;
+  }
+
+  .about-intro p {
+    font-size: 1.15rem;
+    line-height: 1.6;
+  }
+
+  .about-avatar {
+    width: 190px;
+    height: 190px;
+  }
+
+  .bubble-tail {
+    top: 64px;
+  }
+
+  .about-panel .download-link {
+    padding: 9px 20px;
+    font-size: 1.05rem;
+  }
+
+  .about-skills {
+    gap: 18px 40px;
+  }
+
+  .skill-group {
+    gap: 10px;
+  }
+
+  .skill-group-title {
+    padding-bottom: 8px;
+    font-size: 1.15rem;
+  }
+
+  .skill-list {
+    gap: 8px;
+  }
+
+  .skill-list li {
+    padding: 4px 11px;
+    font-size: 0.92rem;
+  }
+
+  .skill-list li.has-icon {
+    padding-left: 8px;
+  }
+}
+
+/* Section cross-fades follow the scroll position (script.js: updateSectionFades).
+   The scroll itself is smoothed now, so a short transition is enough to hide
+   frame steps without the fade trailing half a second behind the page. */
+#main-content,
+#portfolio,
+#about-me,
+#contact {
+  transition: opacity 0.18s linear;
+}
+
+/* Map wheel shield: a clear layer over the Google map so the mouse wheel scrolls
+   the page (smoothly) instead of disappearing into the map frame. Clicking it
+   hands the map over until the pointer leaves (script.js: initMapShield). */
+.map-container {
+  position: relative;
+}
+
+.map-shield {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 18px;
+  cursor: pointer;
+}
+
+.map-container.is-active .map-shield {
+  display: none;
+}
+
+.map-shield-hint {
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(24, 59, 59, 0.85);
+  font-family: var(--font-main);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--white);
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.2s cubic-bezier(0.23, 1, 0.32, 1), transform 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .map-shield:hover .map-shield-hint {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Touch screens: a finger already scrolls the page, so no shield there */
+@media (hover: none), (pointer: coarse) {
+  .map-shield {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map-shield-hint {
+    transform: none;
+  }
+}
+
+/* === Project popup: open and close ===
+   Opening: the backdrop fades in while the panel rises 8px and grows from 96%,
+   with a strong ease-out so it arrives quickly and settles.
+   Closing: quicker and ease-in, so dismissing never feels slow.
+   The panel never starts from nothing (scale 0); it is already nearly full size. */
+.project-detail-modal {
+  transition: opacity 0.2s cubic-bezier(0.4, 0, 1, 1), visibility 0s linear 0.2s;
+}
+
+.project-detail-modal.show {
+  transition: opacity 0.25s cubic-bezier(0.23, 1, 0.32, 1), visibility 0s;
+}
+
+.project-detail-modal .modal-content-wrapper {
+  opacity: 0;
+  transform: translateY(8px) scale(0.96);
+  transition: opacity 0.18s cubic-bezier(0.4, 0, 1, 1), transform 0.18s cubic-bezier(0.4, 0, 1, 1);
+}
+
+.project-detail-modal.show .modal-content-wrapper {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.2s cubic-bezier(0.23, 1, 0.32, 1), transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Reduced motion: the same fades, no movement or growing */
+@media (prefers-reduced-motion: reduce) {
+  .project-detail-modal .modal-content-wrapper,
+  .project-detail-modal.show .modal-content-wrapper {
+    transform: none;
+  }
 }

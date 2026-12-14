@@ -1,0 +1,34 @@
+{
+  "hook": {
+    "enabled": true,
+    "limits": {
+      "maxFindings": 5,
+      "maxChars": 8000
+    }
+  },
+  "buildPath": "code",
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-14T12:33:52.834Z",
+        "reason": "Modal and case-study images get their src from script.js when a project opens"
+      },
+      {
+        "rule": "buried-raster",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-14T12:33:52.933Z",
+        "reason": "Teal/light logo pair swaps by opacity per section background; tool logos fade in on skill-card hover"
+      }
+    ]
+  }
+}
