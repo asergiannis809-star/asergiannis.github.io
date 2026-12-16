@@ -55,7 +55,7 @@ body {
   width: 100%;
   min-height: 100vh;
   max-width: 100vw;
-  overflow-x: hidden;
+  overflow-x: clip;  /* clip, not hidden: hidden would turn body into a scroll box and break the sticky section cards */
   box-sizing: border-box;
 }
 
@@ -141,7 +141,6 @@ body.menu-open {
   border-color: var(--teal) !important;
   transform: scale(1.15) !important;
   /* Enlarge */
-  box-shadow: 0 4px 15px rgba(20, 125, 120, 0.4) !important;
 }
 
 .hamburger span {
@@ -3610,84 +3609,101 @@ body.menu-open {
   }
 }
 
-/* === Language Icons === */
+/* === Language switch ===
+   A pill like the tabs: EN | ΕΛ in bold hero teal, a white highlight slides
+   behind the active one (data-active on the group, set in script.js). The light
+   pill keeps the teal letters readable over both light and dark sections. */
 .language-icons {
   position: fixed;
   top: 24px;
   right: 32px;
-  display: flex;
-  align-items: center;
-  gap: 0;
   z-index: 1100;
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(24, 59, 59, 0.1);
+  box-shadow: 0 4px 14px rgba(8, 30, 30, 0.16);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   pointer-events: auto;
 }
 
-/* One rounded block split in two: English half | Greek half */
-.language-icons {
-  --switch-frame: rgba(255, 255, 255, 0.85);
-  border: 2px solid var(--switch-frame);
-  border-radius: 14px;
-  overflow: hidden;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
-  transition: border-color 0.3s ease;
+.lang-indicator {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc(50% - 4px);
+  border-radius: 999px;
+  background: var(--white);
+  box-shadow: 0 1px 4px rgba(8, 30, 30, 0.18);
+  transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-/* Darker frame once the toolbar is over the light sections of the page */
-.toolbar.dark-mode .language-icons {
-  --switch-frame: rgba(24, 59, 59, 0.85);
+.language-icons[data-active="el"] .lang-indicator {
+  transform: translateX(100%);
 }
 
 .lang-option {
-  display: block;
-  width: 52px;
-  height: 40px;
-  padding: 0;
+  position: relative;   /* above the sliding highlight */
+  min-width: 48px;
+  height: 34px;
+  padding: 0 12px;
   margin: 0;
   border: none;
-  background: var(--dark-teal);
+  border-radius: 999px;
+  background: none;
+  font-family: var(--font-main);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  /* Inactive: a quieter teal that still passes 4.5:1 on the pill over dark sections */
+  color: #2F6F6B;
   cursor: pointer;
-}
-
-.lang-option + .lang-option {
-  border-left: 2px solid var(--switch-frame);
-}
-
-/* Only the flag is dimmed, so the frame and divider stay crisp */
-.lang-option svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  filter: grayscale(1) brightness(0.55);
-  transition: filter 0.3s ease;
-}
-
-.lang-option:hover svg,
-.lang-option:focus-visible svg {
-  filter: grayscale(0.3) brightness(0.85);
-}
-
-.lang-option:focus-visible {
-  outline: none;
-}
-
-.lang-option.active svg {
-  filter: none;
+  transition: color 0.2s ease, transform 0.16s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 .lang-option.active {
+  font-weight: 800;
+  color: var(--teal);
   cursor: default;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lang-option:not(.active):hover {
+    color: var(--dark-teal);
+  }
+}
+
+.lang-option:not(.active):active {
+  transform: scale(0.95);
+}
+
+.lang-option:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 1px;
 }
 
 @media (max-width: 768px) {
   .language-icons {
     top: 16px;
     right: 16px;
-    border-radius: 12px;
   }
 
   .lang-option {
-    width: 44px;
-    height: 34px;
+    min-width: 42px;
+    height: 30px;
+    padding: 0 10px;
+    font-size: 0.88rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lang-indicator {
+    transition: none;
   }
 }
 
@@ -4481,7 +4497,7 @@ i[aria-hidden="true"] {
   }
 
   .language-icons {
-    top: 16px;
+    top: 18px;   /* centred in the 80px bar */
   }
 
   /* The bar replaces the hamburger, so the language hint no longer needs to dodge it */
@@ -4606,7 +4622,7 @@ i[aria-hidden="true"] {
   }
 
   .language-icons {
-    top: 14px;
+    top: 16px;   /* centred in the 72px bar */
     right: 24px;
   }
 
@@ -4814,16 +4830,6 @@ i[aria-hidden="true"] {
   }
 }
 
-/* Section cross-fades follow the scroll position (script.js: updateSectionFades).
-   The scroll itself is smoothed now, so a short transition is enough to hide
-   frame steps without the fade trailing half a second behind the page. */
-#main-content,
-#portfolio,
-#about-me,
-#contact {
-  transition: opacity 0.18s linear;
-}
-
 /* Map wheel shield: a clear layer over the Google map so the mouse wheel scrolls
    the page (smoothly) instead of disappearing into the map frame. Clicking it
    hands the map over until the pointer leaves (script.js: initMapShield). */
@@ -4911,4 +4917,129 @@ i[aria-hidden="true"] {
   .project-detail-modal.show .modal-content-wrapper {
     transform: none;
   }
+}
+
+/* === Section layers ===
+   Two layouts, picked by <html data-layout> in index.html:
+   - "overlap": normal scrolling; My work and Contact are raised cards that overlap
+     the edges of Hero, About and the footer, so the page alternates low, high, low, high.
+   - "stack": every section is a card that pins and gets covered by the next one
+     (script.js sets each card's top and z-index). */
+#main-content,
+#portfolio,
+#about-me,
+#contact {
+  opacity: 1;
+  pointer-events: auto;
+  transition: none;
+}
+
+/* --- Overlap --- */
+html[data-layout="overlap"] {
+  --layer-overlap: 48px;   /* how far a raised card reaches over its neighbours */
+  --layer-radius: 32px;
+}
+
+html[data-layout="overlap"] #portfolio,
+html[data-layout="overlap"] #contact {
+  position: relative;
+  z-index: 3;
+  margin: calc(var(--layer-overlap) * -1) 0;
+  border-radius: var(--layer-radius);
+  overflow: clip;
+  box-shadow: 0 -14px 36px rgba(8, 30, 30, 0.16), 0 18px 44px rgba(8, 30, 30, 0.2);
+}
+
+/* Lower layers: room at their edges for the cards that overlap them */
+html[data-layout="overlap"] #main-content,
+html[data-layout="overlap"] #about-me {
+  position: relative;
+  z-index: 1;
+}
+
+html[data-layout="overlap"] #main-content {
+  padding-bottom: var(--layer-overlap);
+}
+
+html[data-layout="overlap"] #about-me {
+  padding-top: calc(100px + var(--layer-overlap));
+  padding-bottom: calc(100px + var(--layer-overlap));
+}
+
+/* Lower layers lag behind the scroll (script.js: updateLowerLayers), up to 120px.
+   A spread shadow in their own colour fills any gap that shift could open;
+   the raised cards cover it everywhere else. */
+html[data-layout="overlap"] #main-content {
+  box-shadow: 0 0 0 120px var(--beige);
+}
+
+html[data-layout="overlap"] #about-me {
+  box-shadow: 0 0 0 120px var(--dark-teal);
+}
+
+/* The footer tucks under Contact; it makes no layer of its own, so Go back up
+   can still sit on top of Contact's bottom edge */
+html[data-layout="overlap"] .site-footer {
+  margin-top: calc(var(--layer-overlap) * -1);
+  padding-top: calc(96px + var(--layer-overlap));
+}
+
+html[data-layout="overlap"] .back-to-top {
+  z-index: 5;
+  top: calc(var(--layer-overlap) - 32px);  /* still centred on the visible top edge */
+}
+
+@media (max-width: 768px) {
+  html[data-layout="overlap"] {
+    --layer-overlap: 32px;
+    --layer-radius: 24px;
+  }
+}
+
+/* --- Stack --- */
+html[data-layout="stack"] #main-content,
+html[data-layout="stack"] #portfolio,
+html[data-layout="stack"] #about-me,
+html[data-layout="stack"] #contact {
+  position: sticky;
+  top: 0;
+}
+
+html[data-layout="stack"] #portfolio,
+html[data-layout="stack"] #about-me,
+html[data-layout="stack"] #contact {
+  border-radius: 32px 32px 0 0;
+  overflow: clip;
+  box-shadow: 0 -16px 40px rgba(8, 30, 30, 0.18);
+}
+
+/* Footer: the last card, over Contact. Not clipped: Go back up overhangs its top edge */
+html[data-layout="stack"] .site-footer {
+  z-index: 10;
+  border-radius: 32px 32px 0 0;
+  box-shadow: 0 -16px 40px rgba(8, 30, 30, 0.18);
+}
+
+.stack-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 999;
+  background: #0b1f1f;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  html[data-layout="stack"] #portfolio,
+  html[data-layout="stack"] #about-me,
+  html[data-layout="stack"] #contact,
+  html[data-layout="stack"] .site-footer {
+    border-radius: 22px 22px 0 0;
+  }
+}
+
+/* About tabs sit on the dark bubble: a teal shadow there reads as a glow,
+   so the sliding pill gets a plain dark elevation shadow instead */
+.about-tabs .portfolio-tab-indicator {
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
 }

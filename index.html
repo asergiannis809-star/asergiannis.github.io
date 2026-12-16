@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="en">
+<!-- data-layout: "overlap" (raised My work + Contact cards) or "stack" (cards slide over each other) -->
+<html lang="en" data-layout="overlap">
 
 <head>
   <meta charset="UTF-8">
@@ -9,7 +10,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png?v=3">
   <!-- Manrope is self-hosted (assets/fonts): no extra round trips to Google before the page can draw -->
   <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=75">
+  <link rel="stylesheet" href="styles.css?v=85">
 </head>
 
 <body>
@@ -33,23 +34,11 @@
       <a href="#about" data-english="About" data-greek="Σχετικά">About</a>
       <a href="#contact" data-english="Contact" data-greek="Επικοινωνία">Contact</a>
     </nav>
-    <div class="language-icons" role="group" aria-label="Language">
-      <button type="button" class="lang-option active" data-lang="en" aria-label="English" aria-pressed="true">
-        <svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <clipPath id="uk-flag-clip"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z" /></clipPath>
-          <rect width="60" height="30" fill="#012169" />
-          <path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6" />
-          <path d="M0,0L60,30M60,0L0,30" clip-path="url(#uk-flag-clip)" stroke="#C8102E" stroke-width="4" />
-          <path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10" />
-          <path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6" />
-        </svg>
-      </button>
-      <button type="button" class="lang-option" data-lang="el" aria-label="Ελληνικά" aria-pressed="false">
-        <svg viewBox="0 0 27 18" preserveAspectRatio="xMinYMid slice" aria-hidden="true">
-          <rect width="27" height="18" fill="#0D5EAF" />
-          <path d="M5,0V11M0,5H10M10,3H27M10,7H27M0,11H27M0,15H27" fill="none" stroke="#fff" stroke-width="2" />
-        </svg>
-      </button>
+    <!-- Language switch: a pill with a sliding highlight behind the active language (script.js: setLanguage) -->
+    <div class="language-icons" role="group" aria-label="Language" data-active="en">
+      <span class="lang-indicator" aria-hidden="true"></span>
+      <button type="button" class="lang-option active" data-lang="en" aria-label="English" aria-pressed="true">EN</button>
+      <button type="button" class="lang-option" data-lang="el" lang="el" aria-label="Ελληνικά" aria-pressed="false">ΕΛ</button>
     </div>
     <div class="lang-hint" aria-hidden="true">
       <svg class="lang-hint-arrow" viewBox="0 0 24 40">
@@ -60,7 +49,7 @@
     </div>
   </div>
 
-  <div class="main-content" id="main-content" data-section data-light>
+  <div class="main-content" id="main-content" data-section data-light data-layer="low">
 
     <div class="hero" id="hero">
       <div class="hero-header">
@@ -225,7 +214,7 @@
     </div>
   </div>
 
-  <div class="about-me" id="about-me" data-section>
+  <div class="about-me" id="about-me" data-section data-layer="low">
     <div id="about"></div>
 
     <div class="about-me-content">
@@ -410,7 +399,7 @@
     </div>
   </footer>
 
-  <script src="script.js?v=56"></script>
+  <script src="script.js?v=62"></script>
 
 
   <!-- Project Detail Modal -->

@@ -28,16 +28,10 @@ const introHints = document.querySelectorAll('.scroll-hint, .lang-hint');
 const langHint = document.querySelector('.lang-hint');
 const introSection = document.getElementById('main-content');
 if (introHints.length) {
-  // Mirror the intro's opacity whenever the page's scroll code changes it
-  const fadeObserver = (langHint && introSection)
-    ? new MutationObserver(() => { langHint.style.opacity = introSection.style.opacity; })
-    : null;
-  if (fadeObserver) fadeObserver.observe(introSection, { attributes: true, attributeFilter: ['style'] });
-
+  // The language hint fades as My work slides over the intro (updateSectionFades)
   const dismissIntroHints = () => {
     if (window.scrollY < window.innerHeight) return;
     introHints.forEach(hint => hint.classList.add('is-dismissed'));
-    if (fadeObserver) fadeObserver.disconnect();
     window.removeEventListener('scroll', dismissIntroHints);
   };
   window.addEventListener('scroll', dismissIntroHints, { passive: true });
@@ -116,6 +110,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
   // Split flag switch: each half is a button; the active half shows in full colour
   function setLanguage(lang, { animate = true } = {}) {
+    // Slides the switch's highlight (styles.css: .language-icons[data-active])
+    const languageSwitch = document.querySelector('.language-icons');
+    if (languageSwitch) languageSwitch.dataset.active = lang;
     languageOptions.forEach(option => {
       const isActive = option.dataset.lang === lang;
       option.classList.toggle('active', isActive);
@@ -320,47 +317,96 @@ const SECTION_LINKS = {
   '#contact': 'contact'
 };
 
-// Make one section the visible, clickable, top-most one
-function setActiveSection(active) {
-  pageSections.forEach(section => {
-    const isActive = section === active;
-    section.style.opacity = isActive ? '1' : '0';
-    section.style.pointerEvents = isActive ? 'auto' : 'none';
-    section.style.zIndex = isActive ? '4' : '1';
+// === Section layers ===
+// <html data-layout> picks the layout (styles.css, "Section layers"):
+// - "stack": each section is a card (position: sticky). It pins once its bottom
+//   reaches the bottom of the screen, so tall sections are read in full, and the
+//   next card slides up over it. The card underneath dims as it gets covered.
+// - "overlap": My work and Contact are raised cards whose edges overlap their
+//   neighbours. The lower layers (Hero, About) scroll a little slower than the
+//   page and dim away from the middle of the screen, so the cards slide over them.
+const STACKED = document.documentElement.dataset.layout === 'stack';
+const stackShades = pageSections.map(section => {
+  const shade = document.createElement('div');
+  shade.className = 'stack-shade';
+  shade.setAttribute('aria-hidden', 'true');
+  section.appendChild(shade);
+  return shade;
+});
+
+function layoutStack() {
+  if (!STACKED) { updateSectionFades(); return; }
+  const viewport = window.innerHeight;
+  pageSections.forEach((section, i) => {
+    section.style.zIndex = String(i + 1);
+    section.style.top = `${Math.min(0, viewport - section.offsetHeight)}px`;
+  });
+  updateSectionFades();
+}
+
+// Where a section starts in the page, ignoring where sticky has pinned it.
+// (offsetTop includes the pinned shift, so add up the card heights instead;
+// the first card starts at the top of the page.)
+function sectionTop(section) {
+  if (!STACKED) return section.offsetTop;   // layout position, without the lag shift
+  let top = 0;
+  for (const other of pageSections) {
+    if (other === section) break;
+    top += other.offsetHeight;
+  }
+  return top;
+}
+
+// Overlap layout: lower layers lag behind the scroll (LAYER_LAG of its speed,
+// at most LAYER_MAX_SHIFT px) and dim up to LAYER_DIM away from the middle of the
+// screen. Uses offsetTop (layout position), which ignores the transform set here.
+const LAYER_LAG = 0.12;
+const LAYER_MAX_SHIFT = 120;   // styles.css pads the lower layers' colour this far
+const LAYER_DIM = 0.3;
+const lowerLayers = pageSections.filter(section => section.matches('[data-layer="low"]'));
+const layerMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+function updateLowerLayers() {
+  const viewport = window.innerHeight;
+  lowerLayers.forEach(section => {
+    const shade = stackShades[pageSections.indexOf(section)];
+    // How far the layer's middle is from the middle of the screen (+ = below)
+    const offset = section.offsetTop + section.offsetHeight / 2 - window.scrollY - viewport / 2;
+    // At the very top the hero rests: it only lags once it starts to leave
+    const from = section === pageSections[0] ? Math.min(0, offset) : offset;
+    const shift = layerMotion.matches ? 0
+      : Math.max(-LAYER_MAX_SHIFT, Math.min(LAYER_MAX_SHIFT, -from * LAYER_LAG));
+    // Whole pixels keep the text sharp
+    const px = Math.round(shift);
+    section.style.transform = px ? `translateY(${px}px)` : '';
+    shade.style.opacity = (Math.min(1, Math.abs(from) / viewport) * LAYER_DIM).toFixed(3);
   });
 }
 
-// Cross-fade neighbouring sections as each one scrolls out of view
+// Dim each card by how much of it the next card now covers
+// (overlap layout: only the language hint fades, as the intro scrolls away)
 function updateSectionFades() {
-  if (pageSections.length === 0) return;
-
-  const fadeStart = window.innerHeight * 0.8;
-  const fadeEnd = window.innerHeight * 0.2;
-  // How far each section has scrolled away: 0 = still in view, 1 = gone
-  // A section shorter than the fade start (About on a tall screen) only starts to fade
-  // once its top leaves the screen, so it is fully visible when scrolled to.
-  const fadeLength = fadeStart - fadeEnd;
-  const progress = pageSections.map(section => {
-    const rect = section.getBoundingClientRect();
-    const start = Math.min(fadeStart, rect.height);
-    return Math.max(0, Math.min(1, (start - rect.bottom) / fadeLength));
-  });
-
-  // The active section is the furthest one whose predecessor is mostly gone
-  let activeIndex = 0;
-  for (let i = 1; i < pageSections.length; i++) {
-    if (progress[i - 1] > 0.5) activeIndex = i;
+  if (!STACKED) {
+    updateLowerLayers();
+    if (langHint && !langHint.classList.contains('is-dismissed') && pageSections[0]) {
+      const bottom = pageSections[0].offsetTop + pageSections[0].offsetHeight - window.scrollY;
+      langHint.style.opacity = String(Math.max(0, Math.min(1, bottom / window.innerHeight)));
+    }
+    return;
   }
-
-  const last = pageSections.length - 1;
   pageSections.forEach((section, i) => {
-    const fadeIn = i === 0 ? 1 : progress[i - 1];  // first section starts visible
-    const fadeOut = i === last ? 0 : progress[i];  // last section never fades out
-    section.style.opacity = fadeIn * (1 - fadeOut);
-
-    const isActive = i === activeIndex;
-    section.style.pointerEvents = isActive ? 'auto' : 'none';
-    section.style.zIndex = isActive ? '4' : '1';
+    const next = pageSections[i + 1];
+    let cover = 0;
+    if (next) {
+      const rect = section.getBoundingClientRect();
+      const visible = Math.min(window.innerHeight, rect.bottom) - Math.max(0, rect.top);
+      const overlap = Math.min(window.innerHeight, rect.bottom) - next.getBoundingClientRect().top;
+      if (visible > 0) cover = Math.max(0, Math.min(1, overlap / visible));
+    }
+    stackShades[i].style.opacity = (cover * 0.5).toFixed(3);
+    if (i === 0 && langHint && !langHint.classList.contains('is-dismissed')) {
+      langHint.style.opacity = String(1 - cover);
+    }
   });
 }
 
@@ -369,10 +415,14 @@ function updateToolbarColour() {
   const toolbar = document.querySelector('.toolbar');
   if (!toolbar) return;
   const toolbarEdge = 80; // roughly the toolbar's height
-  const underToolbar = pageSections.find(section => {
-    const rect = section.getBoundingClientRect();
-    return rect.top <= toolbarEdge && rect.bottom > toolbarEdge;
-  });
+  // Where layers overlap, the one drawn on top wins (higher z-index, then later)
+  const layer = section => parseInt(getComputedStyle(section).zIndex, 10) || 0;
+  const underToolbar = pageSections
+    .filter(section => {
+      const rect = section.getBoundingClientRect();
+      return rect.top <= toolbarEdge && rect.bottom > toolbarEdge;
+    })
+    .sort((a, b) => layer(b) - layer(a) || pageSections.indexOf(b) - pageSections.indexOf(a))[0];
   let light = !!(underToolbar && underToolbar.hasAttribute('data-light'));
   // My work: the top of the section is covered by teal paint (.paint-drip), so
   // keep the white toolbar while the toolbar is still over that band
@@ -394,12 +444,12 @@ function updateToolbarColour() {
   });
 }
 
-// Glide to a section; the section fades follow the scroll the whole way, as they
-// do when scrolling by hand. Announces the landing for anything waiting on it.
+// Glide to a section; the cards slide and dim along the way, as they do when
+// scrolling by hand. Announces the landing for anything waiting on it.
 function scrollToSection(sectionId) {
   const section = document.getElementById(sectionId);
   if (!section) return;
-  pageScroller.to(section.getBoundingClientRect().top + window.scrollY, () => {
+  pageScroller.to(sectionTop(section), () => {
     updateSectionFades();
     updateToolbarColour();
     document.dispatchEvent(new CustomEvent('app:section-reached', { detail: { sectionId } }));
@@ -437,7 +487,13 @@ document.querySelectorAll('[data-open-project]').forEach(link => {
 });
 
 document.addEventListener('DOMContentLoaded', function () {
-  if (pageSections.length) setActiveSection(pageSections[0]);
+  layoutStack();
+  // Cards change height (About tabs, images loading, fonts): keep their pins right
+  if ('ResizeObserver' in window) {
+    const stackResize = new ResizeObserver(() => layoutStack());
+    pageSections.forEach(section => stackResize.observe(section));
+  }
+  window.addEventListener('resize', layoutStack);
   // Re-evaluate once layout settles (fixes a blank screen when refreshing mid-page)
   setTimeout(() => window.dispatchEvent(new Event('scroll')), 50);
 });
