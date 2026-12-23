@@ -2369,3 +2369,104 @@ document.querySelectorAll('.about-btn').forEach(button => {
   shield.addEventListener('click', () => container.classList.add('is-active'));
   container.addEventListener('pointerleave', () => container.classList.remove('is-active'));
 })();
+
+// === Hero: the EUFORIA bracelet on the thesis button ===
+// Hovering (or keyboard-focusing) "See the EUFORIA thesis" brings up the 3D
+// bracelet: it fades in rising from below and turns slowly; leaving the button
+// sends it back down. Mouse/trackpad computers only; touch screens skip it.
+// The viewer (three.js + model, ~400 KB) loads once the page is idle, so the
+// first hover is usually instant and the first screen never waits for it.
+(function initHeroBracelet() {
+  const cta = document.querySelector('.hero-cta-primary');
+  const host = document.getElementById('main-content');
+  if (!cta || !host || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const base = new URL('assets/bracelet/', document.baseURI).href;
+  const stage = document.createElement('div');
+  stage.className = 'hero-bracelet';
+  stage.setAttribute('aria-hidden', 'true');
+  const canvas = document.createElement('canvas');
+  stage.appendChild(canvas);
+  host.appendChild(stage);
+
+  let viewer = null;
+  let loading = null;
+  let wanted = false;
+  let stopTimer = 0;
+
+  function load() {
+    if (!loading) {
+      loading = import(`${base}viewer.js?v=2`)
+        .then(module => module.createBraceletViewer(canvas, { modelUrl: `${base}bracelet.glb`, dracoPath: `${base}draco/` }))
+        .then(created => {
+          viewer = created;
+          viewer.setTurning(!reduceMotion.matches);
+          if (wanted) show();
+        })
+        .catch(() => stage.remove());   // no WebGL or offline: the button simply works as before
+    }
+    return loading;
+  }
+
+  // Under the button when the hero has room there; otherwise beside it, left of the text
+  function place() {
+    const heroRect = host.getBoundingClientRect();
+    const button = cta.getBoundingClientRect();
+    const intro = document.querySelector('.hero-intro');
+    const introLeft = intro ? intro.getBoundingClientRect().left : button.left;
+    const overlap = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--layer-overlap')) || 0;
+    const visibleBottom = Math.min(heroRect.bottom, window.innerHeight) - overlap - 12;
+    const below = visibleBottom - (button.bottom + 8);
+    let size;
+    let left;
+    let top;
+    if (below >= 240) {
+      size = Math.min(400, below);
+      left = button.left + button.width / 2 - size / 2;
+      top = button.bottom + 8;
+    } else {
+      const right = Math.min(button.left, introLeft) - 12;
+      size = Math.max(160, Math.min(360, right - heroRect.left - 12));
+      left = right - size;
+      top = button.top + button.height / 2 - size / 2;
+    }
+    stage.style.width = `${Math.round(size)}px`;
+    stage.style.height = `${Math.round(size)}px`;
+    stage.style.left = `${Math.round(left - heroRect.left)}px`;
+    stage.style.top = `${Math.round(top - heroRect.top)}px`;
+  }
+
+  function show() {
+    wanted = true;
+    clearTimeout(stopTimer);
+    if (!viewer) { load(); return; }
+    place();
+    viewer.resize();
+    viewer.start();
+    stage.classList.add('is-visible');
+  }
+
+  function hide() {
+    wanted = false;
+    stage.classList.remove('is-visible');
+    clearTimeout(stopTimer);
+    // Keep drawing until the slide-down has finished, then stop the render loop
+    stopTimer = setTimeout(() => { if (!wanted && viewer) viewer.stop(); }, 400);
+  }
+
+  cta.addEventListener('pointerenter', show);
+  cta.addEventListener('pointerleave', hide);
+  cta.addEventListener('focus', () => { if (cta.matches(':focus-visible')) show(); });
+  cta.addEventListener('blur', hide);
+  cta.addEventListener('click', hide);
+  reduceMotion.addEventListener('change', () => { if (viewer) viewer.setTurning(!reduceMotion.matches); });
+
+  // Fetch early: once the page is idle, or as soon as the pointer nears the buttons
+  const actions = cta.closest('.hero-actions') || cta;
+  actions.addEventListener('pointerenter', load, { once: true });
+  window.addEventListener('load', () => {
+    const idle = window.requestIdleCallback || (callback => setTimeout(callback, 2000));
+    idle(() => load(), { timeout: 5000 });
+  });
+})();
